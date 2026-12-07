@@ -70,6 +70,10 @@ This synthetic example observes a limit cycle, an invariant torus, and a solid a
 
 [50D results](benchmarks/reference/hd/dynamics50/dynamics.csv) · [HD methods and limits](docs/high_dimensional_cn.md)
 
+## Geometry and high-dimensional experiment audit
+
+The archive contains the scripts, prediction labels, and scores for the expanded ABC baseline comparison, paired contact cases, same-dimensional intersections, COIL-20, and nonlinear dynamics. [Download and reproduction guide](benchmarks/geometry_hd/README.md)
+
 ## Reproduce the archive
 
 | Scope | Command |

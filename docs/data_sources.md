@@ -13,6 +13,8 @@ python -m waveguide._engine.cad_contact_geometry --source /path/to/AssemblyExamp
 
 The architectural LiDAR and T-web benchmark cases are generated simulations. Their dimensional references are produced by the scene generator and the tidal classifier, respectively.
 
+The ABC voxel benchmark uses 60 closed single-solid STEP models from ABC chunk 0000. Each part retains the same edge and face samples across the uniform, voxel, and jittered-voxel conditions. The checked-in cohort records the model IDs and STEP SHA-256 hashes. The replay scripts download the source CAD files from the public mirror. [ABC benchmark](../benchmarks/abc_voxel/README.md) · [Source manifest](../benchmarks/abc_voxel/data/selected.json) · [ABC archive](https://archive.nyu.edu/handle/2451/44309)
+
 Hopkins 155 uses externally supplied motion trajectories. Download the data from the authors and pass the extracted directory with `--hopkins-dir`. The archived summary covers `1R2RC` and `1R2RCR`. Supply those two `*_truth.mat` sequences to reproduce the same scope. [Hopkins 155 data source](https://vidal-lab.github.io/data-code.html)
 
 The MIT license covers the Waveguide software and documentation. External sources retain their original terms.

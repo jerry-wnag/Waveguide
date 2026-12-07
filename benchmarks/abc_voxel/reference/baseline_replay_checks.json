@@ -1,0 +1,75 @@
+{
+  "errors": [],
+  "archive_agreement": {
+    "Waveguide V1": {
+      "uniform_archive_labels_equal": {
+        "n": 60,
+        "equal": 60
+      },
+      "uniform_archive_dimensions_equal": {
+        "n": 60,
+        "equal": 60
+      }
+    },
+    "HDBSCAN": {
+      "uniform_archive_labels_equal": {
+        "n": 60,
+        "equal": 60
+      },
+      "uniform_archive_dimensions_equal": {
+        "n": 0,
+        "equal": 0
+      }
+    },
+    "PCA spectral auto": {
+      "uniform_archive_labels_equal": {
+        "n": 60,
+        "equal": 60
+      },
+      "uniform_archive_dimensions_equal": {
+        "n": 60,
+        "equal": 60
+      }
+    },
+    "TWO-NN auto": {
+      "uniform_archive_labels_equal": {
+        "n": 60,
+        "equal": 60
+      },
+      "uniform_archive_dimensions_equal": {
+        "n": 60,
+        "equal": 60
+      }
+    },
+    "Tensor Voting": {
+      "uniform_archive_labels_equal": {
+        "n": 60,
+        "equal": 60
+      },
+      "uniform_archive_dimensions_equal": {
+        "n": 60,
+        "equal": 60
+      }
+    },
+    "SMCE-local": {
+      "uniform_archive_labels_equal": {
+        "n": 60,
+        "equal": 60
+      },
+      "uniform_archive_dimensions_equal": {
+        "n": 60,
+        "equal": 60
+      }
+    },
+    "Local PCA dimensions": {
+      "uniform_archive_labels_equal": {
+        "n": 0,
+        "equal": 0
+      },
+      "uniform_archive_dimensions_equal": {
+        "n": 60,
+        "equal": 60
+      }
+    }
+  }
+}

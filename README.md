@@ -58,6 +58,10 @@ python -m examples.01_cad_assembly_contact --trials 1
 
 [CAD results](benchmarks/reference/cad/contact_metrics.csv) · [Model and sample provenance](docs/data_sources.md)
 
+## ABC CAD voxel sampling
+
+On 60 matched ABC parts, replacing only the 1,280 interior points per part with regular voxel centers changed Waveguide's 3D recall from **0% to 39.62%**, mixed-instance ARI from **0.0426 to 0.1978**, and median fit CPU time from **14.71 s to 6.32 s**. Tensor Voting with spectral partitioning scored **0.0635** ARI on the same regular-grid inputs. The benchmark also records thin-part failures, edge and face points labeled 3D, and the separate `5.775h` sensitivity check. [ABC benchmark and reproduction](benchmarks/abc_voxel/README.md) · [Per-part results](benchmarks/abc_voxel/reference/per_part.csv)
+
 ## Noisy 50D dynamics
 
 This synthetic example observes a limit cycle, an invariant torus, and a solid attracting set through a nonlinear map into 50 dimensions. Across three seeds with 30% uniform clutter and (0.30h) RMS observation noise, Waveguide-HD recorded **0.9452** foreground ARI, **0.9891** 1D IoU, and **0.9840** dimension macro F1. HDBSCAN and SMCE-local recorded **0.1761** and **0.1237** foreground ARI. Waveguide-HD returned four clusters per seed for three reference structures. The figure shows one seed, projected to 3D for display.

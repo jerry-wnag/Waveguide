@@ -1,0 +1,4135 @@
+[
+  {
+    "id": "00000971",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.02815388948021422,
+    "normalized_nominal_pitch": 0.028920146426241005,
+    "grid_pool": 1308,
+    "phase_searches": [
+      {
+        "phase": [
+          0.3837374051640915,
+          0.6022465265418002,
+          0.3525975245233157
+        ],
+        "trials": [
+          {
+            "pitch": 3.1829082250238265,
+            "box_sites": 5400,
+            "inside": 1192
+          },
+          {
+            "pitch": 3.098575127257167,
+            "box_sites": 5400,
+            "inside": 1308
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 82,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.3837374051640915,
+      0.6022465265418002,
+      0.3525975245233157
+    ],
+    "closed_mesh": true,
+    "exact_queries": 123,
+    "depth_p90_over_nominal": 2.2358296574211174
+  },
+  {
+    "id": "00000764",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.014531996681951863,
+    "normalized_nominal_pitch": 0.014531996681951863,
+    "grid_pool": 1294,
+    "phase_searches": [
+      {
+        "phase": [
+          0.4026410313504313,
+          0.34134336861890435,
+          0.16193623202212482
+        ],
+        "trials": [
+          {
+            "pitch": 2.7305985663248094,
+            "box_sites": 18525,
+            "inside": 1294
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 86,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.4026410313504313,
+      0.34134336861890435,
+      0.16193623202212482
+    ],
+    "closed_mesh": true,
+    "exact_queries": 231,
+    "depth_p90_over_nominal": 1.374385289156916
+  },
+  {
+    "id": "00000403",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.013445516423822981,
+    "normalized_nominal_pitch": 0.015327831742392101,
+    "grid_pool": 1288,
+    "phase_searches": [
+      {
+        "phase": [
+          0.468331526926941,
+          0.9836956074576845,
+          0.7973982613912541
+        ],
+        "trials": [
+          {
+            "pitch": 4.830556257845655,
+            "box_sites": 6174,
+            "inside": 597
+          },
+          {
+            "pitch": 3.7678338811196106,
+            "box_sites": 14580,
+            "inside": 2439
+          },
+          {
+            "pitch": 4.266231772063634,
+            "box_sites": 9088,
+            "inside": 766
+          },
+          {
+            "pitch": 4.009295775506007,
+            "box_sites": 11628,
+            "inside": 1550
+          },
+          {
+            "pitch": 4.1357689757848215,
+            "box_sites": 11322,
+            "inside": 1448
+          },
+          {
+            "pitch": 4.20049390029414,
+            "box_sites": 10512,
+            "inside": 1343
+          },
+          {
+            "pitch": 4.233235232749812,
+            "box_sites": 10368,
+            "inside": 1356
+          },
+          {
+            "pitch": 4.249701477583624,
+            "box_sites": 9216,
+            "inside": 746
+          },
+          {
+            "pitch": 4.241460364494278,
+            "box_sites": 9216,
+            "inside": 712
+          },
+          {
+            "pitch": 4.237345802892306,
+            "box_sites": 10368,
+            "inside": 1288
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 344,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.468331526926941,
+      0.9836956074576845,
+      0.7973982613912541
+    ],
+    "closed_mesh": true,
+    "exact_queries": 4238,
+    "depth_p90_over_nominal": 0.3013018667519424
+  },
+  {
+    "id": "00000162",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.030150408739572265,
+    "normalized_nominal_pitch": 0.030150408739572265,
+    "grid_pool": 1292,
+    "phase_searches": [
+      {
+        "phase": [
+          0.4043948294380465,
+          0.3134597479888499,
+          0.5686068259666626
+        ],
+        "trials": [
+          {
+            "pitch": 1.0841517307510524,
+            "box_sites": 3174,
+            "inside": 1292
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 10,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.4043948294380465,
+      0.3134597479888499,
+      0.5686068259666626
+    ],
+    "closed_mesh": true,
+    "exact_queries": 14,
+    "depth_p90_over_nominal": 1.651871949238549
+  },
+  {
+    "id": "00000974",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.05161055205851688,
+    "normalized_nominal_pitch": 0.051073344559951876,
+    "grid_pool": 1301,
+    "phase_searches": [
+      {
+        "phase": [
+          0.4863276448471211,
+          0.7235599060814588,
+          0.10038532309566506
+        ],
+        "trials": [
+          {
+            "pitch": 7.222726749416953,
+            "box_sites": 1404,
+            "inside": 1317
+          },
+          {
+            "pitch": 7.273285836662871,
+            "box_sites": 1404,
+            "inside": 1317
+          },
+          {
+            "pitch": 7.324198837519511,
+            "box_sites": 1287,
+            "inside": 1250
+          },
+          {
+            "pitch": 7.298697943457677,
+            "box_sites": 1404,
+            "inside": 1301
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 55,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.4863276448471211,
+      0.7235599060814588,
+      0.10038532309566506
+    ],
+    "closed_mesh": true,
+    "exact_queries": 14,
+    "depth_p90_over_nominal": 2.5651828978055953
+  },
+  {
+    "id": "00000723",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.03190620000498529,
+    "normalized_nominal_pitch": 0.03208670310403372,
+    "grid_pool": 1292,
+    "phase_searches": [
+      {
+        "phase": [
+          0.16077094413783866,
+          0.9807399772586994,
+          0.5852231846473596
+        ],
+        "trials": [
+          {
+            "pitch": 0.8865572393686564,
+            "box_sites": 5415,
+            "inside": 1249
+          },
+          {
+            "pitch": 0.8766106757573009,
+            "box_sites": 5776,
+            "inside": 1316
+          },
+          {
+            "pitch": 0.8815699295577663,
+            "box_sites": 5415,
+            "inside": 1292
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 42,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.16077094413783866,
+      0.9807399772586994,
+      0.5852231846473596
+    ],
+    "closed_mesh": true,
+    "exact_queries": 81,
+    "depth_p90_over_nominal": 2.1703315367700746
+  },
+  {
+    "id": "00000775",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.031106999822533815,
+    "normalized_nominal_pitch": 0.030731047589093147,
+    "grid_pool": 1286,
+    "phase_searches": [
+      {
+        "phase": [
+          0.09268132435939613,
+          0.9956953746626874,
+          0.7212121733391994
+        ],
+        "trials": [
+          {
+            "pitch": 0.42628727920349335,
+            "box_sites": 6426,
+            "inside": 1340
+          },
+          {
+            "pitch": 0.43150231960324786,
+            "box_sites": 6426,
+            "inside": 1286
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 67,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.09268132435939613,
+      0.9956953746626874,
+      0.7212121733391994
+    ],
+    "closed_mesh": true,
+    "exact_queries": 241,
+    "depth_p90_over_nominal": 1.5865479403393712
+  },
+  {
+    "id": "00000519",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.018698409350097926,
+    "normalized_nominal_pitch": 0.018698409350097926,
+    "grid_pool": 1304,
+    "phase_searches": [
+      {
+        "phase": [
+          0.5882224514667534,
+          0.045878244225376674,
+          0.050980299367269555
+        ],
+        "trials": [
+          {
+            "pitch": 6.149555135956925,
+            "box_sites": 17766,
+            "inside": 1304
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 383,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.5882224514667534,
+      0.045878244225376674,
+      0.050980299367269555
+    ],
+    "closed_mesh": true,
+    "exact_queries": 619,
+    "depth_p90_over_nominal": 0.183932512382721
+  },
+  {
+    "id": "00000840",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.004669183006475061,
+    "normalized_nominal_pitch": 0.004735244401115017,
+    "grid_pool": 1284,
+    "phase_searches": [
+      {
+        "phase": [
+          0.7229366329023412,
+          0.7302875392393795,
+          0.058046357028525675
+        ],
+        "trials": [
+          {
+            "pitch": 4.571249111732237,
+            "box_sites": 1899,
+            "inside": 1266
+          },
+          {
+            "pitch": 4.539250367950111,
+            "box_sites": 1908,
+            "inside": 1272
+          },
+          {
+            "pitch": 4.50747561537446,
+            "box_sites": 1926,
+            "inside": 1284
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 182,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.7229366329023412,
+      0.7302875392393795,
+      0.058046357028525675
+    ],
+    "closed_mesh": true,
+    "exact_queries": 2807,
+    "depth_p90_over_nominal": 0.9412879195970949
+  },
+  {
+    "id": "00000132",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.02552818747139776,
+    "normalized_nominal_pitch": 0.026317256759719142,
+    "grid_pool": 1311,
+    "phase_searches": [
+      {
+        "phase": [
+          0.6692957587136054,
+          0.39555493545201115,
+          0.45795909915615995
+        ],
+        "trials": [
+          {
+            "pitch": 0.5975325033622247,
+            "box_sites": 2187,
+            "inside": 1230
+          },
+          {
+            "pitch": 0.5878173493387032,
+            "box_sites": 2187,
+            "inside": 1266
+          },
+          {
+            "pitch": 0.5837026278933323,
+            "box_sites": 2268,
+            "inside": 1275
+          },
+          {
+            "pitch": 0.579616709498079,
+            "box_sites": 2352,
+            "inside": 1311
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 22,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.6692957587136054,
+      0.39555493545201115,
+      0.45795909915615995
+    ],
+    "closed_mesh": true,
+    "exact_queries": 114,
+    "depth_p90_over_nominal": 1.2759307256448753
+  },
+  {
+    "id": "00000146",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.01952294562116266,
+    "normalized_nominal_pitch": 0.021425057086475047,
+    "grid_pool": 1440,
+    "phase_searches": [
+      {
+        "phase": [
+          0.5266562846348828,
+          0.028140155217149965,
+          0.7059962383025836
+        ],
+        "trials": [
+          {
+            "pitch": 11.320735186602219,
+            "box_sites": 5280,
+            "inside": 1144
+          },
+          {
+            "pitch": 10.87082409910854,
+            "box_sites": 5520,
+            "inside": 1610
+          },
+          {
+            "pitch": 11.093499037100125,
+            "box_sites": 5400,
+            "inside": 1620
+          },
+          {
+            "pitch": 11.206541165401447,
+            "box_sites": 5280,
+            "inside": 1540
+          },
+          {
+            "pitch": 11.263493458570764,
+            "box_sites": 5280,
+            "inside": 1540
+          },
+          {
+            "pitch": 11.292078051470684,
+            "box_sites": 5280,
+            "inside": 1188
+          },
+          {
+            "pitch": 11.2777766987297,
+            "box_sites": 5280,
+            "inside": 1188
+          },
+          {
+            "pitch": 11.270632816011874,
+            "box_sites": 5280,
+            "inside": 1232
+          },
+          {
+            "pitch": 11.26706257181093,
+            "box_sites": 5280,
+            "inside": 1232
+          }
+        ]
+      },
+      {
+        "phase": [
+          0.8289249745096231,
+          0.8381576460229139,
+          0.12340348811823387
+        ],
+        "trials": [
+          {
+            "pitch": 11.320735186602219,
+            "box_sites": 4950,
+            "inside": 1215
+          },
+          {
+            "pitch": 11.09121744119195,
+            "box_sites": 4950,
+            "inside": 1215
+          },
+          {
+            "pitch": 10.866352962074897,
+            "box_sites": 5060,
+            "inside": 1150
+          },
+          {
+            "pitch": 10.452710364150873,
+            "box_sites": 6336,
+            "inside": 1488
+          },
+          {
+            "pitch": 10.657525051680706,
+            "box_sites": 5640,
+            "inside": 1598
+          },
+          {
+            "pitch": 10.761432474987615,
+            "box_sites": 5170,
+            "inside": 799
+          },
+          {
+            "pitch": 10.709352743940729,
+            "box_sites": 5640,
+            "inside": 1269
+          },
+          {
+            "pitch": 10.683407469334576,
+            "box_sites": 5640,
+            "inside": 1269
+          },
+          {
+            "pitch": 10.670458412914883,
+            "box_sites": 5640,
+            "inside": 1598
+          },
+          {
+            "pitch": 10.676930978036657,
+            "box_sites": 5640,
+            "inside": 1598
+          },
+          {
+            "pitch": 10.680168732764784,
+            "box_sites": 5640,
+            "inside": 1269
+          }
+        ]
+      },
+      {
+        "phase": [
+          0.9953989324837631,
+          0.5812007161099956,
+          0.4675574446706193
+        ],
+        "trials": [
+          {
+            "pitch": 11.320735186602219,
+            "box_sites": 4840,
+            "inside": 1188
+          },
+          {
+            "pitch": 11.008444076976613,
+            "box_sites": 4950,
+            "inside": 1125
+          },
+          {
+            "pitch": 10.512094994172136,
+            "box_sites": 5760,
+            "inside": 1536
+          },
+          {
+            "pitch": 10.757407209695547,
+            "box_sites": 5640,
+            "inside": 1598
+          },
+          {
+            "pitch": 10.88220178462054,
+            "box_sites": 5520,
+            "inside": 1564
+          },
+          {
+            "pitch": 10.945140920991848,
+            "box_sites": 5520,
+            "inside": 1610
+          },
+          {
+            "pitch": 10.976746865231386,
+            "box_sites": 5060,
+            "inside": 1150
+          },
+          {
+            "pitch": 10.960932501115634,
+            "box_sites": 5520,
+            "inside": 1610
+          },
+          {
+            "pitch": 10.968836833121086,
+            "box_sites": 5060,
+            "inside": 1150
+          },
+          {
+            "pitch": 10.96488395486205,
+            "box_sites": 5520,
+            "inside": 1610
+          }
+        ]
+      },
+      {
+        "phase": [
+          0.6722305592310277,
+          0.9024274033571462,
+          0.7666295123374448
+        ],
+        "trials": [
+          {
+            "pitch": 11.320735186602219,
+            "box_sites": 4840,
+            "inside": 1144
+          },
+          {
+            "pitch": 10.87082409910854,
+            "box_sites": 5060,
+            "inside": 1104
+          },
+          {
+            "pitch": 10.315683013005224,
+            "box_sites": 6336,
+            "inside": 1440
+          },
+          {
+            "pitch": 10.589616399876899,
+            "box_sites": 6204,
+            "inside": 1551
+          },
+          {
+            "pitch": 10.729299005997401,
+            "box_sites": 5060,
+            "inside": 1104
+          },
+          {
+            "pitch": 10.659228898616119,
+            "box_sites": 6204,
+            "inside": 1598
+          },
+          {
+            "pitch": 10.694206563678332,
+            "box_sites": 5566,
+            "inside": 1058
+          },
+          {
+            "pitch": 10.676703407481648,
+            "box_sites": 5687,
+            "inside": 1081
+          },
+          {
+            "pitch": 10.667962575064724,
+            "box_sites": 6204,
+            "inside": 1598
+          },
+          {
+            "pitch": 10.672332096410805,
+            "box_sites": 5687,
+            "inside": 1081
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 37,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.6722305592310277,
+      0.9024274033571462,
+      0.7666295123374448
+    ],
+    "closed_mesh": true,
+    "exact_queries": 15512,
+    "depth_p90_over_nominal": 0.5193314883567525
+  },
+  {
+    "id": "00000272",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.03305885256735324,
+    "normalized_nominal_pitch": 0.033379702099930915,
+    "grid_pool": 1291,
+    "phase_searches": [
+      {
+        "phase": [
+          0.1285698638105618,
+          0.865942403416936,
+          0.7507368547638782
+        ],
+        "trials": [
+          {
+            "pitch": 1.7219801843991793,
+            "box_sites": 4788,
+            "inside": 1107
+          },
+          {
+            "pitch": 1.6355224829600827,
+            "box_sites": 5700,
+            "inside": 1491
+          },
+          {
+            "pitch": 1.6781946570039505,
+            "box_sites": 5415,
+            "inside": 1406
+          },
+          {
+            "pitch": 1.699946453546517,
+            "box_sites": 5130,
+            "inside": 1317
+          },
+          {
+            "pitch": 1.710927849895127,
+            "box_sites": 4788,
+            "inside": 1120
+          },
+          {
+            "pitch": 1.7054283129768864,
+            "box_sites": 5130,
+            "inside": 1291
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 133,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.1285698638105618,
+      0.865942403416936,
+      0.7507368547638782
+    ],
+    "closed_mesh": true,
+    "exact_queries": 235,
+    "depth_p90_over_nominal": 0.8165512426478733
+  },
+  {
+    "id": "00000543",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.024851464849894974,
+    "normalized_nominal_pitch": 0.024697762817230826,
+    "grid_pool": 1286,
+    "phase_searches": [
+      {
+        "phase": [
+          0.31976113773647563,
+          0.33123220737575865,
+          0.2352751101733619
+        ],
+        "trials": [
+          {
+            "pitch": 3.0828712324969496,
+            "box_sites": 9537,
+            "inside": 1341
+          },
+          {
+            "pitch": 3.1213620073922916,
+            "box_sites": 9248,
+            "inside": 1279
+          },
+          {
+            "pitch": 3.1020569206251887,
+            "box_sites": 9248,
+            "inside": 1286
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 59,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.31976113773647563,
+      0.33123220737575865,
+      0.2352751101733619
+    ],
+    "closed_mesh": true,
+    "exact_queries": 173,
+    "depth_p90_over_nominal": 1.463539182164031
+  },
+  {
+    "id": "00000358",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.01987663714753837,
+    "normalized_nominal_pitch": 0.020016754428538137,
+    "grid_pool": 1291,
+    "phase_searches": [
+      {
+        "phase": [
+          0.2581394307753191,
+          0.9849000306072632,
+          0.21864752381941321
+        ],
+        "trials": [
+          {
+            "pitch": 3.377260120820471,
+            "box_sites": 13932,
+            "inside": 1270
+          },
+          {
+            "pitch": 3.353619299974728,
+            "box_sites": 14256,
+            "inside": 1291
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 69,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.2581394307753191,
+      0.9849000306072632,
+      0.21864752381941321
+    ],
+    "closed_mesh": true,
+    "exact_queries": 190,
+    "depth_p90_over_nominal": 1.3847526778817076
+  },
+  {
+    "id": "00000379",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.011861096665654828,
+    "normalized_nominal_pitch": 0.011253865987212192,
+    "grid_pool": 1296,
+    "phase_searches": [
+      {
+        "phase": [
+          0.32803137648491365,
+          0.3697416425279344,
+          0.565413525824771
+        ],
+        "trials": [
+          {
+            "pitch": 2.2808464231166443,
+            "box_sites": 7812,
+            "inside": 1374
+          },
+          {
+            "pitch": 2.328113326448132,
+            "box_sites": 7380,
+            "inside": 1404
+          },
+          {
+            "pitch": 2.3935305859199887,
+            "box_sites": 6960,
+            "inside": 1326
+          },
+          {
+            "pitch": 2.414344940109088,
+            "box_sites": 6873,
+            "inside": 1239
+          },
+          {
+            "pitch": 2.403915235425797,
+            "box_sites": 6873,
+            "inside": 1296
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 84,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.32803137648491365,
+      0.3697416425279344,
+      0.565413525824771
+    ],
+    "closed_mesh": true,
+    "exact_queries": 838,
+    "depth_p90_over_nominal": 0.7779779374940816
+  },
+  {
+    "id": "00000629",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.03727535031409249,
+    "normalized_nominal_pitch": 0.03796635583756918,
+    "grid_pool": 1298,
+    "phase_searches": [
+      {
+        "phase": [
+          0.6541985686045249,
+          0.4208334021470047,
+          0.9114764689378851
+        ],
+        "trials": [
+          {
+            "pitch": 3.866673607284087,
+            "box_sites": 2352,
+            "inside": 1262
+          },
+          {
+            "pitch": 3.8365111183740006,
+            "box_sites": 2352,
+            "inside": 1276
+          },
+          {
+            "pitch": 3.8096555405453825,
+            "box_sites": 2352,
+            "inside": 1279
+          },
+          {
+            "pitch": 3.7829879517615645,
+            "box_sites": 2352,
+            "inside": 1327
+          },
+          {
+            "pitch": 3.796298329984733,
+            "box_sites": 2352,
+            "inside": 1298
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 57,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.6541985686045249,
+      0.4208334021470047,
+      0.9114764689378851
+    ],
+    "closed_mesh": true,
+    "exact_queries": 122,
+    "depth_p90_over_nominal": 1.547159835705265
+  },
+  {
+    "id": "00000526",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.03505808996002027,
+    "normalized_nominal_pitch": 0.03551148274126163,
+    "grid_pool": 1357,
+    "phase_searches": [
+      {
+        "phase": [
+          0.8313052233919304,
+          0.9284808454722263,
+          0.5532573010636052
+        ],
+        "trials": [
+          {
+            "pitch": 0.7717114254966242,
+            "box_sites": 2772,
+            "inside": 1190
+          },
+          {
+            "pitch": 0.7508440543689457,
+            "box_sites": 3105,
+            "inside": 1395
+          },
+          {
+            "pitch": 0.76120623718065,
+            "box_sites": 2970,
+            "inside": 1358
+          },
+          {
+            "pitch": 0.7664408329359813,
+            "box_sites": 2772,
+            "inside": 1190
+          },
+          {
+            "pitch": 0.7638190508627037,
+            "box_sites": 2772,
+            "inside": 1190
+          },
+          {
+            "pitch": 0.7625115248926367,
+            "box_sites": 2970,
+            "inside": 1273
+          },
+          {
+            "pitch": 0.7618586014940065,
+            "box_sites": 2970,
+            "inside": 1357
+          },
+          {
+            "pitch": 0.7621849932777255,
+            "box_sites": 2970,
+            "inside": 1273
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 88,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.8313052233919304,
+      0.9284808454722263,
+      0.5532573010636052
+    ],
+    "closed_mesh": true,
+    "exact_queries": 447,
+    "depth_p90_over_nominal": 1.2174083619908451
+  },
+  {
+    "id": "00000684",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.021138769124972867,
+    "normalized_nominal_pitch": 0.021663901165096845,
+    "grid_pool": 1311,
+    "phase_searches": [
+      {
+        "phase": [
+          0.32571061041930316,
+          0.969948768439671,
+          0.5222892080083381
+        ],
+        "trials": [
+          {
+            "pitch": 4.752056239798512,
+            "box_sites": 6192,
+            "inside": 1259
+          },
+          {
+            "pitch": 4.711248121465464,
+            "box_sites": 6192,
+            "inside": 1275
+          },
+          {
+            "pitch": 4.678269384615206,
+            "box_sites": 6336,
+            "inside": 1258
+          },
+          {
+            "pitch": 4.636866599254465,
+            "box_sites": 6864,
+            "inside": 1311
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 42,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.32571061041930316,
+      0.969948768439671,
+      0.5222892080083381
+    ],
+    "closed_mesh": true,
+    "exact_queries": 213,
+    "depth_p90_over_nominal": 1.735609526104311
+  },
+  {
+    "id": "00000960",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.017737472405240432,
+    "normalized_nominal_pitch": 0.008388443146837024,
+    "grid_pool": 1302,
+    "phase_searches": [
+      {
+        "phase": [
+          0.007678516496452681,
+          0.0893720986642137,
+          0.9628418322893134
+        ],
+        "trials": [
+          {
+            "pitch": 43.39036548414935,
+            "box_sites": 7225,
+            "inside": 5899
+          },
+          {
+            "pitch": 51.634534926137725,
+            "box_sites": 5041,
+            "inside": 4135
+          },
+          {
+            "pitch": 61.44509656210389,
+            "box_sites": 3600,
+            "inside": 2945
+          },
+          {
+            "pitch": 73.11966490890363,
+            "box_sites": 2550,
+            "inside": 2081
+          },
+          {
+            "pitch": 85.71116167715203,
+            "box_sites": 1849,
+            "inside": 1500
+          },
+          {
+            "pitch": 90.08385504899533,
+            "box_sites": 1681,
+            "inside": 1365
+          },
+          {
+            "pitch": 91.74949355394958,
+            "box_sites": 1600,
+            "inside": 1302
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [
+      2
+    ],
+    "jitter_retained_center": 19,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.007678516496452681,
+      0.0893720986642137,
+      0.9628418322893134
+    ],
+    "closed_mesh": true,
+    "exact_queries": 967,
+    "depth_p90_over_nominal": 0.09914989649344891
+  },
+  {
+    "id": "00000559",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.020698299893786243,
+    "normalized_nominal_pitch": 0.020417716044681473,
+    "grid_pool": 1284,
+    "phase_searches": [
+      {
+        "phase": [
+          0.43060828665121675,
+          0.39414806904179556,
+          0.9885852692716397
+        ],
+        "trials": [
+          {
+            "pitch": 0.36836298604686096,
+            "box_sites": 2160,
+            "inside": 1346
+          },
+          {
+            "pitch": 0.37342509506368593,
+            "box_sites": 2160,
+            "inside": 1284
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 12,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.43060828665121675,
+      0.39414806904179556,
+      0.9885852692716397
+    ],
+    "closed_mesh": true,
+    "exact_queries": 29,
+    "depth_p90_over_nominal": 0.8271374290933283
+  },
+  {
+    "id": "00000250",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.02577370866230875,
+    "normalized_nominal_pitch": 0.026172814915062605,
+    "grid_pool": 1383,
+    "phase_searches": [
+      {
+        "phase": [
+          0.745120998204336,
+          0.03252304308632281,
+          0.39592347439642783
+        ],
+        "trials": [
+          {
+            "pitch": 5.911699256824563,
+            "box_sites": 4760,
+            "inside": 1410
+          },
+          {
+            "pitch": 6.086456633065597,
+            "box_sites": 4158,
+            "inside": 1045
+          },
+          {
+            "pitch": 5.998441560471255,
+            "box_sites": 4284,
+            "inside": 1125
+          },
+          {
+            "pitch": 5.9549124691420525,
+            "box_sites": 4760,
+            "inside": 1480
+          },
+          {
+            "pitch": 5.976637386011484,
+            "box_sites": 4284,
+            "inside": 1125
+          },
+          {
+            "pitch": 5.965765038408766,
+            "box_sites": 4760,
+            "inside": 1480
+          },
+          {
+            "pitch": 5.971198737666841,
+            "box_sites": 4760,
+            "inside": 1483
+          },
+          {
+            "pitch": 5.973917442921707,
+            "box_sites": 4760,
+            "inside": 1483
+          }
+        ]
+      },
+      {
+        "phase": [
+          0.9838500978972256,
+          0.42604382939887997,
+          0.2884194618307969
+        ],
+        "trials": [
+          {
+            "pitch": 5.911699256824563,
+            "box_sites": 4284,
+            "inside": 1069
+          },
+          {
+            "pitch": 5.549886005276391,
+            "box_sites": 5400,
+            "inside": 1604
+          },
+          {
+            "pitch": 5.72793653708327,
+            "box_sites": 4725,
+            "inside": 1092
+          },
+          {
+            "pitch": 5.638208476659031,
+            "box_sites": 5400,
+            "inside": 1483
+          },
+          {
+            "pitch": 5.68289541845949,
+            "box_sites": 5250,
+            "inside": 1448
+          },
+          {
+            "pitch": 5.705371530743395,
+            "box_sites": 5250,
+            "inside": 1460
+          },
+          {
+            "pitch": 5.716642900215108,
+            "box_sites": 5250,
+            "inside": 1463
+          },
+          {
+            "pitch": 5.722286932477241,
+            "box_sites": 5250,
+            "inside": 1463
+          },
+          {
+            "pitch": 5.725111037893547,
+            "box_sites": 5250,
+            "inside": 1463
+          }
+        ]
+      },
+      {
+        "phase": [
+          0.8406052961400893,
+          0.15542368247176797,
+          0.7065825281746516
+        ],
+        "trials": [
+          {
+            "pitch": 5.911699256824563,
+            "box_sites": 4284,
+            "inside": 1122
+          },
+          {
+            "pitch": 5.640129989210678,
+            "box_sites": 5040,
+            "inside": 1468
+          },
+          {
+            "pitch": 5.774318337744352,
+            "box_sites": 4900,
+            "inside": 1448
+          },
+          {
+            "pitch": 5.84260502052909,
+            "box_sites": 4760,
+            "inside": 1405
+          },
+          {
+            "pitch": 5.877050600239994,
+            "box_sites": 4760,
+            "inside": 1396
+          },
+          {
+            "pitch": 5.894349469259447,
+            "box_sites": 4760,
+            "inside": 1399
+          },
+          {
+            "pitch": 5.903017988866825,
+            "box_sites": 4284,
+            "inside": 1122
+          },
+          {
+            "pitch": 5.898682136690037,
+            "box_sites": 4284,
+            "inside": 1048
+          },
+          {
+            "pitch": 5.89651540502771,
+            "box_sites": 4284,
+            "inside": 1048
+          }
+        ]
+      },
+      {
+        "phase": [
+          0.35007221134892175,
+          0.9071616170009268,
+          0.9064465905192559
+        ],
+        "trials": [
+          {
+            "pitch": 5.911699256824563,
+            "box_sites": 4410,
+            "inside": 1275
+          },
+          {
+            "pitch": 5.870317362026791,
+            "box_sites": 4410,
+            "inside": 1275
+          },
+          {
+            "pitch": 5.829225140492603,
+            "box_sites": 4410,
+            "inside": 1278
+          },
+          {
+            "pitch": 5.788420564509155,
+            "box_sites": 4410,
+            "inside": 1385
+          },
+          {
+            "pitch": 5.80878702298347,
+            "box_sites": 4410,
+            "inside": 1385
+          },
+          {
+            "pitch": 5.818997108621247,
+            "box_sites": 4410,
+            "inside": 1385
+          },
+          {
+            "pitch": 5.8241088793075235,
+            "box_sites": 4410,
+            "inside": 1278
+          },
+          {
+            "pitch": 5.821552432898446,
+            "box_sites": 4410,
+            "inside": 1383
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 61,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.35007221134892175,
+      0.9071616170009268,
+      0.9064465905192559
+    ],
+    "closed_mesh": true,
+    "exact_queries": 4311,
+    "depth_p90_over_nominal": 1.0894269293354808
+  },
+  {
+    "id": "00000103",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.017336594588913453,
+    "normalized_nominal_pitch": 0.017579337701787254,
+    "grid_pool": 1320,
+    "phase_searches": [
+      {
+        "phase": [
+          0.5528802449050163,
+          0.6418316941023803,
+          0.920637843885505
+        ],
+        "trials": [
+          {
+            "pitch": 2.2585806910828263,
+            "box_sites": 2016,
+            "inside": 1248
+          },
+          {
+            "pitch": 2.2326447993622747,
+            "box_sites": 2016,
+            "inside": 1256
+          },
+          {
+            "pitch": 2.211712522027549,
+            "box_sites": 2052,
+            "inside": 1384
+          },
+          {
+            "pitch": 2.2221540135618927,
+            "box_sites": 2052,
+            "inside": 1370
+          },
+          {
+            "pitch": 2.2273932301596333,
+            "box_sites": 2052,
+            "inside": 1320
+          },
+          {
+            "pitch": 2.2300174688667,
+            "box_sites": 2052,
+            "inside": 1264
+          },
+          {
+            "pitch": 2.2287049632671003,
+            "box_sites": 2052,
+            "inside": 1264
+          },
+          {
+            "pitch": 2.228049000180273,
+            "box_sites": 2052,
+            "inside": 1264
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 51,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.5528802449050163,
+      0.6418316941023803,
+      0.920637843885505
+    ],
+    "closed_mesh": true,
+    "exact_queries": 1330,
+    "depth_p90_over_nominal": 1.851729456890534
+  },
+  {
+    "id": "00000237",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.050538601871648096,
+    "normalized_nominal_pitch": 0.051247307186318994,
+    "grid_pool": 1352,
+    "phase_searches": [
+      {
+        "phase": [
+          0.1344555862577984,
+          0.7722816043597917,
+          0.45617574027285357
+        ],
+        "trials": [
+          {
+            "pitch": 9.827481553475925,
+            "box_sites": 1300,
+            "inside": 1222
+          },
+          {
+            "pitch": 9.64669323242086,
+            "box_sites": 1540,
+            "inside": 1452
+          },
+          {
+            "pitch": 9.736667797232124,
+            "box_sites": 1300,
+            "inside": 1236
+          },
+          {
+            "pitch": 9.691576102259594,
+            "box_sites": 1430,
+            "inside": 1352
+          },
+          {
+            "pitch": 9.7140957859852,
+            "box_sites": 1430,
+            "inside": 1352
+          },
+          {
+            "pitch": 9.725375243075733,
+            "box_sites": 1300,
+            "inside": 1220
+          },
+          {
+            "pitch": 9.71973387834702,
+            "box_sites": 1300,
+            "inside": 1220
+          },
+          {
+            "pitch": 9.716914423238912,
+            "box_sites": 1300,
+            "inside": 1222
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 74,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.1344555862577984,
+      0.7722816043597917,
+      0.45617574027285357
+    ],
+    "closed_mesh": true,
+    "exact_queries": 244,
+    "depth_p90_over_nominal": 2.4052168332486055
+  },
+  {
+    "id": "00000683",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.020156402836154018,
+    "normalized_nominal_pitch": 0.019725231107992867,
+    "grid_pool": 1348,
+    "phase_searches": [
+      {
+        "phase": [
+          0.16861846420773008,
+          0.03336414039944213,
+          0.63332590463716
+        ],
+        "trials": [
+          {
+            "pitch": 3.998670848136517,
+            "box_sites": 13464,
+            "inside": 1712
+          },
+          {
+            "pitch": 4.392004119024308,
+            "box_sites": 10230,
+            "inside": 1142
+          },
+          {
+            "pitch": 4.190725335265722,
+            "box_sites": 11220,
+            "inside": 788
+          },
+          {
+            "pitch": 4.093571940332083,
+            "box_sites": 12705,
+            "inside": 1203
+          },
+          {
+            "pitch": 4.045843148535981,
+            "box_sites": 13464,
+            "inside": 1518
+          },
+          {
+            "pitch": 4.069637574506077,
+            "box_sites": 13090,
+            "inside": 1366
+          },
+          {
+            "pitch": 4.081587213611782,
+            "box_sites": 13090,
+            "inside": 1374
+          },
+          {
+            "pitch": 4.0875751845879735,
+            "box_sites": 12705,
+            "inside": 1199
+          },
+          {
+            "pitch": 4.084580101808641,
+            "box_sites": 13090,
+            "inside": 1364
+          },
+          {
+            "pitch": 4.0860773687749505,
+            "box_sites": 13090,
+            "inside": 1348
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 374,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.16861846420773008,
+      0.03336414039944213,
+      0.63332590463716
+    ],
+    "closed_mesh": true,
+    "exact_queries": 4492,
+    "depth_p90_over_nominal": 0.2890659544527379
+  },
+  {
+    "id": "00000721",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.0301893839675882,
+    "normalized_nominal_pitch": 0.03004764962960263,
+    "grid_pool": 1280,
+    "phase_searches": [
+      {
+        "phase": [
+          0.1693997930509008,
+          0.1561699618612029,
+          0.8018243402717077
+        ],
+        "trials": [
+          {
+            "pitch": 0.6361270806616701,
+            "box_sites": 7182,
+            "inside": 1329
+          },
+          {
+            "pitch": 0.6421424393313944,
+            "box_sites": 6840,
+            "inside": 1187
+          },
+          {
+            "pitch": 0.6391276830969251,
+            "box_sites": 6840,
+            "inside": 1280
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 66,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.1693997930509008,
+      0.1561699618612029,
+      0.8018243402717077
+    ],
+    "closed_mesh": true,
+    "exact_queries": 115,
+    "depth_p90_over_nominal": 2.193165801134673
+  },
+  {
+    "id": "00000395",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.01879175569330783,
+    "normalized_nominal_pitch": 0.018404988845970305,
+    "grid_pool": 1341,
+    "phase_searches": [
+      {
+        "phase": [
+          0.13305677280455241,
+          0.07819347964490775,
+          0.4074866057163705
+        ],
+        "trials": [
+          {
+            "pitch": 407.2421950381023,
+            "box_sites": 24200,
+            "inside": 1453
+          },
+          {
+            "pitch": 423.5003788536205,
+            "box_sites": 21168,
+            "inside": 877
+          },
+          {
+            "pitch": 415.2917334643399,
+            "box_sites": 21672,
+            "inside": 1361
+          },
+          {
+            "pitch": 419.3759726747882,
+            "box_sites": 21672,
+            "inside": 806
+          },
+          {
+            "pitch": 417.328856736994,
+            "box_sites": 21672,
+            "inside": 929
+          },
+          {
+            "pitch": 416.3090490717172,
+            "box_sites": 21672,
+            "inside": 1175
+          },
+          {
+            "pitch": 415.80008014174837,
+            "box_sites": 21672,
+            "inside": 1341
+          },
+          {
+            "pitch": 416.0544867775795,
+            "box_sites": 21672,
+            "inside": 1179
+          },
+          {
+            "pitch": 415.9272640083258,
+            "box_sites": 21672,
+            "inside": 1178
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 382,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.13305677280455241,
+      0.07819347964490775,
+      0.4074866057163705
+    ],
+    "closed_mesh": true,
+    "exact_queries": 3753,
+    "depth_p90_over_nominal": 0.27520458856823005
+  },
+  {
+    "id": "00000699",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.030755747131626314,
+    "normalized_nominal_pitch": 0.03030135176337203,
+    "grid_pool": 1317,
+    "phase_searches": [
+      {
+        "phase": [
+          0.8559929033269164,
+          0.6301153350615896,
+          0.6775364290625394
+        ],
+        "trials": [
+          {
+            "pitch": 3.546682292794246,
+            "box_sites": 1428,
+            "inside": 1351
+          },
+          {
+            "pitch": 3.599867907056619,
+            "box_sites": 1377,
+            "inside": 1317
+          },
+          {
+            "pitch": 3.6250669824060147,
+            "box_sites": 1296,
+            "inside": 1236
+          },
+          {
+            "pitch": 3.6124454723765718,
+            "box_sites": 1296,
+            "inside": 1236
+          },
+          {
+            "pitch": 3.6061512062031467,
+            "box_sites": 1377,
+            "inside": 1317
+          },
+          {
+            "pitch": 3.6092969672158968,
+            "box_sites": 1296,
+            "inside": 1236
+          },
+          {
+            "pitch": 3.6077237438405625,
+            "box_sites": 1377,
+            "inside": 1317
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 158,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.8559929033269164,
+      0.6301153350615896,
+      0.6775364290625394
+    ],
+    "closed_mesh": true,
+    "exact_queries": 220,
+    "depth_p90_over_nominal": 1.216469631486117
+  },
+  {
+    "id": "00000970",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.024767296055975784,
+    "normalized_nominal_pitch": 0.02314094238137303,
+    "grid_pool": 1287,
+    "phase_searches": [
+      {
+        "phase": [
+          0.24848816861789325,
+          0.49245820013417263,
+          0.2894907327466745
+        ],
+        "trials": [
+          {
+            "pitch": 3.2194033081175344,
+            "box_sites": 5120,
+            "inside": 1584
+          },
+          {
+            "pitch": 3.445664119535472,
+            "box_sites": 4440,
+            "inside": 1287
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 84,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.24848816861789325,
+      0.49245820013417263,
+      0.2894907327466745
+    ],
+    "closed_mesh": true,
+    "exact_queries": 101,
+    "depth_p90_over_nominal": 0.7308201896454788
+  },
+  {
+    "id": "00000643",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.01444524355855484,
+    "normalized_nominal_pitch": 0.01444524355855484,
+    "grid_pool": 1315,
+    "phase_searches": [
+      {
+        "phase": [
+          0.09609018607308839,
+          0.16827369891747956,
+          0.457067522486828
+        ],
+        "trials": [
+          {
+            "pitch": 0.6650918990154375,
+            "box_sites": 5280,
+            "inside": 1315
+          },
+          {
+            "pitch": 0.6697475423085455,
+            "box_sites": 5280,
+            "inside": 1188
+          },
+          {
+            "pitch": 0.6674156611699433,
+            "box_sites": 5280,
+            "inside": 1264
+          },
+          {
+            "pitch": 0.6662527669887469,
+            "box_sites": 5280,
+            "inside": 1316
+          },
+          {
+            "pitch": 0.6668339605824667,
+            "box_sites": 5280,
+            "inside": 1268
+          },
+          {
+            "pitch": 0.6665433004390138,
+            "box_sites": 5280,
+            "inside": 1322
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 141,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.09609018607308839,
+      0.16827369891747956,
+      0.457067522486828
+    ],
+    "closed_mesh": true,
+    "exact_queries": 1086,
+    "depth_p90_over_nominal": 1.1237085716602766
+  },
+  {
+    "id": "00000544",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.05314665271129503,
+    "normalized_nominal_pitch": 0.05314665271129503,
+    "grid_pool": 1320,
+    "phase_searches": [
+      {
+        "phase": [
+          0.15303459768732564,
+          0.36461121329382773,
+          0.8917916915284405
+        ],
+        "trials": [
+          {
+            "pitch": 9.622250656004619,
+            "box_sites": 1320,
+            "inside": 1320
+          },
+          {
+            "pitch": 9.691265057966696,
+            "box_sites": 1210,
+            "inside": 1210
+          },
+          {
+            "pitch": 9.656696203233002,
+            "box_sites": 1210,
+            "inside": 1210
+          },
+          {
+            "pitch": 9.63945804370744,
+            "box_sites": 1210,
+            "inside": 1210
+          },
+          {
+            "pitch": 9.63085050681366,
+            "box_sites": 1320,
+            "inside": 1320
+          },
+          {
+            "pitch": 9.635153314070763,
+            "box_sites": 1210,
+            "inside": 1210
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 84,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.15303459768732564,
+      0.36461121329382773,
+      0.8917916915284405
+    ],
+    "closed_mesh": true,
+    "exact_queries": 126,
+    "depth_p90_over_nominal": 2.744531670862412
+  },
+  {
+    "id": "00000724",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.03517414686511024,
+    "normalized_nominal_pitch": 0.03660857897080388,
+    "grid_pool": 1321,
+    "phase_searches": [
+      {
+        "phase": [
+          0.8248582083227589,
+          0.976362729792671,
+          0.9680736492745423
+        ],
+        "trials": [
+          {
+            "pitch": 1.379607109272173,
+            "box_sites": 2024,
+            "inside": 1146
+          },
+          {
+            "pitch": 1.325550033405845,
+            "box_sites": 2304,
+            "inside": 1321
+          },
+          {
+            "pitch": 1.352308489133552,
+            "box_sites": 2208,
+            "inside": 1343
+          },
+          {
+            "pitch": 1.3658896022511333,
+            "box_sites": 2024,
+            "inside": 1142
+          },
+          {
+            "pitch": 1.3590820815327742,
+            "box_sites": 2024,
+            "inside": 1167
+          },
+          {
+            "pitch": 1.3556910548816308,
+            "box_sites": 2024,
+            "inside": 1167
+          },
+          {
+            "pitch": 1.353998715715362,
+            "box_sites": 2024,
+            "inside": 1167
+          },
+          {
+            "pitch": 1.3531533385163008,
+            "box_sites": 2024,
+            "inside": 1166
+          },
+          {
+            "pitch": 1.3527308478684887,
+            "box_sites": 2208,
+            "inside": 1337
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 47,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.8248582083227589,
+      0.976362729792671,
+      0.9680736492745423
+    ],
+    "closed_mesh": true,
+    "exact_queries": 547,
+    "depth_p90_over_nominal": 1.058726093416053
+  },
+  {
+    "id": "00000302",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.018723065011112785,
+    "normalized_nominal_pitch": 0.01772983603035496,
+    "grid_pool": 1286,
+    "phase_searches": [
+      {
+        "phase": [
+          0.7464131101501157,
+          0.813281879437605,
+          0.8885802679653835
+        ],
+        "trials": [
+          {
+            "pitch": 4.350554699717636,
+            "box_sites": 27342,
+            "inside": 1395
+          },
+          {
+            "pitch": 4.463222434640163,
+            "box_sites": 25830,
+            "inside": 1380
+          },
+          {
+            "pitch": 4.56233728808857,
+            "box_sites": 23200,
+            "inside": 1318
+          },
+          {
+            "pitch": 4.594273649105189,
+            "box_sites": 23200,
+            "inside": 1286
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 58,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.7464131101501157,
+      0.813281879437605,
+      0.8885802679653835
+    ],
+    "closed_mesh": true,
+    "exact_queries": 230,
+    "depth_p90_over_nominal": 0.7540394237448905
+  },
+  {
+    "id": "00000408",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.028029407016191946,
+    "normalized_nominal_pitch": 0.028713360815057532,
+    "grid_pool": 1368,
+    "phase_searches": [
+      {
+        "phase": [
+          0.47387252681235903,
+          0.37650934289724447,
+          0.9489942328130457
+        ],
+        "trials": [
+          {
+            "pitch": 1.465132254230672,
+            "box_sites": 3780,
+            "inside": 1118
+          },
+          {
+            "pitch": 1.3961645047047126,
+            "box_sites": 4320,
+            "inside": 1503
+          },
+          {
+            "pitch": 1.4302327251377187,
+            "box_sites": 4185,
+            "inside": 1368
+          },
+          {
+            "pitch": 1.4475773197503141,
+            "box_sites": 4185,
+            "inside": 1272
+          },
+          {
+            "pitch": 1.4388788881883168,
+            "box_sites": 4185,
+            "inside": 1421
+          },
+          {
+            "pitch": 1.4432215507014006,
+            "box_sites": 4185,
+            "inside": 1267
+          },
+          {
+            "pitch": 1.4410485835955182,
+            "box_sites": 4185,
+            "inside": 1267
+          },
+          {
+            "pitch": 1.4399633272376307,
+            "box_sites": 4185,
+            "inside": 1422
+          },
+          {
+            "pitch": 1.4405058532145147,
+            "box_sites": 4185,
+            "inside": 1422
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 164,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.47387252681235903,
+      0.37650934289724447,
+      0.9489942328130457
+    ],
+    "closed_mesh": true,
+    "exact_queries": 1558,
+    "depth_p90_over_nominal": 0.6950229503902052
+  },
+  {
+    "id": "00000822",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.012732848817024186,
+    "normalized_nominal_pitch": 0.012781156125060318,
+    "grid_pool": 1328,
+    "phase_searches": [
+      {
+        "phase": [
+          0.4046548264488331,
+          0.6961425054112323,
+          0.6587384797501478
+        ],
+        "trials": [
+          {
+            "pitch": 2.3539494152982985,
+            "box_sites": 11025,
+            "inside": 1250
+          },
+          {
+            "pitch": 2.3281607273181857,
+            "box_sites": 11704,
+            "inside": 1397
+          },
+          {
+            "pitch": 2.3410195605315014,
+            "box_sites": 11550,
+            "inside": 1370
+          },
+          {
+            "pitch": 2.3474755857548355,
+            "box_sites": 11025,
+            "inside": 1263
+          },
+          {
+            "pitch": 2.344245350666652,
+            "box_sites": 11550,
+            "inside": 1330
+          },
+          {
+            "pitch": 2.345859912209007,
+            "box_sites": 11025,
+            "inside": 1275
+          },
+          {
+            "pitch": 2.345052492485242,
+            "box_sites": 11550,
+            "inside": 1328
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 83,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.4046548264488331,
+      0.6961425054112323,
+      0.6587384797501478
+    ],
+    "closed_mesh": true,
+    "exact_queries": 1189,
+    "depth_p90_over_nominal": 0.8781784284172335
+  },
+  {
+    "id": "00000770",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.02903465749049364,
+    "normalized_nominal_pitch": 0.030044941422633295,
+    "grid_pool": 1286,
+    "phase_searches": [
+      {
+        "phase": [
+          0.49101003197356574,
+          0.7723690592903455,
+          0.1406417152417807
+        ],
+        "trials": [
+          {
+            "pitch": 5.6074559067866865,
+            "box_sites": 6000,
+            "inside": 1166
+          },
+          {
+            "pitch": 5.418900950958396,
+            "box_sites": 6630,
+            "inside": 1286
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 43,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.49101003197356574,
+      0.7723690592903455,
+      0.1406417152417807
+    ],
+    "closed_mesh": true,
+    "exact_queries": 60,
+    "depth_p90_over_nominal": 1.3334759985339149
+  },
+  {
+    "id": "00000694",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.04395086020112516,
+    "normalized_nominal_pitch": 0.04395086020112516,
+    "grid_pool": 1280,
+    "phase_searches": [
+      {
+        "phase": [
+          0.17831829827450252,
+          0.3219013379733856,
+          0.9549599421310617
+        ],
+        "trials": [
+          {
+            "pitch": 0.1915773580983883,
+            "box_sites": 1280,
+            "inside": 1280
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 12,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.17831829827450252,
+      0.3219013379733856,
+      0.9549599421310617
+    ],
+    "closed_mesh": true,
+    "exact_queries": 6,
+    "depth_p90_over_nominal": 2.0881310174863357
+  },
+  {
+    "id": "00000133",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.02955033698354099,
+    "normalized_nominal_pitch": 0.029344922525859976,
+    "grid_pool": 1300,
+    "phase_searches": [
+      {
+        "phase": [
+          0.34189919724857476,
+          0.457481818741968,
+          0.3365655356237526
+        ],
+        "trials": [
+          {
+            "pitch": 0.6684530040455359,
+            "box_sites": 2304,
+            "inside": 1316
+          },
+          {
+            "pitch": 0.6731321750738546,
+            "box_sites": 2304,
+            "inside": 1300
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 23,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.34189919724857476,
+      0.457481818741968,
+      0.3365655356237526
+    ],
+    "closed_mesh": true,
+    "exact_queries": 34,
+    "depth_p90_over_nominal": 1.5627616089962584
+  },
+  {
+    "id": "00000587",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.014461533866683344,
+    "normalized_nominal_pitch": 0.014461533866683344,
+    "grid_pool": 1318,
+    "phase_searches": [
+      {
+        "phase": [
+          0.7704187966376439,
+          0.9250682223827428,
+          0.7880478447027245
+        ],
+        "trials": [
+          {
+            "pitch": 7.328445604928337,
+            "box_sites": 1496,
+            "inside": 1135
+          },
+          {
+            "pitch": 7.018694152558807,
+            "box_sites": 2343,
+            "inside": 1715
+          },
+          {
+            "pitch": 7.171897818196785,
+            "box_sites": 2277,
+            "inside": 1663
+          },
+          {
+            "pitch": 7.249749171161673,
+            "box_sites": 1518,
+            "inside": 1144
+          },
+          {
+            "pitch": 7.210718429056036,
+            "box_sites": 2277,
+            "inside": 1602
+          },
+          {
+            "pitch": 7.230207462758534,
+            "box_sites": 1518,
+            "inside": 1146
+          },
+          {
+            "pitch": 7.220456370452732,
+            "box_sites": 1518,
+            "inside": 1146
+          },
+          {
+            "pitch": 7.215585756999813,
+            "box_sites": 2277,
+            "inside": 1602
+          },
+          {
+            "pitch": 7.218020652899055,
+            "box_sites": 2277,
+            "inside": 1602
+          }
+        ]
+      },
+      {
+        "phase": [
+          0.036531776119107406,
+          0.6401090661573633,
+          0.3048304271408808
+        ],
+        "trials": [
+          {
+            "pitch": 7.328445604928337,
+            "box_sites": 2244,
+            "inside": 1318
+          },
+          {
+            "pitch": 7.379744724162834,
+            "box_sites": 2244,
+            "inside": 1266
+          },
+          {
+            "pitch": 7.35405043423583,
+            "box_sites": 2244,
+            "inside": 1326
+          },
+          {
+            "pitch": 7.366886377112062,
+            "box_sites": 2244,
+            "inside": 1195
+          },
+          {
+            "pitch": 7.3604656075935155,
+            "box_sites": 2244,
+            "inside": 1329
+          },
+          {
+            "pitch": 7.363675292527674,
+            "box_sites": 2244,
+            "inside": 1330
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 185,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.036531776119107406,
+      0.6401090661573633,
+      0.3048304271408808
+    ],
+    "closed_mesh": true,
+    "exact_queries": 5439,
+    "depth_p90_over_nominal": 0.5673982790719811
+  },
+  {
+    "id": "00000474",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.027682326045061125,
+    "normalized_nominal_pitch": 0.027682326045061125,
+    "grid_pool": 1311,
+    "phase_searches": [
+      {
+        "phase": [
+          0.47077218244991403,
+          0.32067707416728763,
+          0.55356660723132
+        ],
+        "trials": [
+          {
+            "pitch": 3.4292954895187076,
+            "box_sites": 5616,
+            "inside": 1311
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 108,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.47077218244991403,
+      0.32067707416728763,
+      0.55356660723132
+    ],
+    "closed_mesh": true,
+    "exact_queries": 111,
+    "depth_p90_over_nominal": 1.0006097600080495
+  },
+  {
+    "id": "00000631",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.018506217210645853,
+    "normalized_nominal_pitch": 0.01669020407470053,
+    "grid_pool": 1383,
+    "phase_searches": [
+      {
+        "phase": [
+          0.1982988763343022,
+          0.880224125109738,
+          0.12153702478860107
+        ],
+        "trials": [
+          {
+            "pitch": 25.939600524885464,
+            "box_sites": 18612,
+            "inside": 1043
+          },
+          {
+            "pitch": 24.15297036518826,
+            "box_sites": 23256,
+            "inside": 946
+          },
+          {
+            "pitch": 21.76941487409195,
+            "box_sites": 32928,
+            "inside": 3774
+          },
+          {
+            "pitch": 22.930242744494254,
+            "box_sites": 27560,
+            "inside": 1143
+          },
+          {
+            "pitch": 22.34229100760556,
+            "box_sites": 29315,
+            "inside": 1175
+          },
+          {
+            "pitch": 22.05399288524097,
+            "box_sites": 30576,
+            "inside": 2043
+          },
+          {
+            "pitch": 22.197673907905674,
+            "box_sites": 30030,
+            "inside": 1221
+          },
+          {
+            "pitch": 22.125716766555854,
+            "box_sites": 30030,
+            "inside": 1465
+          },
+          {
+            "pitch": 22.161666132371185,
+            "box_sites": 30030,
+            "inside": 1465
+          },
+          {
+            "pitch": 22.17966271299572,
+            "box_sites": 30030,
+            "inside": 1462
+          },
+          {
+            "pitch": 22.188666482923516,
+            "box_sites": 30030,
+            "inside": 1463
+          }
+        ]
+      },
+      {
+        "phase": [
+          0.6695030767434423,
+          0.45127157935605233,
+          0.3961664646838494
+        ],
+        "trials": [
+          {
+            "pitch": 25.939600524885464,
+            "box_sites": 19740,
+            "inside": 117
+          },
+          {
+            "pitch": 20.232888409410663,
+            "box_sites": 40500,
+            "inside": 226
+          },
+          {
+            "pitch": 15.781652959340317,
+            "box_sites": 84854,
+            "inside": 2316
+          },
+          {
+            "pitch": 17.869203206701137,
+            "box_sites": 58956,
+            "inside": 574
+          },
+          {
+            "pitch": 16.79302127873625,
+            "box_sites": 71280,
+            "inside": 426
+          },
+          {
+            "pitch": 16.279485064332743,
+            "box_sites": 79800,
+            "inside": 5659
+          },
+          {
+            "pitch": 16.53425955681744,
+            "box_sites": 73260,
+            "inside": 1664
+          },
+          {
+            "pitch": 16.663138136791144,
+            "box_sites": 72270,
+            "inside": 1078
+          },
+          {
+            "pitch": 16.598573763574027,
+            "box_sites": 72270,
+            "inside": 548
+          },
+          {
+            "pitch": 16.566385450058593,
+            "box_sites": 72270,
+            "inside": 621
+          },
+          {
+            "pitch": 16.55031470847466,
+            "box_sites": 72270,
+            "inside": 572
+          }
+        ]
+      },
+      {
+        "phase": [
+          0.5862067646148104,
+          0.5843862499560084,
+          0.17031084633696558
+        ],
+        "trials": [
+          {
+            "pitch": 25.939600524885464,
+            "box_sites": 20304,
+            "inside": 2194
+          },
+          {
+            "pitch": 30.8681246246137,
+            "box_sites": 11700,
+            "inside": 529
+          },
+          {
+            "pitch": 28.296763449462897,
+            "box_sites": 15609,
+            "inside": 1882
+          },
+          {
+            "pitch": 29.55449239339486,
+            "box_sites": 12710,
+            "inside": 332
+          },
+          {
+            "pitch": 28.91879112488703,
+            "box_sites": 13440,
+            "inside": 619
+          },
+          {
+            "pitch": 28.60608661990233,
+            "box_sites": 15136,
+            "inside": 2086
+          },
+          {
+            "pitch": 28.7620139048256,
+            "box_sites": 14784,
+            "inside": 1890
+          },
+          {
+            "pitch": 28.84029598400037,
+            "box_sites": 13440,
+            "inside": 619
+          },
+          {
+            "pitch": 28.801128347880827,
+            "box_sites": 13440,
+            "inside": 621
+          },
+          {
+            "pitch": 28.781564481737526,
+            "box_sites": 14784,
+            "inside": 1908
+          },
+          {
+            "pitch": 28.791344753090826,
+            "box_sites": 14784,
+            "inside": 1908
+          }
+        ]
+      },
+      {
+        "phase": [
+          0.9054483245412384,
+          0.5517166981615602,
+          0.45636194993610046
+        ],
+        "trials": [
+          {
+            "pitch": 25.939600524885464,
+            "box_sites": 19740,
+            "inside": 2202
+          },
+          {
+            "pitch": 30.8681246246137,
+            "box_sites": 11700,
+            "inside": 165
+          },
+          {
+            "pitch": 28.296763449462897,
+            "box_sites": 15136,
+            "inside": 1849
+          },
+          {
+            "pitch": 29.55449239339486,
+            "box_sites": 12710,
+            "inside": 254
+          },
+          {
+            "pitch": 28.91879112488703,
+            "box_sites": 13440,
+            "inside": 47
+          },
+          {
+            "pitch": 28.60608661990233,
+            "box_sites": 14784,
+            "inside": 1549
+          },
+          {
+            "pitch": 28.7620139048256,
+            "box_sites": 14784,
+            "inside": 1383
+          },
+          {
+            "pitch": 28.84029598400037,
+            "box_sites": 14784,
+            "inside": 1391
+          },
+          {
+            "pitch": 28.87951688552329,
+            "box_sites": 14784,
+            "inside": 1391
+          },
+          {
+            "pitch": 28.89914733344387,
+            "box_sites": 13440,
+            "inside": 60
+          },
+          {
+            "pitch": 28.889330442109898,
+            "box_sites": 13440,
+            "inside": 47
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 692,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.9054483245412384,
+      0.5517166981615602,
+      0.45636194993610046
+    ],
+    "closed_mesh": true,
+    "exact_queries": 36925,
+    "depth_p90_over_nominal": 0.11017881368919381
+  },
+  {
+    "id": "00000131",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.029027971339168058,
+    "normalized_nominal_pitch": 0.02792439431591224,
+    "grid_pool": 1332,
+    "phase_searches": [
+      {
+        "phase": [
+          0.5176785168396121,
+          0.8224165816271115,
+          0.12096381827692593
+        ],
+        "trials": [
+          {
+            "pitch": 0.6349730350630054,
+            "box_sites": 2600,
+            "inside": 1452
+          },
+          {
+            "pitch": 0.6601713156714669,
+            "box_sites": 1800,
+            "inside": 1008
+          },
+          {
+            "pitch": 0.647449599562351,
+            "box_sites": 1800,
+            "inside": 1047
+          },
+          {
+            "pitch": 0.6411809707753604,
+            "box_sites": 1875,
+            "inside": 1065
+          },
+          {
+            "pitch": 0.638069453145874,
+            "box_sites": 2500,
+            "inside": 1428
+          },
+          {
+            "pitch": 0.6396233199236679,
+            "box_sites": 2500,
+            "inside": 1412
+          },
+          {
+            "pitch": 0.6404016717648513,
+            "box_sites": 1875,
+            "inside": 1059
+          },
+          {
+            "pitch": 0.6400123775200768,
+            "box_sites": 1875,
+            "inside": 1059
+          },
+          {
+            "pitch": 0.6398178191498197,
+            "box_sites": 1875,
+            "inside": 1059
+          }
+        ]
+      },
+      {
+        "phase": [
+          0.402791691401549,
+          0.4007550553369962,
+          0.684415695406441
+        ],
+        "trials": [
+          {
+            "pitch": 0.6349730350630054,
+            "box_sites": 2500,
+            "inside": 1436
+          },
+          {
+            "pitch": 0.6577374822759365,
+            "box_sites": 2304,
+            "inside": 1348
+          },
+          {
+            "pitch": 0.6671063138687521,
+            "box_sites": 1728,
+            "inside": 996
+          },
+          {
+            "pitch": 0.6624053345908483,
+            "box_sites": 1728,
+            "inside": 1002
+          },
+          {
+            "pitch": 0.6600672821916974,
+            "box_sites": 2304,
+            "inside": 1332
+          },
+          {
+            "pitch": 0.6612352750063045,
+            "box_sites": 1728,
+            "inside": 999
+          },
+          {
+            "pitch": 0.660651020481079,
+            "box_sites": 2304,
+            "inside": 1332
+          },
+          {
+            "pitch": 0.6609430831856871,
+            "box_sites": 2304,
+            "inside": 1332
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 166,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.402791691401549,
+      0.4007550553369962,
+      0.684415695406441
+    ],
+    "closed_mesh": true,
+    "exact_queries": 2365,
+    "depth_p90_over_nominal": 1.4438189074035455
+  },
+  {
+    "id": "00000749",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.04910337164755289,
+    "normalized_nominal_pitch": 0.04869732485510567,
+    "grid_pool": 1330,
+    "phase_searches": [
+      {
+        "phase": [
+          0.5425233089592131,
+          0.7348899277068727,
+          0.13072633349707585
+        ],
+        "trials": [
+          {
+            "pitch": 4.573508831502603,
+            "box_sites": 1694,
+            "inside": 1358
+          },
+          {
+            "pitch": 4.650096234860258,
+            "box_sites": 1573,
+            "inside": 1235
+          },
+          {
+            "pitch": 4.611643546228437,
+            "box_sites": 1694,
+            "inside": 1330
+          },
+          {
+            "pitch": 4.630829978614466,
+            "box_sites": 1573,
+            "inside": 1235
+          },
+          {
+            "pitch": 4.621226805141528,
+            "box_sites": 1573,
+            "inside": 1235
+          },
+          {
+            "pitch": 4.616432688948121,
+            "box_sites": 1694,
+            "inside": 1330
+          },
+          {
+            "pitch": 4.618829125037929,
+            "box_sites": 1694,
+            "inside": 1330
+          },
+          {
+            "pitch": 4.6200278095476515,
+            "box_sites": 1694,
+            "inside": 1330
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 82,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.5425233089592131,
+      0.7348899277068727,
+      0.13072633349707585
+    ],
+    "closed_mesh": true,
+    "exact_queries": 295,
+    "depth_p90_over_nominal": 3.215608940794079
+  },
+  {
+    "id": "00000818",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.01372811281550436,
+    "normalized_nominal_pitch": 0.013860953459852629,
+    "grid_pool": 1349,
+    "phase_searches": [
+      {
+        "phase": [
+          0.5908126300663461,
+          0.026061340757006946,
+          0.34647818357428706
+        ],
+        "trials": [
+          {
+            "pitch": 2.607081190186807,
+            "box_sites": 22780,
+            "inside": 1151
+          },
+          {
+            "pitch": 2.5085657757358573,
+            "box_sites": 23800,
+            "inside": 1519
+          },
+          {
+            "pitch": 2.5573491447722443,
+            "box_sites": 23460,
+            "inside": 1473
+          },
+          {
+            "pitch": 2.5820954382199037,
+            "box_sites": 23120,
+            "inside": 1349
+          },
+          {
+            "pitch": 2.5945582375907987,
+            "box_sites": 23120,
+            "inside": 1362
+          },
+          {
+            "pitch": 2.6008121766223726,
+            "box_sites": 23120,
+            "inside": 1174
+          },
+          {
+            "pitch": 2.5976833250575466,
+            "box_sites": 23120,
+            "inside": 1137
+          },
+          {
+            "pitch": 2.5961203110950604,
+            "box_sites": 23120,
+            "inside": 1154
+          },
+          {
+            "pitch": 2.5953391568210264,
+            "box_sites": 23120,
+            "inside": 1161
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 137,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.5908126300663461,
+      0.026061340757006946,
+      0.34647818357428706
+    ],
+    "closed_mesh": true,
+    "exact_queries": 2919,
+    "depth_p90_over_nominal": 0.8073608211607632
+  },
+  {
+    "id": "00000206",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.013434282046471043,
+    "normalized_nominal_pitch": 0.0133802644567658,
+    "grid_pool": 1312,
+    "phase_searches": [
+      {
+        "phase": [
+          0.5611617041489165,
+          0.999494510551216,
+          0.2980155991210205
+        ],
+        "trials": [
+          {
+            "pitch": 2.944488932070424,
+            "box_sites": 39780,
+            "inside": 1356
+          },
+          {
+            "pitch": 2.9923265422196628,
+            "box_sites": 38250,
+            "inside": 1202
+          },
+          {
+            "pitch": 2.968311369231058,
+            "box_sites": 39015,
+            "inside": 1257
+          },
+          {
+            "pitch": 2.956376155640492,
+            "box_sites": 39015,
+            "inside": 1312
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 142,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.5611617041489165,
+      0.999494510551216,
+      0.2980155991210205
+    ],
+    "closed_mesh": true,
+    "exact_queries": 1118,
+    "depth_p90_over_nominal": 0.4782052911361965
+  },
+  {
+    "id": "00000285",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.02632029582079774,
+    "normalized_nominal_pitch": 0.02604112011909919,
+    "grid_pool": 1304,
+    "phase_searches": [
+      {
+        "phase": [
+          0.1014717110410781,
+          0.9432606553597519,
+          0.5659992992916738
+        ],
+        "trials": [
+          {
+            "pitch": 1.2251404842904074,
+            "box_sites": 5440,
+            "inside": 1123
+          },
+          {
+            "pitch": 1.1692076243995646,
+            "box_sites": 5950,
+            "inside": 1592
+          },
+          {
+            "pitch": 1.1968473566804245,
+            "box_sites": 5780,
+            "inside": 1502
+          },
+          {
+            "pitch": 1.2109112891476193,
+            "box_sites": 5440,
+            "inside": 1414
+          },
+          {
+            "pitch": 1.2180051080430803,
+            "box_sites": 5440,
+            "inside": 1165
+          },
+          {
+            "pitch": 1.2144530190867129,
+            "box_sites": 5440,
+            "inside": 1428
+          },
+          {
+            "pitch": 1.2162277667961527,
+            "box_sites": 5440,
+            "inside": 1418
+          },
+          {
+            "pitch": 1.2171161129906802,
+            "box_sites": 5440,
+            "inside": 1165
+          },
+          {
+            "pitch": 1.2166718588157897,
+            "box_sites": 5440,
+            "inside": 1165
+          }
+        ]
+      },
+      {
+        "phase": [
+          0.5270010895925507,
+          0.7089958979497695,
+          0.5051826473602341
+        ],
+        "trials": [
+          {
+            "pitch": 1.2251404842904074,
+            "box_sites": 5280,
+            "inside": 1334
+          },
+          {
+            "pitch": 1.2382746909918396,
+            "box_sites": 5280,
+            "inside": 1304
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 145,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.5270010895925507,
+      0.7089958979497695,
+      0.5051826473602341
+    ],
+    "closed_mesh": true,
+    "exact_queries": 2745,
+    "depth_p90_over_nominal": 1.4463160567160886
+  },
+  {
+    "id": "00000549",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.03174793870595593,
+    "normalized_nominal_pitch": 0.031521852122809696,
+    "grid_pool": 1290,
+    "phase_searches": [
+      {
+        "phase": [
+          0.5831234285100109,
+          0.6890122152910569,
+          0.1486877638874583
+        ],
+        "trials": [
+          {
+            "pitch": 0.8145872723864239,
+            "box_sites": 4212,
+            "inside": 1320
+          },
+          {
+            "pitch": 0.8204297987827391,
+            "box_sites": 3744,
+            "inside": 1290
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 67,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.5831234285100109,
+      0.6890122152910569,
+      0.1486877638874583
+    ],
+    "closed_mesh": true,
+    "exact_queries": 65,
+    "depth_p90_over_nominal": 2.391923047713582
+  },
+  {
+    "id": "00000287",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.035049227510091895,
+    "normalized_nominal_pitch": 0.03658582257464716,
+    "grid_pool": 1288,
+    "phase_searches": [
+      {
+        "phase": [
+          0.5360728079621141,
+          0.9504888060053416,
+          0.35115619194164605
+        ],
+        "trials": [
+          {
+            "pitch": 2.4552385515843116,
+            "box_sites": 3840,
+            "inside": 1176
+          },
+          {
+            "pitch": 2.37944295456724,
+            "box_sites": 4352,
+            "inside": 1248
+          },
+          {
+            "pitch": 2.352119168851486,
+            "box_sites": 4352,
+            "inside": 1288
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 33,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.5360728079621141,
+      0.9504888060053416,
+      0.35115619194164605
+    ],
+    "closed_mesh": true,
+    "exact_queries": 64,
+    "depth_p90_over_nominal": 1.3479280073477538
+  },
+  {
+    "id": "00000125",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.013266211034199749,
+    "normalized_nominal_pitch": 0.012731406452635114,
+    "grid_pool": 1373,
+    "phase_searches": [
+      {
+        "phase": [
+          0.015807643633321877,
+          0.5403369895729577,
+          0.6558034884759295
+        ],
+        "trials": [
+          {
+            "pitch": 1.8100661929077075,
+            "box_sites": 29820,
+            "inside": 994
+          },
+          {
+            "pitch": 1.6585774150185704,
+            "box_sites": 41184,
+            "inside": 1804
+          },
+          {
+            "pitch": 1.7326669925999545,
+            "box_sites": 36000,
+            "inside": 1706
+          },
+          {
+            "pitch": 1.770943801161473,
+            "box_sites": 33945,
+            "inside": 1614
+          },
+          {
+            "pitch": 1.7903981412026353,
+            "box_sites": 31248,
+            "inside": 910
+          },
+          {
+            "pitch": 1.7806444029546806,
+            "box_sites": 31682,
+            "inside": 950
+          },
+          {
+            "pitch": 1.7757874781306078,
+            "box_sites": 31682,
+            "inside": 947
+          },
+          {
+            "pitch": 1.7733639859249326,
+            "box_sites": 33945,
+            "inside": 1628
+          },
+          {
+            "pitch": 1.7745753183151396,
+            "box_sites": 31682,
+            "inside": 1061
+          },
+          {
+            "pitch": 1.7739695487271878,
+            "box_sites": 33945,
+            "inside": 1626
+          }
+        ]
+      },
+      {
+        "phase": [
+          0.6580400664045738,
+          0.5675572500968008,
+          0.4546760493239267
+        ],
+        "trials": [
+          {
+            "pitch": 1.8100661929077075,
+            "box_sites": 29820,
+            "inside": 1021
+          },
+          {
+            "pitch": 1.6734607594752218,
+            "box_sites": 40656,
+            "inside": 1837
+          },
+          {
+            "pitch": 1.7404237259597892,
+            "box_sites": 35520,
+            "inside": 1708
+          },
+          {
+            "pitch": 1.774903419258153,
+            "box_sites": 33480,
+            "inside": 1497
+          },
+          {
+            "pitch": 1.792398581475526,
+            "box_sites": 33480,
+            "inside": 1498
+          },
+          {
+            "pitch": 1.8012107251914145,
+            "box_sites": 29820,
+            "inside": 1021
+          },
+          {
+            "pitch": 1.7967992511050297,
+            "box_sites": 33015,
+            "inside": 1492
+          },
+          {
+            "pitch": 1.7990036359347028,
+            "box_sites": 30814,
+            "inside": 1035
+          },
+          {
+            "pitch": 1.7979011056736962,
+            "box_sites": 33015,
+            "inside": 1477
+          },
+          {
+            "pitch": 1.7984522863167658,
+            "box_sites": 33015,
+            "inside": 1473
+          }
+        ]
+      },
+      {
+        "phase": [
+          0.08671925831547311,
+          0.14172002390322203,
+          0.04736314943395481
+        ],
+        "trials": [
+          {
+            "pitch": 1.8100661929077075,
+            "box_sites": 33015,
+            "inside": 1426
+          },
+          {
+            "pitch": 1.8705965440108372,
+            "box_sites": 28980,
+            "inside": 946
+          },
+          {
+            "pitch": 1.840082488608598,
+            "box_sites": 31500,
+            "inside": 1494
+          },
+          {
+            "pitch": 1.8552767836325943,
+            "box_sites": 29400,
+            "inside": 948
+          },
+          {
+            "pitch": 1.8476640173701548,
+            "box_sites": 31500,
+            "inside": 1486
+          },
+          {
+            "pitch": 1.8514664877820983,
+            "box_sites": 29400,
+            "inside": 952
+          },
+          {
+            "pitch": 1.849564275401556,
+            "box_sites": 31500,
+            "inside": 1486
+          },
+          {
+            "pitch": 1.8505151371726092,
+            "box_sites": 31500,
+            "inside": 1488
+          },
+          {
+            "pitch": 1.8509907513568453,
+            "box_sites": 29400,
+            "inside": 953
+          }
+        ]
+      },
+      {
+        "phase": [
+          0.8328421630836969,
+          0.20125579518788872,
+          0.7402452191461467
+        ],
+        "trials": [
+          {
+            "pitch": 1.8100661929077075,
+            "box_sites": 30814,
+            "inside": 1394
+          },
+          {
+            "pitch": 1.8564982480228818,
+            "box_sites": 28980,
+            "inside": 1425
+          },
+          {
+            "pitch": 1.918132750513905,
+            "box_sites": 25259,
+            "inside": 721
+          },
+          {
+            "pitch": 1.8870638809548488,
+            "box_sites": 27608,
+            "inside": 1278
+          },
+          {
+            "pitch": 1.8717186724772332,
+            "box_sites": 28560,
+            "inside": 1398
+          },
+          {
+            "pitch": 1.8793756149691168,
+            "box_sites": 28560,
+            "inside": 1399
+          },
+          {
+            "pitch": 1.8832158245287574,
+            "box_sites": 28560,
+            "inside": 1399
+          },
+          {
+            "pitch": 1.8851388708821486,
+            "box_sites": 27608,
+            "inside": 1375
+          },
+          {
+            "pitch": 1.8861011303283048,
+            "box_sites": 27608,
+            "inside": 1373
+          },
+          {
+            "pitch": 1.8865824442283612,
+            "box_sites": 27608,
+            "inside": 1373
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 279,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.8328421630836969,
+      0.20125579518788872,
+      0.7402452191461467
+    ],
+    "closed_mesh": true,
+    "mesh_prefilter": true,
+    "exact_queries": 10499,
+    "depth_p90_over_nominal": 0.7310537424453311
+  },
+  {
+    "id": "00000336",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.02386171879647504,
+    "normalized_nominal_pitch": 0.024236405070623468,
+    "grid_pool": 1292,
+    "phase_searches": [
+      {
+        "phase": [
+          0.9903056735034597,
+          0.0802582920159498,
+          0.59644375574096
+        ],
+        "trials": [
+          {
+            "pitch": 2.9780243080292874,
+            "box_sites": 7560,
+            "inside": 1233
+          },
+          {
+            "pitch": 2.931985102584111,
+            "box_sites": 8100,
+            "inside": 1292
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 131,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.9903056735034597,
+      0.0802582920159498,
+      0.59644375574096
+    ],
+    "closed_mesh": true,
+    "exact_queries": 322,
+    "depth_p90_over_nominal": 0.5491736118098761
+  },
+  {
+    "id": "00000196",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.035874034009589384,
+    "normalized_nominal_pitch": 0.035874034009589384,
+    "grid_pool": 1306,
+    "phase_searches": [
+      {
+        "phase": [
+          0.18833188262684752,
+          0.7345227308414867,
+          0.16440672910882526
+        ],
+        "trials": [
+          {
+            "pitch": 3.4345523629094963,
+            "box_sites": 2640,
+            "inside": 1306
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 89,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.18833188262684752,
+      0.7345227308414867,
+      0.16440672910882526
+    ],
+    "closed_mesh": true,
+    "exact_queries": 38,
+    "depth_p90_over_nominal": 1.39357145460692
+  },
+  {
+    "id": "00000976",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.02038246409856074,
+    "normalized_nominal_pitch": 0.020301281365663344,
+    "grid_pool": 1307,
+    "phase_searches": [
+      {
+        "phase": [
+          0.8554335507228474,
+          0.08490227538895756,
+          0.5556563505111036
+        ],
+        "trials": [
+          {
+            "pitch": 4.747653785581743,
+            "box_sites": 13932,
+            "inside": 1468
+          },
+          {
+            "pitch": 4.954124181908974,
+            "box_sites": 11849,
+            "inside": 1085
+          },
+          {
+            "pitch": 4.849790348714282,
+            "box_sites": 12852,
+            "inside": 1198
+          },
+          {
+            "pitch": 4.798450323630657,
+            "box_sites": 13608,
+            "inside": 1189
+          },
+          {
+            "pitch": 4.772984479747554,
+            "box_sites": 13608,
+            "inside": 1231
+          },
+          {
+            "pitch": 4.760302283867736,
+            "box_sites": 13608,
+            "inside": 1384
+          },
+          {
+            "pitch": 4.766639164003033,
+            "box_sites": 13608,
+            "inside": 1307
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 298,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.8554335507228474,
+      0.08490227538895756,
+      0.5556563505111036
+    ],
+    "closed_mesh": true,
+    "exact_queries": 2827,
+    "depth_p90_over_nominal": 0.24253298226619946
+  },
+  {
+    "id": "00000915",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.0507799772160316,
+    "normalized_nominal_pitch": 0.0522205200684701,
+    "grid_pool": 1287,
+    "phase_searches": [
+      {
+        "phase": [
+          0.9315948480681522,
+          0.7829966031446917,
+          0.4833679943800391
+        ],
+        "trials": [
+          {
+            "pitch": 4.078597667489205,
+            "box_sites": 1188,
+            "inside": 1188
+          },
+          {
+            "pitch": 3.9660864418221635,
+            "box_sites": 1287,
+            "inside": 1287
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 37,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.9315948480681522,
+      0.7829966031446917,
+      0.4833679943800391
+    ],
+    "closed_mesh": true,
+    "exact_queries": 5,
+    "depth_p90_over_nominal": 2.865309618097288
+  },
+  {
+    "id": "00000161",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.03237922733820797,
+    "normalized_nominal_pitch": 0.03237922733820797,
+    "grid_pool": 1300,
+    "phase_searches": [
+      {
+        "phase": [
+          0.12881462877338734,
+          0.03217158719680291,
+          0.7792751098761602
+        ],
+        "trials": [
+          {
+            "pitch": 1.2577985823637288,
+            "box_sites": 5760,
+            "inside": 1300
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 97,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.12881462877338734,
+      0.03217158719680291,
+      0.7792751098761602
+    ],
+    "closed_mesh": true,
+    "exact_queries": 47,
+    "depth_p90_over_nominal": 1.4200048335429034
+  },
+  {
+    "id": "00000525",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.025397341780084737,
+    "normalized_nominal_pitch": 0.026920288881499384,
+    "grid_pool": 1332,
+    "phase_searches": [
+      {
+        "phase": [
+          0.7375369714727705,
+          0.7334846111604275,
+          0.4842053257648735
+        ],
+        "trials": [
+          {
+            "pitch": 190.5808336796651,
+            "box_sites": 6875,
+            "inside": 1111
+          },
+          {
+            "pitch": 181.22985271291367,
+            "box_sites": 8112,
+            "inside": 1232
+          },
+          {
+            "pitch": 178.37985321518775,
+            "box_sites": 8748,
+            "inside": 1682
+          },
+          {
+            "pitch": 179.79920613044885,
+            "box_sites": 8112,
+            "inside": 1332
+          },
+          {
+            "pitch": 180.5131121135527,
+            "box_sites": 8112,
+            "inside": 1222
+          },
+          {
+            "pitch": 180.1558054966686,
+            "box_sites": 8112,
+            "inside": 1332
+          },
+          {
+            "pitch": 180.33437031117373,
+            "box_sites": 8112,
+            "inside": 1222
+          },
+          {
+            "pitch": 180.24506579139418,
+            "box_sites": 8112,
+            "inside": 1222
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 63,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.7375369714727705,
+      0.7334846111604275,
+      0.4842053257648735
+    ],
+    "closed_mesh": true,
+    "exact_queries": 622,
+    "depth_p90_over_nominal": 0.6559086709360905
+  },
+  {
+    "id": "00000972",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.026585436195811725,
+    "normalized_nominal_pitch": 0.027065676422647615,
+    "grid_pool": 1281,
+    "phase_searches": [
+      {
+        "phase": [
+          0.5826295316570781,
+          0.14268973562262133,
+          0.727003884533281
+        ],
+        "trials": [
+          {
+            "pitch": 8.987249734696135,
+            "box_sites": 1240,
+            "inside": 1132
+          },
+          {
+            "pitch": 8.59979530760936,
+            "box_sites": 2016,
+            "inside": 1336
+          },
+          {
+            "pitch": 8.7913882917747,
+            "box_sites": 2016,
+            "inside": 1340
+          },
+          {
+            "pitch": 8.888779561495655,
+            "box_sites": 1240,
+            "inside": 1164
+          },
+          {
+            "pitch": 8.839949805575774,
+            "box_sites": 1920,
+            "inside": 1264
+          },
+          {
+            "pitch": 8.815635610698465,
+            "box_sites": 2016,
+            "inside": 1348
+          },
+          {
+            "pitch": 8.827784337126772,
+            "box_sites": 1920,
+            "inside": 1281
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 102,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.5826295316570781,
+      0.14268973562262133,
+      0.727003884533281
+    ],
+    "closed_mesh": true,
+    "exact_queries": 701,
+    "depth_p90_over_nominal": 0.7721925844422325
+  },
+  {
+    "id": "00000413",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.023615386031290354,
+    "normalized_nominal_pitch": 0.025246538177924587,
+    "grid_pool": 1302,
+    "phase_searches": [
+      {
+        "phase": [
+          0.8394636171038397,
+          0.901059041271835,
+          0.8042799592936715
+        ],
+        "trials": [
+          {
+            "pitch": 2.8349094709427645,
+            "box_sites": 1488,
+            "inside": 1148
+          },
+          {
+            "pitch": 2.7254129780237872,
+            "box_sites": 1600,
+            "inside": 1232
+          },
+          {
+            "pitch": 2.6825534518354175,
+            "box_sites": 1664,
+            "inside": 1248
+          },
+          {
+            "pitch": 2.651748966462774,
+            "box_sites": 1716,
+            "inside": 1302
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 10,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.8394636171038397,
+      0.901059041271835,
+      0.8042799592936715
+    ],
+    "closed_mesh": true,
+    "exact_queries": 51,
+    "depth_p90_over_nominal": 0.9543514927069953
+  },
+  {
+    "id": "00000829",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.0391641740222495,
+    "normalized_nominal_pitch": 0.04106512433998519,
+    "grid_pool": 1284,
+    "phase_searches": [
+      {
+        "phase": [
+          0.9847774644383254,
+          0.29577949287877414,
+          0.7795834608134561
+        ],
+        "trials": [
+          {
+            "pitch": 0.9959677711859857,
+            "box_sites": 1482,
+            "inside": 1169
+          },
+          {
+            "pitch": 0.9633023454074706,
+            "box_sites": 1560,
+            "inside": 1266
+          },
+          {
+            "pitch": 0.9565592289896183,
+            "box_sites": 1560,
+            "inside": 1278
+          },
+          {
+            "pitch": 0.949863314386691,
+            "box_sites": 1560,
+            "inside": 1284
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 18,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.9847774644383254,
+      0.29577949287877414,
+      0.7795834608134561
+    ],
+    "closed_mesh": true,
+    "exact_queries": 46,
+    "depth_p90_over_nominal": 2.1431417984325947
+  },
+  {
+    "id": "00000394",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.028514644523599312,
+    "normalized_nominal_pitch": 0.0288535983435672,
+    "grid_pool": 1288,
+    "phase_searches": [
+      {
+        "phase": [
+          0.3028928109433019,
+          0.6268159745211075,
+          0.6360402341145467
+        ],
+        "trials": [
+          {
+            "pitch": 13.290721373854367,
+            "box_sites": 3060,
+            "inside": 1247
+          },
+          {
+            "pitch": 13.134590387134608,
+            "box_sites": 3060,
+            "inside": 1288
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 58,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.3028928109433019,
+      0.6268159745211075,
+      0.6360402341145467
+    ],
+    "closed_mesh": false,
+    "exact_queries": 7400,
+    "depth_p90_over_nominal": 1.5359887461956152
+  },
+  {
+    "id": "00000626",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.03330335089074112,
+    "normalized_nominal_pitch": 0.0335456904834164,
+    "grid_pool": 1294,
+    "phase_searches": [
+      {
+        "phase": [
+          0.5306377445901862,
+          0.5035541442342323,
+          0.39898782786347775
+        ],
+        "trials": [
+          {
+            "pitch": 0.9745576897987649,
+            "box_sites": 3146,
+            "inside": 1237
+          },
+          {
+            "pitch": 0.9605278200557542,
+            "box_sites": 3146,
+            "inside": 1364
+          },
+          {
+            "pitch": 0.9675173245482375,
+            "box_sites": 3146,
+            "inside": 1294
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 67,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.5306377445901862,
+      0.5035541442342323,
+      0.39898782786347775
+    ],
+    "closed_mesh": true,
+    "exact_queries": 171,
+    "depth_p90_over_nominal": 2.0157057247016974
+  },
+  {
+    "id": "00000993",
+    "status": "ok",
+    "count": 1280,
+    "normalized_grid_pitch": 0.005918933298547235,
+    "normalized_nominal_pitch": 0.006144820624852278,
+    "grid_pool": 1286,
+    "phase_searches": [
+      {
+        "phase": [
+          0.5543151647616712,
+          0.6568480744232106,
+          0.1779565141634769
+        ],
+        "trials": [
+          {
+            "pitch": 0.7813823235802768,
+            "box_sites": 1296,
+            "inside": 1237
+          },
+          {
+            "pitch": 0.7701334336129873,
+            "box_sites": 1320,
+            "inside": 1259
+          },
+          {
+            "pitch": 0.7635199394316877,
+            "box_sites": 1328,
+            "inside": 1264
+          },
+          {
+            "pitch": 0.7579639841982294,
+            "box_sites": 1336,
+            "inside": 1273
+          },
+          {
+            "pitch": 0.7526582363088418,
+            "box_sites": 1352,
+            "inside": 1286
+          }
+        ]
+      }
+    ],
+    "single_layer_bbox_axes": [],
+    "jitter_retained_center": 179,
+    "orientation": "native STEP axes",
+    "phase": [
+      0.5543151647616712,
+      0.6568480744232106,
+      0.1779565141634769
+    ],
+    "closed_mesh": true,
+    "exact_queries": 562,
+    "depth_p90_over_nominal": 0.44723590733515933
+  }
+]

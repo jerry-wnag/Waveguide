@@ -1,6 +1,7 @@
 # ABC CAD voxel sampling benchmark
 
 On the same 60 ABC parts, replacing the solid-interior samples with regular voxel centers raised frozen Waveguide's mixed-instance ARI from 0.0426 to 0.1978 and its 3D recall from 0% to 39.62%. Median fit CPU time fell from 14.714 s to 6.321 s. The highest competing ARI on the regular-grid inputs was 0.0635 from Tensor Voting with spectral partitioning.
+The four-panel overview and five-objective supplement are available in PDF, SVG, and PNG. [Pareto figures, captions, and plotting sources](pareto/README.md)
 
 ## Inputs and scoring
 

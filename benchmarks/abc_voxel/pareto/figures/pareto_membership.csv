@@ -1,0 +1,28 @@
+comparison,method,status
+synthetic_time_ari,Waveguide v1.0,nondominated
+synthetic_time_ari,HDBSCAN,nondominated
+synthetic_time_ari,Tensor Voting + SC,dominated
+synthetic_time_ari,TWO-NN + SC,dominated
+synthetic_time_ari,PCA SC (Auto-K),dominated
+synthetic_time_ari,SMCE-local,dominated
+abc_voxel_time_ari,Waveguide v1.0,nondominated
+abc_voxel_time_ari,HDBSCAN,nondominated
+abc_voxel_time_ari,PCA SC (Auto-K),nondominated
+abc_voxel_time_ari,TWO-NN + SC,dominated
+abc_voxel_time_ari,Tensor Voting + SC,nondominated
+abc_voxel_time_ari,SMCE-local,dominated
+abc_voxel_time_ari,Pointwise PCA,missing metric
+abc_voxel_false3d_recall,Waveguide v1.0,nondominated
+abc_voxel_false3d_recall,HDBSCAN,missing metric
+abc_voxel_false3d_recall,PCA SC (Auto-K),nondominated
+abc_voxel_false3d_recall,TWO-NN + SC,nondominated
+abc_voxel_false3d_recall,Tensor Voting + SC,nondominated
+abc_voxel_false3d_recall,SMCE-local,nondominated
+abc_voxel_false3d_recall,Pointwise PCA,dominated
+abc_voxel_joint,Waveguide v1.0,nondominated
+abc_voxel_joint,HDBSCAN,missing metric
+abc_voxel_joint,PCA SC (Auto-K),nondominated
+abc_voxel_joint,TWO-NN + SC,nondominated
+abc_voxel_joint,Tensor Voting + SC,nondominated
+abc_voxel_joint,SMCE-local,nondominated
+abc_voxel_joint,Pointwise PCA,missing metric

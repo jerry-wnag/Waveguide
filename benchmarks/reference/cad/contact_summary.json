@@ -1,0 +1,1129 @@
+{
+  "separated_grid_matches_previous": 6,
+  "hdbscan_config": [
+    8,
+    14,
+    "eom"
+  ],
+  "local_neighborhood_radius_mm": 12.0,
+  "sampling_geometry": {
+    "grid": {
+      "separated": {
+        "measured_median_first_neighbor_mm": [
+          1.5999999999999457,
+          2.099999999999936,
+          4.0
+        ],
+        "sample_gaps": [
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "minimum_witness_distance_mm": 570.1904975742212,
+            "gap_over_larger_pitch": 271.51928455916124
+          },
+          {
+            "pair": [
+              0,
+              2
+            ],
+            "minimum_witness_distance_mm": 31.505618615025124,
+            "gap_over_larger_pitch": 7.876404653756281
+          },
+          {
+            "pair": [
+              1,
+              2
+            ],
+            "minimum_witness_distance_mm": 707.1468550354061,
+            "gap_over_larger_pitch": 176.78671375885153
+          }
+        ]
+      },
+      "contact": {
+        "measured_median_first_neighbor_mm": [
+          1.5999999999999457,
+          2.099999999999936,
+          4.0
+        ],
+        "sample_gaps": [
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "minimum_witness_distance_mm": 584.7874136272147,
+            "gap_over_larger_pitch": 278.4701969653488
+          },
+          {
+            "pair": [
+              0,
+              2
+            ],
+            "minimum_witness_distance_mm": 4.198702040777778,
+            "gap_over_larger_pitch": 1.0496755101944446
+          },
+          {
+            "pair": [
+              1,
+              2
+            ],
+            "minimum_witness_distance_mm": 707.1468550354061,
+            "gap_over_larger_pitch": 176.78671375885153
+          }
+        ]
+      }
+    },
+    "contact_witnesses": {
+      "separated": {
+        "measured_median_first_neighbor_mm": [
+          1.5999999999999457,
+          2.099999999999936,
+          4.0
+        ],
+        "sample_gaps": [
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "minimum_witness_distance_mm": 570.1904975742212,
+            "gap_over_larger_pitch": 271.51928455916124
+          },
+          {
+            "pair": [
+              0,
+              2
+            ],
+            "minimum_witness_distance_mm": 30.76657387328998,
+            "gap_over_larger_pitch": 7.691643468322495
+          },
+          {
+            "pair": [
+              1,
+              2
+            ],
+            "minimum_witness_distance_mm": 707.1468550354061,
+            "gap_over_larger_pitch": 176.78671375885153
+          }
+        ]
+      },
+      "contact": {
+        "measured_median_first_neighbor_mm": [
+          1.5999999999999444,
+          2.099999999999936,
+          4.0
+        ],
+        "sample_gaps": [
+          {
+            "pair": [
+              0,
+              1
+            ],
+            "minimum_witness_distance_mm": 584.7874136272147,
+            "gap_over_larger_pitch": 278.4701969653488
+          },
+          {
+            "pair": [
+              0,
+              2
+            ],
+            "minimum_witness_distance_mm": 0.49999999999999045,
+            "gap_over_larger_pitch": 0.12499999999999761
+          },
+          {
+            "pair": [
+              1,
+              2
+            ],
+            "minimum_witness_distance_mm": 707.1468550354061,
+            "gap_over_larger_pitch": 176.78671375885153
+          }
+        ]
+      }
+    }
+  },
+  "results": {
+    "grid": {
+      "separated": {
+        "Waveguide": {
+          "ari": {
+            "mean": 0.9856456544462407,
+            "minimum": 0.98532355512172,
+            "maximum": 0.9862678352243677
+          },
+          "macro_f1": {
+            "mean": 0.9870404068940842,
+            "minimum": 0.9744305773496708,
+            "maximum": 0.9926822237265093
+          },
+          "clusters": {
+            "mean": 9.833333333333334,
+            "minimum": 8,
+            "maximum": 12
+          },
+          "line_iou": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "sheet_iou": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "body_iou": {
+            "mean": 0.9912533640907343,
+            "minimum": 0.9910611303344867,
+            "maximum": 0.9916378316032295
+          },
+          "body_lcr": {
+            "mean": 0.9912533640907343,
+            "minimum": 0.9910611303344867,
+            "maximum": 0.9916378316032295
+          },
+          "rod_correct_dimensions": {
+            "mean": 103,
+            "minimum": 103,
+            "maximum": 103
+          },
+          "base_correct_dimensions": {
+            "mean": 3437.6666666666665,
+            "minimum": 3437,
+            "maximum": 3439
+          },
+          "rod_points_in_base_main": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "base_points_in_rod_main": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "local_rod_points": {
+            "mean": 7,
+            "minimum": 7,
+            "maximum": 7
+          },
+          "local_rod_points_in_main": {
+            "mean": 7,
+            "minimum": 7,
+            "maximum": 7
+          },
+          "local_rod_correct_dimensions": {
+            "mean": 7,
+            "minimum": 7,
+            "maximum": 7
+          },
+          "local_base_points": {
+            "mean": 18,
+            "minimum": 18,
+            "maximum": 18
+          },
+          "local_base_points_in_main": {
+            "mean": 15.333333333333334,
+            "minimum": 15,
+            "maximum": 16
+          },
+          "local_base_correct_dimensions": {
+            "mean": 15.333333333333334,
+            "minimum": 15,
+            "maximum": 16
+          },
+          "share_main_label": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "cross_pairs": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "cross_pair_fraction": {
+            "mean": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "raw_cross_pairs": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_rod_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_base_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "sample_gap_mm": {
+            "mean": 31.490940631025545,
+            "minimum": 31.38838213116644,
+            "maximum": 31.568962849397003
+          },
+          "n": 6,
+          "median_seconds": 0.7653262394997,
+          "runs_any_cross_pairs": 0,
+          "runs_any_raw_cross_pairs": 0
+        },
+        "HDBSCAN": {
+          "ari": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "macro_f1": null,
+          "clusters": {
+            "mean": 3,
+            "minimum": 3,
+            "maximum": 3
+          },
+          "line_iou": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "sheet_iou": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "body_iou": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "body_lcr": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "rod_correct_dimensions": null,
+          "base_correct_dimensions": null,
+          "rod_points_in_base_main": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "base_points_in_rod_main": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "local_rod_points": {
+            "mean": 7,
+            "minimum": 7,
+            "maximum": 7
+          },
+          "local_rod_points_in_main": {
+            "mean": 7,
+            "minimum": 7,
+            "maximum": 7
+          },
+          "local_rod_correct_dimensions": null,
+          "local_base_points": {
+            "mean": 18,
+            "minimum": 18,
+            "maximum": 18
+          },
+          "local_base_points_in_main": {
+            "mean": 18,
+            "minimum": 18,
+            "maximum": 18
+          },
+          "local_base_correct_dimensions": null,
+          "share_main_label": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "cross_pairs": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "cross_pair_fraction": {
+            "mean": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "raw_cross_pairs": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_rod_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_base_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "sample_gap_mm": {
+            "mean": 31.490940631025545,
+            "minimum": 31.38838213116644,
+            "maximum": 31.568962849397003
+          },
+          "n": 6,
+          "median_seconds": 0.13017664000017248,
+          "runs_any_cross_pairs": 0,
+          "runs_any_raw_cross_pairs": 0
+        }
+      },
+      "contact": {
+        "Waveguide": {
+          "ari": {
+            "mean": 0.9156304490799603,
+            "minimum": 0.5651130120992648,
+            "maximum": 0.9859664178327295
+          },
+          "macro_f1": {
+            "mean": 0.8863766860055585,
+            "minimum": 0.3946443283429833,
+            "maximum": 0.9914683468104686
+          },
+          "clusters": {
+            "mean": 17.5,
+            "minimum": 9,
+            "maximum": 46
+          },
+          "line_iou": {
+            "mean": 0.9482356235997013,
+            "minimum": 0.6990291262135923,
+            "maximum": 1.0
+          },
+          "sheet_iou": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "body_iou": {
+            "mean": 0.911284121491734,
+            "minimum": 0.510957324106113,
+            "maximum": 0.9916378316032295
+          },
+          "body_lcr": {
+            "mean": 0.911284121491734,
+            "minimum": 0.510957324106113,
+            "maximum": 0.9916378316032295
+          },
+          "rod_correct_dimensions": {
+            "mean": 103,
+            "minimum": 103,
+            "maximum": 103
+          },
+          "base_correct_dimensions": {
+            "mean": 2865,
+            "minimum": 0,
+            "maximum": 3439
+          },
+          "rod_points_in_base_main": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "base_points_in_rod_main": {
+            "mean": 0.16666666666666666,
+            "minimum": 0,
+            "maximum": 1
+          },
+          "local_rod_points": {
+            "mean": 7,
+            "minimum": 7,
+            "maximum": 7
+          },
+          "local_rod_points_in_main": {
+            "mean": 7,
+            "minimum": 7,
+            "maximum": 7
+          },
+          "local_rod_correct_dimensions": {
+            "mean": 7,
+            "minimum": 7,
+            "maximum": 7
+          },
+          "local_base_points": {
+            "mean": 18,
+            "minimum": 18,
+            "maximum": 18
+          },
+          "local_base_points_in_main": {
+            "mean": 13.666666666666666,
+            "minimum": 7,
+            "maximum": 15
+          },
+          "local_base_correct_dimensions": {
+            "mean": 12.5,
+            "minimum": 0,
+            "maximum": 15
+          },
+          "share_main_label": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "cross_pairs": {
+            "mean": 17.166666666666668,
+            "minimum": 0,
+            "maximum": 103
+          },
+          "cross_pair_fraction": {
+            "mean": 4.805843906189927e-05,
+            "minimum": 0.0,
+            "maximum": 0.0002883506343713956
+          },
+          "raw_cross_pairs": {
+            "mean": 17.166666666666668,
+            "minimum": 0,
+            "maximum": 103
+          },
+          "raw_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_rod_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_base_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "sample_gap_mm": {
+            "mean": 4.268953624982493,
+            "minimum": 4.198702040777778,
+            "maximum": 4.446880195519666
+          },
+          "n": 6,
+          "median_seconds": 0.8077367770001729,
+          "runs_any_cross_pairs": 1,
+          "runs_any_raw_cross_pairs": 1
+        },
+        "HDBSCAN": {
+          "ari": {
+            "mean": 0.9507881505172646,
+            "minimum": 0.9507881505172646,
+            "maximum": 0.9507881505172646
+          },
+          "macro_f1": null,
+          "clusters": {
+            "mean": 2,
+            "minimum": 2,
+            "maximum": 2
+          },
+          "line_iou": {
+            "mean": 0.028843461215345843,
+            "minimum": 0.028843461215345843,
+            "maximum": 0.028843461215345843
+          },
+          "sheet_iou": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "body_iou": {
+            "mean": 0.9711565387846541,
+            "minimum": 0.9711565387846541,
+            "maximum": 0.9711565387846541
+          },
+          "body_lcr": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "rod_correct_dimensions": null,
+          "base_correct_dimensions": null,
+          "rod_points_in_base_main": {
+            "mean": 103,
+            "minimum": 103,
+            "maximum": 103
+          },
+          "base_points_in_rod_main": {
+            "mean": 3468,
+            "minimum": 3468,
+            "maximum": 3468
+          },
+          "local_rod_points": {
+            "mean": 7,
+            "minimum": 7,
+            "maximum": 7
+          },
+          "local_rod_points_in_main": {
+            "mean": 7,
+            "minimum": 7,
+            "maximum": 7
+          },
+          "local_rod_correct_dimensions": null,
+          "local_base_points": {
+            "mean": 18,
+            "minimum": 18,
+            "maximum": 18
+          },
+          "local_base_points_in_main": {
+            "mean": 18,
+            "minimum": 18,
+            "maximum": 18
+          },
+          "local_base_correct_dimensions": null,
+          "share_main_label": {
+            "mean": 1,
+            "minimum": 1,
+            "maximum": 1
+          },
+          "cross_pairs": {
+            "mean": 357204,
+            "minimum": 357204,
+            "maximum": 357204
+          },
+          "cross_pair_fraction": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "raw_cross_pairs": {
+            "mean": 357204,
+            "minimum": 357204,
+            "maximum": 357204
+          },
+          "raw_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_rod_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_base_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "sample_gap_mm": {
+            "mean": 4.268953624982493,
+            "minimum": 4.198702040777778,
+            "maximum": 4.446880195519666
+          },
+          "n": 6,
+          "median_seconds": 0.12835611300124583,
+          "runs_any_cross_pairs": 6,
+          "runs_any_raw_cross_pairs": 6
+        }
+      }
+    },
+    "contact_witnesses": {
+      "separated": {
+        "Waveguide": {
+          "ari": {
+            "mean": 0.9866921033919626,
+            "minimum": 0.9858045865136218,
+            "maximum": 0.9876898430966387
+          },
+          "macro_f1": {
+            "mean": 0.9857440423264019,
+            "minimum": 0.9723281260178377,
+            "maximum": 0.9962606852048695
+          },
+          "clusters": {
+            "mean": 8.5,
+            "minimum": 6,
+            "maximum": 11
+          },
+          "line_iou": {
+            "mean": 0.9439102564102564,
+            "minimum": 0.6634615384615384,
+            "maximum": 1.0
+          },
+          "sheet_iou": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "body_iou": {
+            "mean": 0.9919285096569617,
+            "minimum": 0.9913519746324589,
+            "maximum": 0.9925050446814644
+          },
+          "body_lcr": {
+            "mean": 0.9919285096569617,
+            "minimum": 0.9913519746324589,
+            "maximum": 0.9925050446814644
+          },
+          "rod_correct_dimensions": {
+            "mean": 104,
+            "minimum": 104,
+            "maximum": 104
+          },
+          "base_correct_dimensions": {
+            "mean": 3441,
+            "minimum": 3439,
+            "maximum": 3443
+          },
+          "rod_points_in_base_main": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "base_points_in_rod_main": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "local_rod_points": {
+            "mean": 8,
+            "minimum": 8,
+            "maximum": 8
+          },
+          "local_rod_points_in_main": {
+            "mean": 8,
+            "minimum": 8,
+            "maximum": 8
+          },
+          "local_rod_correct_dimensions": {
+            "mean": 8,
+            "minimum": 8,
+            "maximum": 8
+          },
+          "local_base_points": {
+            "mean": 19,
+            "minimum": 19,
+            "maximum": 19
+          },
+          "local_base_points_in_main": {
+            "mean": 18.333333333333332,
+            "minimum": 17,
+            "maximum": 19
+          },
+          "local_base_correct_dimensions": {
+            "mean": 18.333333333333332,
+            "minimum": 17,
+            "maximum": 19
+          },
+          "share_main_label": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "cross_pairs": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "cross_pair_fraction": {
+            "mean": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "raw_cross_pairs": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_rod_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_base_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "sample_gap_mm": {
+            "mean": 30.753250705502914,
+            "minimum": 30.693420718192307,
+            "maximum": 30.77481815858632
+          },
+          "n": 6,
+          "median_seconds": 0.669654170499598,
+          "runs_any_cross_pairs": 0,
+          "runs_any_raw_cross_pairs": 0
+        },
+        "HDBSCAN": {
+          "ari": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "macro_f1": null,
+          "clusters": {
+            "mean": 3,
+            "minimum": 3,
+            "maximum": 3
+          },
+          "line_iou": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "sheet_iou": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "body_iou": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "body_lcr": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "rod_correct_dimensions": null,
+          "base_correct_dimensions": null,
+          "rod_points_in_base_main": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "base_points_in_rod_main": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "local_rod_points": {
+            "mean": 8,
+            "minimum": 8,
+            "maximum": 8
+          },
+          "local_rod_points_in_main": {
+            "mean": 8,
+            "minimum": 8,
+            "maximum": 8
+          },
+          "local_rod_correct_dimensions": null,
+          "local_base_points": {
+            "mean": 19,
+            "minimum": 19,
+            "maximum": 19
+          },
+          "local_base_points_in_main": {
+            "mean": 19,
+            "minimum": 19,
+            "maximum": 19
+          },
+          "local_base_correct_dimensions": null,
+          "share_main_label": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "cross_pairs": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "cross_pair_fraction": {
+            "mean": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "raw_cross_pairs": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_rod_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_base_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "sample_gap_mm": {
+            "mean": 30.753250705502914,
+            "minimum": 30.693420718192307,
+            "maximum": 30.77481815858632
+          },
+          "n": 6,
+          "median_seconds": 0.12895582249984727,
+          "runs_any_cross_pairs": 0,
+          "runs_any_raw_cross_pairs": 0
+        }
+      },
+      "contact": {
+        "Waveguide": {
+          "ari": {
+            "mean": 0.9734416592392369,
+            "minimum": 0.9145379617610607,
+            "maximum": 0.9862588782338679
+          },
+          "macro_f1": {
+            "mean": 0.8822035312660677,
+            "minimum": 0.38074623788909506,
+            "maximum": 0.9910999649271316
+          },
+          "clusters": {
+            "mean": 14.5,
+            "minimum": 8,
+            "maximum": 38
+          },
+          "line_iou": {
+            "mean": 0.8215195705761743,
+            "minimum": 0.5384615384615384,
+            "maximum": 0.9904761904761905
+          },
+          "sheet_iou": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "body_iou": {
+            "mean": 0.9836648409724225,
+            "minimum": 0.9463822427212453,
+            "maximum": 0.9916402421447102
+          },
+          "body_lcr": {
+            "mean": 0.9836648409724225,
+            "minimum": 0.9463822427212453,
+            "maximum": 0.9916402421447102
+          },
+          "rod_correct_dimensions": {
+            "mean": 104,
+            "minimum": 104,
+            "maximum": 104
+          },
+          "base_correct_dimensions": {
+            "mean": 2865.1666666666665,
+            "minimum": 0,
+            "maximum": 3440
+          },
+          "rod_points_in_base_main": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "base_points_in_rod_main": {
+            "mean": 1,
+            "minimum": 0,
+            "maximum": 2
+          },
+          "local_rod_points": {
+            "mean": 8,
+            "minimum": 8,
+            "maximum": 8
+          },
+          "local_rod_points_in_main": {
+            "mean": 6.666666666666667,
+            "minimum": 0,
+            "maximum": 8
+          },
+          "local_rod_correct_dimensions": {
+            "mean": 8,
+            "minimum": 8,
+            "maximum": 8
+          },
+          "local_base_points": {
+            "mean": 19,
+            "minimum": 19,
+            "maximum": 19
+          },
+          "local_base_points_in_main": {
+            "mean": 13.166666666666666,
+            "minimum": 1,
+            "maximum": 16
+          },
+          "local_base_correct_dimensions": {
+            "mean": 13,
+            "minimum": 0,
+            "maximum": 16
+          },
+          "share_main_label": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "cross_pairs": {
+            "mean": 102.33333333333333,
+            "minimum": 48,
+            "maximum": 208
+          },
+          "cross_pair_fraction": {
+            "mean": 0.0002836478405806743,
+            "minimum": 0.0001330465441160166,
+            "maximum": 0.0005765350245027386
+          },
+          "raw_cross_pairs": {
+            "mean": 102.33333333333333,
+            "minimum": 48,
+            "maximum": 208
+          },
+          "raw_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_rod_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_base_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "sample_gap_mm": {
+            "mean": 0.5143286046351632,
+            "minimum": 0.45279704768624923,
+            "maximum": 0.6042422493362357
+          },
+          "n": 6,
+          "median_seconds": 1.0911202275001415,
+          "runs_any_cross_pairs": 6,
+          "runs_any_raw_cross_pairs": 6
+        },
+        "HDBSCAN": {
+          "ari": {
+            "mean": 0.9503338768238448,
+            "minimum": 0.9503338768238448,
+            "maximum": 0.9503338768238448
+          },
+          "macro_f1": null,
+          "clusters": {
+            "mean": 2,
+            "minimum": 2,
+            "maximum": 2
+          },
+          "line_iou": {
+            "mean": 0.029107192835152534,
+            "minimum": 0.029107192835152534,
+            "maximum": 0.029107192835152534
+          },
+          "sheet_iou": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "body_iou": {
+            "mean": 0.9708928071648475,
+            "minimum": 0.9708928071648475,
+            "maximum": 0.9708928071648475
+          },
+          "body_lcr": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "rod_correct_dimensions": null,
+          "base_correct_dimensions": null,
+          "rod_points_in_base_main": {
+            "mean": 104,
+            "minimum": 104,
+            "maximum": 104
+          },
+          "base_points_in_rod_main": {
+            "mean": 3469,
+            "minimum": 3469,
+            "maximum": 3469
+          },
+          "local_rod_points": {
+            "mean": 8,
+            "minimum": 8,
+            "maximum": 8
+          },
+          "local_rod_points_in_main": {
+            "mean": 8,
+            "minimum": 8,
+            "maximum": 8
+          },
+          "local_rod_correct_dimensions": null,
+          "local_base_points": {
+            "mean": 19,
+            "minimum": 19,
+            "maximum": 19
+          },
+          "local_base_points_in_main": {
+            "mean": 19,
+            "minimum": 19,
+            "maximum": 19
+          },
+          "local_base_correct_dimensions": null,
+          "share_main_label": {
+            "mean": 1,
+            "minimum": 1,
+            "maximum": 1
+          },
+          "cross_pairs": {
+            "mean": 360776,
+            "minimum": 360776,
+            "maximum": 360776
+          },
+          "cross_pair_fraction": {
+            "mean": 1.0,
+            "minimum": 1.0,
+            "maximum": 1.0
+          },
+          "raw_cross_pairs": {
+            "mean": 360776,
+            "minimum": 360776,
+            "maximum": 360776
+          },
+          "raw_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_rod_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "raw_base_unassigned": {
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "sample_gap_mm": {
+            "mean": 0.5143286046351632,
+            "minimum": 0.45279704768624923,
+            "maximum": 0.6042422493362357
+          },
+          "n": 6,
+          "median_seconds": 0.1365850934998889,
+          "runs_any_cross_pairs": 6,
+          "runs_any_raw_cross_pairs": 6
+        }
+      }
+    }
+  }
+}

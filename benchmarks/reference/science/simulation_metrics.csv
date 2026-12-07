@@ -1,0 +1,7 @@
+scene,method,points,void_reference,clusters,elapsed,instance_ari,dimension_f1_nonvoid,predicted_0,predicted_1,predicted_2,predicted_3
+cosmology,Waveguide v1.0,8000,908,899,28.734366246000718,,0.2577226561751554,0,5904,2096,0
+cosmology,PCA_spectral,8000,908,4,,,0.10587909698335507,0,0,0,8000
+cosmology,HDBSCAN,8000,908,75,,,,,,,
+lidar,Waveguide v1.0,8000,0,197,3.1305481469998995,0.6032291206510063,0.40602349476022964,0,480,7520,0
+lidar,PCA_spectral,8000,0,8,,0.21987723067688925,0.6650682081937419,0,0,7648,352
+lidar,HDBSCAN,8000,0,3,,0.13867406639610286,,,,,

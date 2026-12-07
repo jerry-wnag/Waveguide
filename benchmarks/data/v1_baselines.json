@@ -1,0 +1,35 @@
+{
+  "TensorVoting": [
+    12,
+    1.7,
+    0.88,
+    3.0
+  ],
+  "SMCE": [
+    24,
+    6.0
+  ],
+  "TWO-NN auto": [
+    16,
+    null,
+    4.0,
+    "eigengap"
+  ],
+  "PCA auto": [
+    24,
+    0.96,
+    4.0,
+    "eigengap"
+  ],
+  "PCA K=3": [
+    8,
+    0.9,
+    4.0,
+    3
+  ],
+  "HDBSCAN": [
+    8,
+    14,
+    "eom"
+  ]
+}

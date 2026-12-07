@@ -1,0 +1,42 @@
+{
+  "source": "FreeCAD AssemblyExample.FCStd",
+  "source_url": "https://github.com/FreeCAD/FreeCAD/blob/main/data/examples/AssemblyExample.FCStd",
+  "source_sha256": "af6a04bde29033d319d3ade02477ba13175f4e27b026c3d736d6ac82c80a40a2",
+  "assembly_placement": "Original global link placement of the three selected entities",
+  "freecad_version": [
+    "1",
+    "0",
+    "0"
+  ],
+  "parts": [
+    {
+      "id": 0,
+      "dimension": 1,
+      "source_link": "BoomCylinderInner",
+      "role": "cylinder axis",
+      "face": 1,
+      "nominal_pitch_mm": 1.6,
+      "cylinder_radius_mm": 6.0,
+      "points": 103
+    },
+    {
+      "id": 1,
+      "dimension": 2,
+      "source_link": "Bucket",
+      "role": "trimmed panel surface",
+      "face": 8,
+      "nominal_pitch_mm": 2.1,
+      "face_area_mm2": 8273.167470805847,
+      "points": 1833
+    },
+    {
+      "id": 2,
+      "dimension": 3,
+      "source_link": "Base",
+      "role": "solid interior material",
+      "nominal_pitch_mm": 4.0,
+      "solid_volume_mm3": 241280.93951159046,
+      "points": 3468
+    }
+  ]
+}

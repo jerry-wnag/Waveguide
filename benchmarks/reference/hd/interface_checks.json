@@ -1,0 +1,12 @@
+{
+  "three_index_backends_equal": true,
+  "rotation_D100": true,
+  "custom_hook_calls": {
+    "seed": 2,
+    "advance": 14,
+    "support": 60
+  },
+  "forced_full_assignment": true,
+  "iid_variance_ratio": 0.12479829795989913,
+  "selected_points_per_centroid": 8
+}

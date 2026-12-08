@@ -12,6 +12,13 @@ Each archive includes its own run instructions and maps its inputs to the archiv
 
 The fixed-coordinate seed replays in Section 5.3 are recorded in `results/seed_sensitivity.csv` and the frozen rows of `results/volume_gates.csv`. [CAD perturbation audit](https://github.com/jerry-wnag/Waveguide/tree/audit/cad-jitter-noise/benchmarks/cad_jitter_noise)
 
+## Reproduce the paper
+
+[Reproduction code and commands](reproduce/) cover the extended ABC comparison,
+the paired FreeCAD failure replay, native and portable operator interventions,
+serial timings, the coarse-proxy comparison, and manuscript tables and vector
+figures.
+
 ## SHA-256
 
 - `Waveguide_Innovation_Audit.zip` `75862ac0d76fe3e755b5e00a794e4943ec2019bdfb1443c6f00ca4be7ee93635`

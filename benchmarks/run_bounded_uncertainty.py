@@ -27,6 +27,9 @@ from scipy.spatial.transform import Rotation
 
 from benchmarks.run_lf6_paired_diagnostic import canonical_scene
 from experiments.six_local_fixes.inball_capture import InballCapture
+from experiments.six_local_fixes.prop2_uncertainty import (
+    FROZEN_28_COS_DELTA, FROZEN_28_DELTA_DEGREES, proposition2_radius,
+)
 from experiments.six_local_fixes.uncertainty_bounds import spacing_envelope, tetra_geometry
 from waveguide._engine.chords import GEOMETRIC_EPS, auxiliary
 from waveguide._engine.native import Kernel, compile_kernel
@@ -41,6 +44,10 @@ SCENES = ("face45", "edge45", "concave_u45", "thin_slab45", "parallel_gap2",
           "parallel_gap4", "body_only", "orthogonal_sheets", "hollow_sphere",
           "flat_sheet", "bent_sheet", "cube_corner", "body_flypoints", "cad_grid")
 MIN_RADIUS_RATIO = 1.18
+PROP2_CONVEX_SCENES = frozenset({
+    "face45", "edge45", "thin_slab45", "parallel_gap2", "parallel_gap4",
+    "body_only", "body_flypoints", "cube_corner",
+})
 TRACE = GEOMETRY = None
 
 

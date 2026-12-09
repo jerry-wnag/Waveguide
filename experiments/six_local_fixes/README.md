@@ -177,3 +177,10 @@ realizations and five error budgets, for 1,400 fits. These are not 1,400
 independent physical geometries. See [the full results](BOUNDED_UNCERTAINTY_RESULTS.md)
 and [the conservative protocol](CONSERVATIVE_UNCERTAINTY_PROTOCOL.md), Sections
 7.1–7.4. No production source or frozen parameter is changed.
+## Maximum worst-case error budget: completed
+
+The global max-min search completed 1,400 paired cloud runs and 31/31 unit tests. It reports the largest U for which at least one actually accepted, provenance-valid frozen inball witness passes the radius/spacing, fixed-query common-ball, and finite-support constraints. The median U* (including zero-witness clouds) is 0.052772, but this is not a whole-object noise tolerance.
+
+Most positive cases (730/900) are limited by the frozen 96%-radius query shell's remaining 4% radial slack; 163 are limited by the inradius/spacing gate and 7 by finite support. The concave-cavity overlay still contains two nuisance points at zero coordinate noise. Physical ownership therefore remains unresolved and the search remains audit-only.
+
+See [`MAXMIN_ERROR_BUDGET_RESULTS.md`](MAXMIN_ERROR_BUDGET_RESULTS.md) for the full result, per-noise-ratio coverage, limits, and next experiment.

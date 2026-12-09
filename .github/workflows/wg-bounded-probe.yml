@@ -1,4 +1,4 @@
-name: WG bounded probe pilot
+name: WG bounded probe study
 
 on:
   push:
@@ -45,8 +45,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_prop2_uncertainty.py' -v
           python -m unittest discover -s tests -p 'test_inball_capture.py' -v
           python -m unittest discover -s tests -p 'test_lf1_fallback.py' -v
-      - name: Run paired 280-cloud pilot with fixed work limits
-        run: python -m benchmarks.run_bounded_probe --trials 4 --jobs 1 --out /tmp/wg-bounded-probe-results
+      - name: Run paired 1400-cloud study with fixed work limits
+        run: python -m benchmarks.run_bounded_probe --trials 20 --jobs 1 --out /tmp/wg-bounded-probe-results
       - name: Print compact numerical receipt
         run: |
           python - <<'PY'
@@ -55,12 +55,12 @@ jobs:
           root = Path('/tmp/wg-bounded-probe-results')
           summary = json.loads((root/'summary.json').read_text())
           manifest = json.loads((root/'manifest.json').read_text())
-          print(json.dumps({'manifest': {k:v for k,v in manifest.items() if k not in ('case_sha256', 'source_sha256')}, 'by_mode': summary['by_mode'], 'scientific_sha256': summary.get('scientific_sha256')}, sort_keys=True))
+          print(json.dumps({'manifest': {k:v for k,v in manifest.items() if k not in ('case_sha256', 'case_scientific_sha256', 'source_sha256')}, 'by_mode': summary['by_mode'], 'scientific_combined_sha256': summary['scientific_combined_sha256']}, sort_keys=True))
           PY
-      - name: Upload complete pilot evidence
+      - name: Upload complete study evidence
         uses: actions/upload-artifact@v4
         with:
-          name: wg-bounded-probe-pilot
+          name: wg-bounded-probe-study
           path: |
             /tmp/wg-bounded-probe-results/
             !/tmp/wg-bounded-probe-results/kernels/

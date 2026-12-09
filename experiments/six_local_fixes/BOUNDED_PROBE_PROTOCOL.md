@@ -99,6 +99,15 @@ same clean pose, input ordering, noise direction and radial fraction across
 error levels. Runs use one process and one BLAS thread to reduce timing
 contention. Package versions and source/input hashes are recorded.
 
+After the 280-cloud pilot completed with all parity and work-cap checks passing,
+the identical algorithm and budgets were extended to the project's existing
+20-seed evaluation requirement: seeds 73100--73119, 1,400 clouds. This extension
+includes a fresh run of the pilot's first four seeds; it is not an independent
+confirmation set. No margin, direction rule, resource limit or fixture was tuned
+between the pilot and the extension. The initial pilot and extension retain
+separate receipts. The CI workflow was changed only to request 20 trials and
+print the correct timing-independent scientific hash field.
+
 Report both geometric witness counts and the narrower offline same-convex-object
 audit. Nonconvex and unknown-object cases remain unresolved for that theorem.
 Gains are reported by error level and scene, alongside added rays, candidates,

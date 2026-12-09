@@ -143,3 +143,13 @@ matches 84/84 exactly. Inputs and source hashes agree, but runtime/dependency bu
 differ. This remains an unresolved reproducibility issue, not evidence that the
 frozen default can be changed. Experiment completion and a green workflow do not
 by themselves constitute adoption or frozen-reference acceptance.
+
+## Conservative uncertainty principle
+
+The governing decision rule is now written in
+[`CONSERVATIVE_UNCERTAINTY_PROTOCOL.md`](CONSERVATIVE_UNCERTAINTY_PROTOCOL.md):
+use bounded sampling/noise/numerical uncertainty envelopes, distinguish
+compatibility from certification, and abstain when admissible explanations
+overlap. Prefer low contamination over nominal recall. LF1 fallback remains
+disabled by default; LF6 rank-guard removal remains rejected. Do not begin
+recall-oriented tuning until the conservative negative-control gate passes.

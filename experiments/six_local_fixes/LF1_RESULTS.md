@@ -2,6 +2,11 @@
 
 Date: 2026-12-09
 
+**Current decision: engineering acceptance passed on the archived CAD cohort;
+general adoption rejected by independent boundary controls.** The default is
+1.18 with fallback disabled. This document retains the original CAD results and
+adds the stronger acceptance and counterexample evidence below.
+
 ## Scope and reproducibility
 
 - Base: `v1.0.0`, commit `d9c8900c7872a5870e236983bc48337bdcf7dc74`.
@@ -62,7 +67,7 @@ Across all 120 cases, the fallback policy:
 - raised mean ARI from 0.97880 to 0.98532;
 - introduced no additional non-body 3D assignments;
 - caused no rod/base main-cluster merges;
-- retried only 3 cases, with about 2.3% average runtime overhead.
+- retried only 3 cases; the original external-wrapper run measured about 2.3% added time. This is a single-run descriptive timing, not a calibrated performance guarantee.
 
 ## Negative controls
 
@@ -77,12 +82,119 @@ These controls are finite geometric families, not a proof of universal false-pos
 
 ## Decision
 
-**Retain 1.18 as the default. Keep the high-first 0.90 retry as an opt-in experimental policy.**
+**Retain 1.18 as the default and leave fallback disabled. Keep the high-first 0.90 retry only for explicitly scoped experimental ablations; it fails the current general-adoption gate.**
 
 The threshold issue is supported by exact replay and paired validation. The proposed QR search is not justified as a recall fix for this implementation because the observed candidate set is already exhaustively enumerated over the support graph and ordered by inradius.
 
-The external retry has been tested. An integrated `WaveguideV1(inball_fallback_ratio=0.90)` implementation is being checked separately for exact parity with the external two-pass procedure before it is considered usable.
+The integrated `WaveguideV1(inball_fallback_ratio=0.90)` procedure has now passed
+pointwise CAD acceptance. This validates its implementation against the external
+reference, not its safety on all geometries. The independent counterexamples below
+prevent promotion to a general fix.
 
 ## Artifacts
 
 The raw CSV/JSON outputs are retained in the GitHub Actions artifact `wg-lf1-inball-ablation` for run `48264574324` (120-case sweep and extended controls).
+
+
+## Completed integrated acceptance
+
+Source implementation: `0b9f1955d7ca84a09506fa107698ecbd1f870f7c`.
+The first 120-case integrated run (`48266466438`) checked aggregate metrics only.
+The new runner also stores and compares four arrays with `np.array_equal`:
+raw labels, raw dimensions, refined labels, and refined dimensions. It does not
+relabel clusters or substitute score equality for pointwise equality.
+The following acceptance table is from the local run (Python 3.12.16, NumPy 2.3.5,
+SciPy 1.17.0, scikit-learn 1.8.0); the fixed-commit CI is an independent run.
+
+| Check | Result |
+|---|---:|
+| Reconstructed coordinates match archived SHA-256 | 120/120 |
+| Frozen ARI and body-recall reference match exactly | 84/84 |
+| Independently repeated high pass matches this run's baseline | 120/120 |
+| Integrated retry matches external fresh-instance procedure, raw and refined | 120/120 |
+| Untriggered integrated cases match baseline pointwise | 117/117 |
+| Retried / adopted | 3 / 3 |
+| Mean body recall, baseline → fallback | 0.966367529 → 0.991112872 |
+| Mean ARI, baseline → fallback | 0.978803046 → 0.985317553 |
+| Mean dimension macro-F1, baseline → fallback | 0.965833129 → 0.980731081 |
+| Additional non-body 3D assignments on CAD | 0 |
+| Total non-body 3D assignments on CAD | 1 pre-existing assignment |
+| Rod/body main-cluster merges on CAD | 0 |
+
+The 120 cases span six evaluation seeds and six separate validation seeds, with
+multiple noise levels and sampling conditions per seed. They are not 120
+independent random draws. These are complete archived-cohort results rather than
+a population confidence claim.
+
+### State bug found during acceptance
+
+The first integrated version retried on the same model and restored only volume
+masks after a rejected attempt. It left channel/relay state from the retry and
+accumulated native/frame counters. A caller-supplied NumPy Generator also advanced
+again, changing the retry's seed ordering. In a real tri-sheet rejection case,
+frame rays doubled from 987 to 1,974, frame steps from 2,446 to 4,892, and native
+fallbacks from 2 to 4 despite returning the high-threshold prediction.
+
+The correction reconstructs a separate retry instance with the original point
+order, duplicates, options, and RNG initial state. Rejection or exceptions preserve
+the high-pass model. Adoption takes the low-pass channels, geometry, masks and
+counters together while keeping the public high/fallback configuration. The caller's
+RNG is consumed only by the first pass. Retry timing includes instance construction.
+
+Four targeted regression tests cover accepted, rejected, exceptional and untriggered
+paths, including duplicate/reordered input and nondefault constructor options. All
+four pass; the old implementation fails the three retry-path tests. The three real
+CAD trigger cases also match fresh low-pass models pointwise and in masks/counters.
+This change does not redefine repeated independent calls to `fit()` on one estimator.
+
+## Independent boundary controls: adoption gate failed
+
+These LF1 controls were run locally on the saved local LF6 cohort, using Python
+3.12.16, NumPy 2.3.5, SciPy 1.17.0, and scikit-learn 1.8.0. The counts below belong
+to this local run and must not be combined with the clean-commit CI LF6 counts.
+The actual engine source hashes match the published implementation.
+
+The seven-scene LF6 suite contains 280 saved inputs (20 seeds × two noise levels ×
+seven geometries). Of these, 243 baseline cases already have volume channels and
+cannot satisfy the retry predicate. We reran the other 37 exact saved inputs with
+LF1 alone: `soft_shell=False`, high=1.18, retry=0.90. Their baseline arrays, coverage,
+and masks all reproduced exactly.
+
+| Selected scene | Cases | Retry attempted | Retry adopted | Newly recovered true body points | Additional sheet→3D points |
+|---|---:|---:|---:|---:|---:|
+| Concave U-shaped inner-wall contact | 1 | 1 | 1 | 1,265 | 26 |
+| Three-layer slab with 45° sheet contact | 36 | 25 | 21 | 7,623 | 674 |
+| Total | 37 | 26 | 22 | 8,888 | **700** |
+
+All 22 adopted attempts increase sheet-to-3D assignment. All 700 newly wrong
+assignments lie in the volume core; 583 pass the eligibility flag and 11 enter the
+hard core. The 15 unadopted cases preserve the saved high-pass outputs and masks.
+There are no new main-cluster merges, but that does not eliminate partial absorption.
+One slab case's ARI also decreases (0.7409216523 → 0.7384723763).
+
+These scenes contain real solids. The failure is the assignment of neighboring
+sheet points to 3D after volume recovery; it is not a claim that the empty tri-sheet
+negative control was falsely certified as a solid. Seed certification controls and
+whole-pipeline ownership controls test different properties.
+
+Under the branch's predeclared rule, improvement in body recall accompanied by new
+low-dimensional absorption is a failed adoption gate. No extra threshold or
+truth-dependent gate was added to conceal these failures. The appropriate next
+question is how local core/boundary evidence can protect ownership while permitting
+external sheets, with these exact cases retained as controls.
+
+## New evidence and reproduction
+
+- `results/lf1_acceptance_summary.json`: 120-case pointwise acceptance totals.
+- `results/lf1_boundary_controls_summary.json` and `results/lf1_boundary_controls.csv`:
+  complete selected-control results and the failed adoption gate.
+- `tests/test_lf1_fallback.py`: observable-state and RNG regression tests.
+- `benchmarks/run_lf1_boundary_controls.py`: the independent selected-control runner.
+- GitHub Actions run `48270722741` is the fixed-commit full sweep / pointwise CI run.
+  Its outcome is recorded in the completion report; a running job alone is not evidence of success.
+
+The delivered raw bundle contains inputs, all prediction arms, configuration,
+source/input hashes and dependency versions. Local working-tree manifests retain
+their original Git identifier and dirty status; per-source SHA-256 identifies the
+exact tested files and matches the published implementation. Timings come from
+sequential fixed-order runs and are descriptive only.

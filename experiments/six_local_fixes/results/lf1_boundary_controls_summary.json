@@ -1,0 +1,85 @@
+{
+  "selected_cases": 37,
+  "baseline_exact_replays": 37,
+  "tried": 26,
+  "adopted": 22,
+  "new_sheet_false3d": 700,
+  "cases_new_sheet_false3d": 22,
+  "new_body_missed": 0,
+  "base_body_not3d": 14333,
+  "final_body_not3d": 5445,
+  "base_main_merge_cases": 35,
+  "final_main_merge_cases": 15,
+  "new_main_merge_cases": 0,
+  "no_adoption_exact_output_cases": 15,
+  "base_mean_ari": 0.02401553047396471,
+  "final_mean_ari": 0.4394530617101403,
+  "new_false3d_locations": {
+    "in_volume_core": 700,
+    "in_hard_core": 11,
+    "eligible": 583
+  },
+  "ari_decreased_cases": [
+    {
+      "case": "thin_slab45_s56111_j08",
+      "base_ari": 0.7409216522718767,
+      "final_ari": 0.7384723763221731,
+      "delta_ari": -0.0024492759497035665
+    }
+  ],
+  "strata": [
+    {
+      "scene": "concave_u45",
+      "jitter": 0.0,
+      "n": 1,
+      "fallback_tried": 1,
+      "fallback_adopted": 1,
+      "new_sheet_false3d": 26,
+      "base_body_not3d": 1265,
+      "final_body_not3d": 0,
+      "base_sheet_body_main_merge": 1,
+      "final_sheet_body_main_merge": 0,
+      "base_mean_ari": -0.058884663321925844,
+      "final_mean_ari": 0.8690460447773727
+    },
+    {
+      "scene": "thin_slab45",
+      "jitter": 0.0,
+      "n": 20,
+      "fallback_tried": 14,
+      "fallback_adopted": 11,
+      "new_sheet_false3d": 350,
+      "base_body_not3d": 7260,
+      "final_body_not3d": 3267,
+      "base_sheet_body_main_merge": 20,
+      "final_sheet_body_main_merge": 9,
+      "base_mean_ari": -0.016917000189350856,
+      "final_mean_ari": 0.40213417036211563
+    },
+    {
+      "scene": "thin_slab45",
+      "jitter": 0.08,
+      "n": 16,
+      "fallback_tried": 11,
+      "fallback_adopted": 10,
+      "new_sheet_false3d": 324,
+      "base_body_not3d": 5808,
+      "final_body_not3d": 2178,
+      "base_sheet_body_main_merge": 14,
+      "final_sheet_body_main_merge": 6,
+      "base_mean_ari": 0.08036245591535232,
+      "final_mean_ari": 0.4592521144534688
+    }
+  ],
+  "safety_gate_passed": false,
+  "safety_gate_failures": [
+    "new_sheet_false3d"
+  ],
+  "safety_scope": "only the measured saved controls; no distribution-wide guarantee",
+  "process_peak_rss_kib": 145868,
+  "peak_memory_scope": "entire Linux process, not an isolated fit peak",
+  "completed": true,
+  "total_baseline_inputs": 280,
+  "excluded_inputs": 243,
+  "excluded_outputs": "not rerun; unchanged by the positive-volume trigger predicate"
+}

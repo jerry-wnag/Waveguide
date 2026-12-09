@@ -1,0 +1,26 @@
+{
+  "source_commit": "0b9f1955d7ca84a09506fa107698ecbd1f870f7c",
+  "ci_run": 48270722822,
+  "ci_artifact_id": 16267751995,
+  "ci_artifact_sha256": "7c6dc84cbef1d969bb5eef14768b4a50f469a53b799af011a928eab900ae2edf",
+  "input_cases_exact": 280,
+  "source_files_sha256_equal": 49,
+  "final_label_and_dimension_arrays_equal_fits": 730,
+  "total_fits": 840,
+  "cases_with_any_variant_final_difference": 47,
+  "non_time_metric_rows_differ": 188,
+  "local_versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0"
+  },
+  "ci_versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1"
+  },
+  "cross_environment_pointwise_reproducibility_passed": false,
+  "attribution": "Not isolated to any individual package, compiler, or hardware factor."
+}

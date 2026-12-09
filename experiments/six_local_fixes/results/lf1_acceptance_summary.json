@@ -1,0 +1,28 @@
+{
+  "integrated_fallback": {
+    "n": 120,
+    "fallback_tried": 3,
+    "fallback_adopted": 3,
+    "matches_external_retry": 120,
+    "pointwise_matches_external_retry": 120,
+    "untriggered_cases": 117,
+    "untriggered_pointwise_matches_baseline": 117,
+    "mean_base_3d_recall": 0.9663675288591689,
+    "mean_final_3d_recall": 0.9911128717761502,
+    "mean_base_ari": 0.9788030461750028,
+    "mean_final_ari": 0.9853175530707596,
+    "mean_base_macro_f1": 0.9658331292613211,
+    "mean_final_macro_f1": 0.9807310810034638,
+    "false_3d_assignments": 1,
+    "rod_base_main_merges": 0,
+    "mean_total_seconds": 0.49338197039167064,
+    "mean_base_seconds": 0.46014071500833514
+  },
+  "baseline_replay_check": {
+    "reference_rows": 84,
+    "within_tolerance": 84,
+    "max_abs_ari_delta": 0.0,
+    "max_abs_3d_recall_delta": 0.0
+  },
+  "mode": "acceptance_only"
+}

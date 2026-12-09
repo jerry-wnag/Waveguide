@@ -1,0 +1,3734 @@
+{
+  "groups": [
+    {
+      "scene": "face45",
+      "jitter": 0.0,
+      "variant": "baseline",
+      "n": 20,
+      "sheet_false3d_total": 595,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.8509108087979549,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9358092210995977,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.7904929577464789,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 29.75,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.20756432274999953,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      }
+    },
+    {
+      "scene": "face45",
+      "jitter": 0.0,
+      "variant": "soft_guard",
+      "n": 20,
+      "sheet_false3d_total": 529,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.8685482309335967,
+        "paired_delta": 0.01763742213564166,
+        "paired_bootstrap_95ci": [
+          0.009159965752989226,
+          0.026873153650254118
+        ],
+        "increased_cases": 10,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9437253565994398,
+        "paired_delta": 0.007916135499842103,
+        "paired_bootstrap_95ci": [
+          0.0041313666117323775,
+          0.012073614267962801
+        ],
+        "increased_cases": 10,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.8137323943661972,
+        "paired_delta": 0.023239436619718327,
+        "paired_bootstrap_95ci": [
+          0.01197183098591551,
+          0.035211267605633825
+        ],
+        "increased_cases": 10,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 26.45,
+        "paired_delta": -3.3,
+        "paired_bootstrap_95ci": [
+          -5.0,
+          -1.7
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 10
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.20958905519999932,
+        "paired_delta": 0.0020247324499997887,
+        "paired_bootstrap_95ci": [
+          -0.0011071623325000334,
+          0.00583090554999953
+        ],
+        "increased_cases": 9,
+        "decreased_cases": 11
+      }
+    },
+    {
+      "scene": "face45",
+      "jitter": 0.0,
+      "variant": "soft_no_rank",
+      "n": 20,
+      "sheet_false3d_total": 126,
+      "body_not3d_total": 708,
+      "face_not3d_total": 179,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.8256312704705175,
+        "paired_delta": -0.02527953832743727,
+        "paired_bootstrap_95ci": [
+          -0.05835995971197937,
+          0.007970619169626905
+        ],
+        "increased_cases": 7,
+        "decreased_cases": 13
+      },
+      "present_macro_f1": {
+        "mean": 0.9271170684488149,
+        "paired_delta": -0.008692152650782815,
+        "paired_bootstrap_95ci": [
+          -0.02247782034397583,
+          0.005227068969265711
+        ],
+        "increased_cases": 7,
+        "decreased_cases": 13
+      },
+      "body_3d_recall": {
+        "mean": 0.9734034560480842,
+        "paired_delta": -0.026596543951915852,
+        "paired_bootstrap_95ci": [
+          -0.03380916604057099,
+          -0.019684447783621335
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 20
+      },
+      "body_face_3d_recall": {
+        "mean": 0.9260330578512395,
+        "paired_delta": -0.07396694214876032,
+        "paired_bootstrap_95ci": [
+          -0.08677685950413223,
+          -0.06033057851239669
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 20
+      },
+      "sheet_2d_recall": {
+        "mean": 0.955281690140845,
+        "paired_delta": 0.16478873239436614,
+        "paired_bootstrap_95ci": [
+          0.14471830985915488,
+          0.18485915492957744
+        ],
+        "increased_cases": 20,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 6.3,
+        "paired_delta": -23.45,
+        "paired_bootstrap_95ci": [
+          -26.25125,
+          -20.6
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 20
+      },
+      "body_not3d": {
+        "mean": 35.4,
+        "paired_delta": 35.4,
+        "paired_bootstrap_95ci": [
+          26.2,
+          45.0
+        ],
+        "increased_cases": 20,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.209223190949999,
+        "paired_delta": 0.0016588681999994749,
+        "paired_bootstrap_95ci": [
+          -0.0014118333337501897,
+          0.005456315303749975
+        ],
+        "increased_cases": 12,
+        "decreased_cases": 8
+      }
+    },
+    {
+      "scene": "face45",
+      "jitter": 0.08,
+      "variant": "baseline",
+      "n": 20,
+      "sheet_false3d_total": 648,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.8364836932365943,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9292711988019633,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.771830985915493,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 32.4,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.22851071504999929,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      }
+    },
+    {
+      "scene": "face45",
+      "jitter": 0.08,
+      "variant": "soft_guard",
+      "n": 20,
+      "sheet_false3d_total": 545,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.8643208710210961,
+        "paired_delta": 0.027837177784501677,
+        "paired_bootstrap_95ci": [
+          0.01601028311947466,
+          0.04040148577965217
+        ],
+        "increased_cases": 12,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9418530972610941,
+        "paired_delta": 0.012581898459130991,
+        "paired_bootstrap_95ci": [
+          0.007191801944520021,
+          0.018295490678485706
+        ],
+        "increased_cases": 12,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.8080985915492958,
+        "paired_delta": 0.03626760563380284,
+        "paired_bootstrap_95ci": [
+          0.02077464788732397,
+          0.05246478873239439
+        ],
+        "increased_cases": 12,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 27.25,
+        "paired_delta": -5.15,
+        "paired_bootstrap_95ci": [
+          -7.45,
+          -2.95
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 12
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.22806278859999943,
+        "paired_delta": -0.0004479264499998692,
+        "paired_bootstrap_95ci": [
+          -0.0029309293962511518,
+          0.0020357767162502327
+        ],
+        "increased_cases": 10,
+        "decreased_cases": 10
+      }
+    },
+    {
+      "scene": "face45",
+      "jitter": 0.08,
+      "variant": "soft_no_rank",
+      "n": 20,
+      "sheet_false3d_total": 99,
+      "body_not3d_total": 928,
+      "face_not3d_total": 232,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.790789719916456,
+        "paired_delta": -0.04569397332013845,
+        "paired_bootstrap_95ci": [
+          -0.08275747365854966,
+          -0.008755621731857583
+        ],
+        "increased_cases": 8,
+        "decreased_cases": 12
+      },
+      "present_macro_f1": {
+        "mean": 0.9122401910301543,
+        "paired_delta": -0.017031007771808958,
+        "paired_bootstrap_95ci": [
+          -0.03262197228064539,
+          -0.0014915079336333705
+        ],
+        "increased_cases": 8,
+        "decreased_cases": 12
+      },
+      "body_3d_recall": {
+        "mean": 0.9651389932381669,
+        "paired_delta": -0.03486100676183322,
+        "paired_bootstrap_95ci": [
+          -0.04143501126972201,
+          -0.02832362885048836
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 20
+      },
+      "body_face_3d_recall": {
+        "mean": 0.9041322314049587,
+        "paired_delta": -0.0958677685950413,
+        "paired_bootstrap_95ci": [
+          -0.11198347107438016,
+          -0.07974173553719001
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 20
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9630281690140844,
+        "paired_delta": 0.19119718309859152,
+        "paired_bootstrap_95ci": [
+          0.17394366197183098,
+          0.2095070422535211
+        ],
+        "increased_cases": 20,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 4.95,
+        "paired_delta": -27.45,
+        "paired_bootstrap_95ci": [
+          -30.05,
+          -24.95
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 20
+      },
+      "body_not3d": {
+        "mean": 46.4,
+        "paired_delta": 46.4,
+        "paired_bootstrap_95ci": [
+          37.698750000000004,
+          55.15
+        ],
+        "increased_cases": 20,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.2297363953500014,
+        "paired_delta": 0.0012256803000020966,
+        "paired_bootstrap_95ci": [
+          -0.0014385271574966119,
+          0.0042574995087510635
+        ],
+        "increased_cases": 12,
+        "decreased_cases": 8
+      }
+    },
+    {
+      "scene": "edge45",
+      "jitter": 0.0,
+      "variant": "baseline",
+      "n": 20,
+      "sheet_false3d_total": 175,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.9574998832909307,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9821898527267102,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.938380281690141,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 8.75,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.16373678654999893,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      }
+    },
+    {
+      "scene": "edge45",
+      "jitter": 0.0,
+      "variant": "soft_guard",
+      "n": 20,
+      "sheet_false3d_total": 42,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.9898957785867534,
+        "paired_delta": 0.03239589529582289,
+        "paired_bootstrap_95ci": [
+          0.019627383238093443,
+          0.04609948944100044
+        ],
+        "increased_cases": 13,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9958799468326648,
+        "paired_delta": 0.013690094105954686,
+        "paired_bootstrap_95ci": [
+          0.008263953911502031,
+          0.01949747876958225
+        ],
+        "increased_cases": 13,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9852112676056339,
+        "paired_delta": 0.046830985915492986,
+        "paired_bootstrap_95ci": [
+          0.028521126760563398,
+          0.0665492957746479
+        ],
+        "increased_cases": 13,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 2.1,
+        "paired_delta": -6.65,
+        "paired_bootstrap_95ci": [
+          -9.45,
+          -4.05
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 13
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.1631957639999996,
+        "paired_delta": -0.000541022549999326,
+        "paired_bootstrap_95ci": [
+          -0.0018225042900003351,
+          0.0005096249450002868
+        ],
+        "increased_cases": 8,
+        "decreased_cases": 12
+      }
+    },
+    {
+      "scene": "edge45",
+      "jitter": 0.0,
+      "variant": "soft_no_rank",
+      "n": 20,
+      "sheet_false3d_total": 0,
+      "body_not3d_total": 1099,
+      "face_not3d_total": 269,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.7883789285981387,
+        "paired_delta": -0.16912095469279198,
+        "paired_bootstrap_95ci": [
+          -0.21969409037614504,
+          -0.11971878889916734
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 20
+      },
+      "present_macro_f1": {
+        "mean": 0.911934671311099,
+        "paired_delta": -0.0702551814156114,
+        "paired_bootstrap_95ci": [
+          -0.09166875345172404,
+          -0.049454309211916465
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 20
+      },
+      "body_3d_recall": {
+        "mean": 0.9587152516904581,
+        "paired_delta": -0.041284748309541694,
+        "paired_bootstrap_95ci": [
+          -0.05221731780616077,
+          -0.030879038317054835
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 20
+      },
+      "body_face_3d_recall": {
+        "mean": 0.9417748917748916,
+        "paired_delta": -0.058225108225108235,
+        "paired_bootstrap_95ci": [
+          -0.06688311688311689,
+          -0.050432900432900454
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 20
+      },
+      "sheet_2d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.06161971830985917,
+        "paired_bootstrap_95ci": [
+          0.042957746478873245,
+          0.08204225352112676
+        ],
+        "increased_cases": 20,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 0.0,
+        "paired_delta": -8.75,
+        "paired_bootstrap_95ci": [
+          -11.65,
+          -6.1
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 20
+      },
+      "body_not3d": {
+        "mean": 54.95,
+        "paired_delta": 54.95,
+        "paired_bootstrap_95ci": [
+          41.1,
+          69.50125
+        ],
+        "increased_cases": 20,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.16686943670000004,
+        "paired_delta": 0.003132650150001126,
+        "paired_bootstrap_95ci": [
+          0.0005443000937506782,
+          0.006280740994999779
+        ],
+        "increased_cases": 14,
+        "decreased_cases": 6
+      }
+    },
+    {
+      "scene": "edge45",
+      "jitter": 0.08,
+      "variant": "baseline",
+      "n": 20,
+      "sheet_false3d_total": 165,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.959928174220009,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9833205541053258,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9419014084507044,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 8.25,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.22573966440000176,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      }
+    },
+    {
+      "scene": "edge45",
+      "jitter": 0.08,
+      "variant": "soft_guard",
+      "n": 20,
+      "sheet_false3d_total": 49,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.9880495556636258,
+        "paired_delta": 0.028121381443617078,
+        "paired_bootstrap_95ci": [
+          0.01812947462924023,
+          0.038978746791128664
+        ],
+        "increased_cases": 15,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9951820392100856,
+        "paired_delta": 0.01186148510476005,
+        "paired_bootstrap_95ci": [
+          0.007632332489082996,
+          0.01646767890944011
+        ],
+        "increased_cases": 15,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9827464788732397,
+        "paired_delta": 0.04084507042253523,
+        "paired_bootstrap_95ci": [
+          0.026408450704225372,
+          0.05633802816901412
+        ],
+        "increased_cases": 15,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 2.45,
+        "paired_delta": -5.8,
+        "paired_bootstrap_95ci": [
+          -8.0,
+          -3.75
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 15
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.22720097059999986,
+        "paired_delta": 0.0014613061999980913,
+        "paired_bootstrap_95ci": [
+          -0.0028600921050011504,
+          0.005616215802494633
+        ],
+        "increased_cases": 12,
+        "decreased_cases": 8
+      }
+    },
+    {
+      "scene": "edge45",
+      "jitter": 0.08,
+      "variant": "soft_no_rank",
+      "n": 20,
+      "sheet_false3d_total": 9,
+      "body_not3d_total": 1305,
+      "face_not3d_total": 311,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.749685537232135,
+        "paired_delta": -0.21024263698787388,
+        "paired_bootstrap_95ci": [
+          -0.25404942129696,
+          -0.1665097855615183
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 20
+      },
+      "present_macro_f1": {
+        "mean": 0.895992789656888,
+        "paired_delta": -0.08732776444843802,
+        "paired_bootstrap_95ci": [
+          -0.10597042735473819,
+          -0.06867836439967569
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 20
+      },
+      "body_3d_recall": {
+        "mean": 0.9509767092411721,
+        "paired_delta": -0.04902329075882794,
+        "paired_bootstrap_95ci": [
+          -0.05860255447032305,
+          -0.040043200601051814
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 20
+      },
+      "body_face_3d_recall": {
+        "mean": 0.9326839826839827,
+        "paired_delta": -0.06731601731601729,
+        "paired_bootstrap_95ci": [
+          -0.07424242424242422,
+          -0.0608225108225108
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 20
+      },
+      "sheet_2d_recall": {
+        "mean": 0.996830985915493,
+        "paired_delta": 0.05492957746478875,
+        "paired_bootstrap_95ci": [
+          0.04119718309859156,
+          0.07007042253521127
+        ],
+        "increased_cases": 20,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 0.45,
+        "paired_delta": -7.8,
+        "paired_bootstrap_95ci": [
+          -9.95,
+          -5.85
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 20
+      },
+      "body_not3d": {
+        "mean": 65.25,
+        "paired_delta": 65.25,
+        "paired_bootstrap_95ci": [
+          53.2975,
+          78.0
+        ],
+        "increased_cases": 20,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.2269643332500017,
+        "paired_delta": 0.0012246688499999436,
+        "paired_bootstrap_95ci": [
+          -0.0016786838637499989,
+          0.004426783126251977
+        ],
+        "increased_cases": 9,
+        "decreased_cases": 11
+      }
+    },
+    {
+      "scene": "concave_u45",
+      "jitter": 0.0,
+      "variant": "baseline",
+      "n": 20,
+      "sheet_false3d_total": 512,
+      "body_not3d_total": 1265,
+      "face_not3d_total": 88,
+      "main_merge_cases": 1,
+      "ari": {
+        "mean": 0.8181932565833163,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.8997439255938158,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 0.95,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 0.95,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.819718309859155,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 25.6,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 63.25,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.2514890947000012,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      }
+    },
+    {
+      "scene": "concave_u45",
+      "jitter": 0.0,
+      "variant": "soft_guard",
+      "n": 20,
+      "sheet_false3d_total": 502,
+      "body_not3d_total": 1265,
+      "face_not3d_total": 88,
+      "main_merge_cases": 1,
+      "ari": {
+        "mean": 0.8208789685956152,
+        "paired_delta": 0.0026857120122987742,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.006686354009929868
+        ],
+        "increased_cases": 3,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9009403432803953,
+        "paired_delta": 0.0011964176865795373,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0029702890390154502
+        ],
+        "increased_cases": 3,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 0.95,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 0.95,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.8232394366197184,
+        "paired_delta": 0.0035211267605633812,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.00880281690140845
+        ],
+        "increased_cases": 3,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 25.1,
+        "paired_delta": -0.5,
+        "paired_bootstrap_95ci": [
+          -1.25,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 3
+      },
+      "body_not3d": {
+        "mean": 63.25,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.25181274025000205,
+        "paired_delta": 0.0003236455500008617,
+        "paired_bootstrap_95ci": [
+          -0.0022178066974981193,
+          0.0029263287212486417
+        ],
+        "increased_cases": 10,
+        "decreased_cases": 10
+      }
+    },
+    {
+      "scene": "concave_u45",
+      "jitter": 0.0,
+      "variant": "soft_no_rank",
+      "n": 20,
+      "sheet_false3d_total": 84,
+      "body_not3d_total": 2216,
+      "face_not3d_total": 403,
+      "main_merge_cases": 1,
+      "ari": {
+        "mean": 0.7407645744437359,
+        "paired_delta": -0.07742868213958057,
+        "paired_bootstrap_95ci": [
+          -0.1228162110101829,
+          -0.03644444777679436
+        ],
+        "increased_cases": 3,
+        "decreased_cases": 16
+      },
+      "present_macro_f1": {
+        "mean": 0.8688477897362556,
+        "paired_delta": -0.03089613585756012,
+        "paired_bootstrap_95ci": [
+          -0.04973237681482667,
+          -0.013724572965778696
+        ],
+        "increased_cases": 3,
+        "decreased_cases": 16
+      },
+      "body_3d_recall": {
+        "mean": 0.9124110671936758,
+        "paired_delta": -0.03758893280632412,
+        "paired_bootstrap_95ci": [
+          -0.04988241106719369,
+          -0.026363636363636374
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 19
+      },
+      "body_face_3d_recall": {
+        "mean": 0.7710227272727274,
+        "paired_delta": -0.17897727272727276,
+        "paired_bootstrap_95ci": [
+          -0.23181818181818184,
+          -0.13125
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 19
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9693661971830986,
+        "paired_delta": 0.14964788732394363,
+        "paired_bootstrap_95ci": [
+          0.12852112676056332,
+          0.16690140845070425
+        ],
+        "increased_cases": 19,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 4.2,
+        "paired_delta": -21.4,
+        "paired_bootstrap_95ci": [
+          -24.0,
+          -18.35
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 19
+      },
+      "body_not3d": {
+        "mean": 110.8,
+        "paired_delta": 47.55,
+        "paired_bootstrap_95ci": [
+          33.35,
+          63.10125000000001
+        ],
+        "increased_cases": 19,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.2529256335499994,
+        "paired_delta": 0.0014365388499982146,
+        "paired_bootstrap_95ci": [
+          -0.0018023068700028055,
+          0.004723882191246479
+        ],
+        "increased_cases": 13,
+        "decreased_cases": 7
+      }
+    },
+    {
+      "scene": "concave_u45",
+      "jitter": 0.08,
+      "variant": "baseline",
+      "n": 20,
+      "sheet_false3d_total": 559,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.8586766823936435,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9394803282217066,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.8017605633802818,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 27.95,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.2790675645999997,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      }
+    },
+    {
+      "scene": "concave_u45",
+      "jitter": 0.08,
+      "variant": "soft_guard",
+      "n": 20,
+      "sheet_false3d_total": 545,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.862433804814551,
+        "paired_delta": 0.0037571224209073883,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.008595788485279476
+        ],
+        "increased_cases": 3,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9411564586675898,
+        "paired_delta": 0.0016761304458833225,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0038362186757197048
+        ],
+        "increased_cases": 3,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.8066901408450704,
+        "paired_delta": 0.004929577464788737,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.01126760563380283
+        ],
+        "increased_cases": 3,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 27.25,
+        "paired_delta": -0.7,
+        "paired_bootstrap_95ci": [
+          -1.6,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 3
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.27988624679999885,
+        "paired_delta": 0.0008186821999991878,
+        "paired_bootstrap_95ci": [
+          -0.0037579762587544602,
+          0.0043577014599975785
+        ],
+        "increased_cases": 14,
+        "decreased_cases": 6
+      }
+    },
+    {
+      "scene": "concave_u45",
+      "jitter": 0.08,
+      "variant": "soft_no_rank",
+      "n": 20,
+      "sheet_false3d_total": 178,
+      "body_not3d_total": 1003,
+      "face_not3d_total": 282,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.7622572664628129,
+        "paired_delta": -0.09641941593083071,
+        "paired_bootstrap_95ci": [
+          -0.1364562089182698,
+          -0.05752480462409924
+        ],
+        "increased_cases": 1,
+        "decreased_cases": 17
+      },
+      "present_macro_f1": {
+        "mean": 0.901129475485271,
+        "paired_delta": -0.03835085273643537,
+        "paired_bootstrap_95ci": [
+          -0.05545615022870233,
+          -0.022066563106620096
+        ],
+        "increased_cases": 1,
+        "decreased_cases": 17
+      },
+      "body_3d_recall": {
+        "mean": 0.9603557312252962,
+        "paired_delta": -0.039644268774703555,
+        "paired_bootstrap_95ci": [
+          -0.05213537549407116,
+          -0.028181818181818176
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 18
+      },
+      "body_face_3d_recall": {
+        "mean": 0.8397727272727273,
+        "paired_delta": -0.16022727272727275,
+        "paired_bootstrap_95ci": [
+          -0.23011363636363638,
+          -0.10625
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 18
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9348591549295776,
+        "paired_delta": 0.13309859154929576,
+        "paired_bootstrap_95ci": [
+          0.10352112676056338,
+          0.16056338028169015
+        ],
+        "increased_cases": 18,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 8.9,
+        "paired_delta": -19.05,
+        "paired_bootstrap_95ci": [
+          -22.951249999999998,
+          -14.898749999999996
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 18
+      },
+      "body_not3d": {
+        "mean": 50.15,
+        "paired_delta": 50.15,
+        "paired_bootstrap_95ci": [
+          35.65,
+          65.95125
+        ],
+        "increased_cases": 18,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.2819752520499996,
+        "paired_delta": 0.0029076874499999405,
+        "paired_bootstrap_95ci": [
+          -0.0027704810499974996,
+          0.01001106887624925
+        ],
+        "increased_cases": 17,
+        "decreased_cases": 3
+      }
+    },
+    {
+      "scene": "thin_slab45",
+      "jitter": 0.0,
+      "variant": "baseline",
+      "n": 20,
+      "sheet_false3d_total": 0,
+      "body_not3d_total": 7260,
+      "face_not3d_total": 2420,
+      "main_merge_cases": 20,
+      "ari": {
+        "mean": -0.01553910877774021,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.2206088743602399,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9968309859154928,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 363.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.15000518075000002,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      }
+    },
+    {
+      "scene": "thin_slab45",
+      "jitter": 0.0,
+      "variant": "soft_guard",
+      "n": 20,
+      "sheet_false3d_total": 0,
+      "body_not3d_total": 7260,
+      "face_not3d_total": 2420,
+      "main_merge_cases": 20,
+      "ari": {
+        "mean": -0.01553910877774021,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.2206088743602399,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9968309859154928,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 363.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.1497937540999999,
+        "paired_delta": -0.00021142665000013495,
+        "paired_bootstrap_95ci": [
+          -0.0007894162637504464,
+          0.0002678881300008129
+        ],
+        "increased_cases": 12,
+        "decreased_cases": 8
+      }
+    },
+    {
+      "scene": "thin_slab45",
+      "jitter": 0.0,
+      "variant": "soft_no_rank",
+      "n": 20,
+      "sheet_false3d_total": 0,
+      "body_not3d_total": 7260,
+      "face_not3d_total": 2420,
+      "main_merge_cases": 20,
+      "ari": {
+        "mean": -0.01553910877774021,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.2206088743602399,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9968309859154928,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 363.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.15035977635000392,
+        "paired_delta": 0.0003545956000039041,
+        "paired_bootstrap_95ci": [
+          -0.0007252502699950725,
+          0.0015059801400039068
+        ],
+        "increased_cases": 11,
+        "decreased_cases": 9
+      }
+    },
+    {
+      "scene": "thin_slab45",
+      "jitter": 0.08,
+      "variant": "baseline",
+      "n": 20,
+      "sheet_false3d_total": 140,
+      "body_not3d_total": 5808,
+      "face_not3d_total": 1936,
+      "main_merge_cases": 14,
+      "ari": {
+        "mean": 0.20928077760682307,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.35747103302632344,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 0.2,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 0.2,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.95,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 7.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 290.4,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.14218644550000192,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      }
+    },
+    {
+      "scene": "thin_slab45",
+      "jitter": 0.08,
+      "variant": "soft_guard",
+      "n": 20,
+      "sheet_false3d_total": 106,
+      "body_not3d_total": 5808,
+      "face_not3d_total": 1936,
+      "main_merge_cases": 14,
+      "ari": {
+        "mean": 0.22221320459755697,
+        "paired_delta": 0.012932426990733898,
+        "paired_bootstrap_95ci": [
+          0.0022976343290391555,
+          0.025924059773003796
+        ],
+        "increased_cases": 4,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.3623291879523206,
+        "paired_delta": 0.004858154925997121,
+        "paired_bootstrap_95ci": [
+          0.0008462705984905339,
+          0.00979806405430137
+        ],
+        "increased_cases": 4,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 0.2,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 0.2,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9619718309859154,
+        "paired_delta": 0.0119718309859155,
+        "paired_bootstrap_95ci": [
+          0.002112676056338031,
+          0.023961267605633885
+        ],
+        "increased_cases": 4,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 5.3,
+        "paired_delta": -1.7,
+        "paired_bootstrap_95ci": [
+          -3.402499999999999,
+          -0.3
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 4
+      },
+      "body_not3d": {
+        "mean": 290.4,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.14124511485000396,
+        "paired_delta": -0.0009413306499979513,
+        "paired_bootstrap_95ci": [
+          -0.0027969609887405155,
+          0.0008724889450043353
+        ],
+        "increased_cases": 6,
+        "decreased_cases": 14
+      }
+    },
+    {
+      "scene": "thin_slab45",
+      "jitter": 0.08,
+      "variant": "soft_no_rank",
+      "n": 20,
+      "sheet_false3d_total": 13,
+      "body_not3d_total": 5996,
+      "face_not3d_total": 2002,
+      "main_merge_cases": 14,
+      "ari": {
+        "mean": 0.19220440699304103,
+        "paired_delta": -0.01707637061378207,
+        "paired_bootstrap_95ci": [
+          -0.0335749668757712,
+          -0.003204285113838007
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 4
+      },
+      "present_macro_f1": {
+        "mean": 0.35348731645535036,
+        "paired_delta": -0.003983716570972989,
+        "paired_bootstrap_95ci": [
+          -0.008009167602062783,
+          -0.0006791297323510192
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 4
+      },
+      "body_3d_recall": {
+        "mean": 0.1741046831955923,
+        "paired_delta": -0.025895316804407716,
+        "paired_bootstrap_95ci": [
+          -0.05123966942148761,
+          -0.005509641873278237
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 4
+      },
+      "body_face_3d_recall": {
+        "mean": 0.17272727272727273,
+        "paired_delta": -0.02727272727272727,
+        "paired_bootstrap_95ci": [
+          -0.05371900826446281,
+          -0.00617768595041315
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 4
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9943661971830986,
+        "paired_delta": 0.044366197183098595,
+        "paired_bootstrap_95ci": [
+          0.010211267605633807,
+          0.08732394366197185
+        ],
+        "increased_cases": 4,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 0.65,
+        "paired_delta": -6.35,
+        "paired_bootstrap_95ci": [
+          -12.55,
+          -1.45
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 4
+      },
+      "body_not3d": {
+        "mean": 299.8,
+        "paired_delta": 9.4,
+        "paired_bootstrap_95ci": [
+          2.0,
+          18.6
+        ],
+        "increased_cases": 4,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.1436781787999962,
+        "paired_delta": 0.0014917332999942801,
+        "paired_bootstrap_95ci": [
+          -0.001475258207510244,
+          0.005133876507494933
+        ],
+        "increased_cases": 9,
+        "decreased_cases": 11
+      }
+    },
+    {
+      "scene": "parallel_gap2",
+      "jitter": 0.0,
+      "variant": "baseline",
+      "n": 20,
+      "sheet_false3d_total": 38,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.9872006228706255,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.988807234585407,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9578512396694215,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 1.9,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.2408647702500019,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      }
+    },
+    {
+      "scene": "parallel_gap2",
+      "jitter": 0.0,
+      "variant": "soft_guard",
+      "n": 20,
+      "sheet_false3d_total": 37,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.9874661577707222,
+        "paired_delta": 0.0002655349000967311,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0007966047002901933
+        ],
+        "increased_cases": 1,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9889238805868917,
+        "paired_delta": 0.00011664600148467708,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0003499380044540312
+        ],
+        "increased_cases": 1,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9582644628099175,
+        "paired_delta": 0.0004132231404958664,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0012396694214875993
+        ],
+        "increased_cases": 1,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 1.85,
+        "paired_delta": -0.05,
+        "paired_bootstrap_95ci": [
+          -0.15,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 1
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.24073504455000005,
+        "paired_delta": -0.00012972570000187035,
+        "paired_bootstrap_95ci": [
+          -0.0012971021512545276,
+          0.0012469666187476139
+        ],
+        "increased_cases": 7,
+        "decreased_cases": 13
+      }
+    },
+    {
+      "scene": "parallel_gap2",
+      "jitter": 0.0,
+      "variant": "soft_no_rank",
+      "n": 20,
+      "sheet_false3d_total": 0,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.9972985548072071,
+        "paired_delta": 0.010097931936581168,
+        "paired_bootstrap_95ci": [
+          0.007457161691208311,
+          0.012747563853070317
+        ],
+        "increased_cases": 19,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9932537916354655,
+        "paired_delta": 0.00444655705005822,
+        "paired_bootstrap_95ci": [
+          0.003276831371282675,
+          0.005620871811294895
+        ],
+        "increased_cases": 19,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9735537190082644,
+        "paired_delta": 0.015702479338842962,
+        "paired_bootstrap_95ci": [
+          0.011570247933884286,
+          0.019834710743801644
+        ],
+        "increased_cases": 19,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 0.0,
+        "paired_delta": -1.9,
+        "paired_bootstrap_95ci": [
+          -2.4,
+          -1.4
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 19
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.24082536484999933,
+        "paired_delta": -3.940540000257897e-05,
+        "paired_bootstrap_95ci": [
+          -0.0017200596962562641,
+          0.002350871905001562
+        ],
+        "increased_cases": 9,
+        "decreased_cases": 11
+      }
+    },
+    {
+      "scene": "parallel_gap2",
+      "jitter": 0.08,
+      "variant": "baseline",
+      "n": 20,
+      "sheet_false3d_total": 253,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 2,
+      "ari": {
+        "mean": 0.9005976929183044,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9420785909350734,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.8619834710743801,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 12.65,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.23980641155000057,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      }
+    },
+    {
+      "scene": "parallel_gap2",
+      "jitter": 0.08,
+      "variant": "soft_guard",
+      "n": 20,
+      "sheet_false3d_total": 251,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 2,
+      "ari": {
+        "mean": 0.9011296674834866,
+        "paired_delta": 0.0005319745651820917,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0013302668580341848
+        ],
+        "increased_cases": 2,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9423119786009785,
+        "paired_delta": 0.00023338766590510484,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0005807621336835322
+        ],
+        "increased_cases": 2,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.8628099173553719,
+        "paired_delta": 0.0008264462809917328,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.002066115702479332
+        ],
+        "increased_cases": 2,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 12.55,
+        "paired_delta": -0.1,
+        "paired_bootstrap_95ci": [
+          -0.25,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 2
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.23699515200000293,
+        "paired_delta": -0.0028112595499976576,
+        "paired_bootstrap_95ci": [
+          -0.007227716989994768,
+          0.0009054953362525001
+        ],
+        "increased_cases": 13,
+        "decreased_cases": 7
+      }
+    },
+    {
+      "scene": "parallel_gap2",
+      "jitter": 0.08,
+      "variant": "soft_no_rank",
+      "n": 20,
+      "sheet_false3d_total": 224,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 2,
+      "ari": {
+        "mean": 0.9082834523603133,
+        "paired_delta": 0.0076857594420089385,
+        "paired_bootstrap_95ci": [
+          0.0053105893133017675,
+          0.010045957022671512
+        ],
+        "increased_cases": 17,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9454859357878819,
+        "paired_delta": 0.0034073448528083193,
+        "paired_bootstrap_95ci": [
+          0.0023651140892009103,
+          0.004436692444215183
+        ],
+        "increased_cases": 17,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.8739669421487605,
+        "paired_delta": 0.011983471074380182,
+        "paired_bootstrap_95ci": [
+          0.008264462809917378,
+          0.015702479338842983
+        ],
+        "increased_cases": 17,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 11.2,
+        "paired_delta": -1.45,
+        "paired_bootstrap_95ci": [
+          -1.9,
+          -1.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 17
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.23708930834999933,
+        "paired_delta": -0.0027171032000012476,
+        "paired_bootstrap_95ci": [
+          -0.007143717664996317,
+          0.0011229806399991559
+        ],
+        "increased_cases": 10,
+        "decreased_cases": 10
+      }
+    },
+    {
+      "scene": "parallel_gap4",
+      "jitter": 0.0,
+      "variant": "baseline",
+      "n": 20,
+      "sheet_false3d_total": 0,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.9999560345132437,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.999792531120332,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9991735537190083,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.18430854219999587,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      }
+    },
+    {
+      "scene": "parallel_gap4",
+      "jitter": 0.0,
+      "variant": "soft_guard",
+      "n": 20,
+      "sheet_false3d_total": 0,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.9999560345132437,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.999792531120332,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9991735537190083,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.18328046019999816,
+        "paired_delta": -0.0010280819999977098,
+        "paired_bootstrap_95ci": [
+          -0.0025893748124956773,
+          0.0003122557012529373
+        ],
+        "increased_cases": 9,
+        "decreased_cases": 11
+      }
+    },
+    {
+      "scene": "parallel_gap4",
+      "jitter": 0.0,
+      "variant": "soft_no_rank",
+      "n": 20,
+      "sheet_false3d_total": 0,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.9999560345132437,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.999792531120332,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9991735537190083,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.18512514984999767,
+        "paired_delta": 0.0008166076500017994,
+        "paired_bootstrap_95ci": [
+          -0.0015827544087490253,
+          0.004153806686251259
+        ],
+        "increased_cases": 10,
+        "decreased_cases": 10
+      }
+    },
+    {
+      "scene": "parallel_gap4",
+      "jitter": 0.08,
+      "variant": "baseline",
+      "n": 20,
+      "sheet_false3d_total": 0,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.9998466966946895,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9992721300138312,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9971074380165289,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.18417775400000097,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      }
+    },
+    {
+      "scene": "parallel_gap4",
+      "jitter": 0.08,
+      "variant": "soft_guard",
+      "n": 20,
+      "sheet_false3d_total": 0,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.9998466966946895,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9992721300138312,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9971074380165289,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.18510870375000224,
+        "paired_delta": 0.0009309497500012753,
+        "paired_bootstrap_95ci": [
+          -0.000631368020000238,
+          0.002543575612504086
+        ],
+        "increased_cases": 11,
+        "decreased_cases": 9
+      }
+    },
+    {
+      "scene": "parallel_gap4",
+      "jitter": 0.08,
+      "variant": "soft_no_rank",
+      "n": 20,
+      "sheet_false3d_total": 0,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 0.9998466966946895,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 0.9992721300138312,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": {
+        "mean": 0.9971074380165289,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_as3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.18443830200000094,
+        "paired_delta": 0.0002605479999999716,
+        "paired_bootstrap_95ci": [
+          -0.001125391081245688,
+          0.0018765309299982745
+        ],
+        "increased_cases": 8,
+        "decreased_cases": 12
+      }
+    },
+    {
+      "scene": "body_only",
+      "jitter": 0.0,
+      "variant": "baseline",
+      "n": 20,
+      "sheet_false3d_total": 0,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": null,
+      "sheet_as3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.15377430505000406,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      }
+    },
+    {
+      "scene": "body_only",
+      "jitter": 0.0,
+      "variant": "soft_guard",
+      "n": 20,
+      "sheet_false3d_total": 0,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": null,
+      "sheet_as3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.1548354444500049,
+        "paired_delta": 0.0010611394000008545,
+        "paired_bootstrap_95ci": [
+          -0.00038563414750324653,
+          0.0024678682012553212
+        ],
+        "increased_cases": 13,
+        "decreased_cases": 7
+      }
+    },
+    {
+      "scene": "body_only",
+      "jitter": 0.0,
+      "variant": "soft_no_rank",
+      "n": 20,
+      "sheet_false3d_total": 0,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": null,
+      "sheet_as3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.15457913615000365,
+        "paired_delta": 0.0008048310999996033,
+        "paired_bootstrap_95ci": [
+          -0.00057922023250498,
+          0.002477178104992639
+        ],
+        "increased_cases": 12,
+        "decreased_cases": 8
+      }
+    },
+    {
+      "scene": "body_only",
+      "jitter": 0.08,
+      "variant": "baseline",
+      "n": 20,
+      "sheet_false3d_total": 0,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": null,
+      "sheet_as3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.1737041099999999,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      }
+    },
+    {
+      "scene": "body_only",
+      "jitter": 0.08,
+      "variant": "soft_guard",
+      "n": 20,
+      "sheet_false3d_total": 0,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": null,
+      "sheet_as3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.17427780189999992,
+        "paired_delta": 0.0005736919000000285,
+        "paired_bootstrap_95ci": [
+          -0.000567490127496626,
+          0.0017697227949960137
+        ],
+        "increased_cases": 11,
+        "decreased_cases": 9
+      }
+    },
+    {
+      "scene": "body_only",
+      "jitter": 0.08,
+      "variant": "soft_no_rank",
+      "n": 20,
+      "sheet_false3d_total": 0,
+      "body_not3d_total": 0,
+      "face_not3d_total": 0,
+      "main_merge_cases": 0,
+      "ari": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "present_macro_f1": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_face_3d_recall": {
+        "mean": 1.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "sheet_2d_recall": null,
+      "sheet_as3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "body_not3d": {
+        "mean": 0.0,
+        "paired_delta": 0.0,
+        "paired_bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "increased_cases": 0,
+        "decreased_cases": 0
+      },
+      "seconds": {
+        "mean": 0.17506359294999924,
+        "paired_delta": 0.0013594829499993465,
+        "paired_bootstrap_95ci": [
+          -0.0005950140024969386,
+          0.003900495161247548
+        ],
+        "increased_cases": 9,
+        "decreased_cases": 11
+      }
+    }
+  ],
+  "fit_count": 840,
+  "unique_cloud_count": 280,
+  "process_peak_rss_kib": 165424,
+  "peak_memory_scope": "entire Linux benchmark process; not an isolated per-fit peak"
+}

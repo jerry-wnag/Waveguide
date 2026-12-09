@@ -2,7 +2,7 @@
   "branch": "exp/six-local-fixes-20261209",
   "base_tag": "v1.0.0",
   "base_commit": "d9c8900c7872a5870e236983bc48337bdcf7dc74",
-  "status": "scaffold_only",
+  "status": "lf1_cad_accepted_boundary_gate_failed_lf6_diagnosed",
   "invariants": {
     "frozen_main_untouched": true,
     "frozen_tag_untouched": true,
@@ -21,7 +21,8 @@
         "thin_sheet",
         "45deg_contact",
         "permutation"
-      ]
+      ],
+      "status": "not_justified_frozen_candidate_set_already_enumerated"
     },
     {
       "id": "LF1b",
@@ -34,7 +35,9 @@
         "thin_sheet",
         "45deg_contact",
         "permutation"
-      ]
+      ],
+      "status": "hysteresis_not_implemented",
+      "related_retry_ablation": "CAD pointwise pass; general adoption gate failed with 700 new sheet-to-3D observations"
     },
     {
       "id": "LF2",
@@ -47,7 +50,8 @@
         "hollow_structures",
         "close_solids",
         "contact_poses"
-      ]
+      ],
+      "status": "not_started"
     },
     {
       "id": "LF3",
@@ -60,7 +64,8 @@
         "curves",
         "crossed_sheets",
         "curved_surfaces"
-      ]
+      ],
+      "status": "not_started"
     },
     {
       "id": "LF4",
@@ -73,7 +78,8 @@
         "sharp_corners",
         "noisy_curves",
         "parallel_curves"
-      ]
+      ],
+      "status": "not_started"
     },
     {
       "id": "LF5",
@@ -86,7 +92,8 @@
         "sparse_endpoints",
         "density_gradients",
         "thin_sheets"
-      ]
+      ],
+      "status": "not_started"
     },
     {
       "id": "LF6",
@@ -99,7 +106,9 @@
         "corners",
         "thin_slabs",
         "parallel_surfaces"
-      ]
+      ],
+      "status": "diagnostic_complete_new_tangent_rule_not_implemented",
+      "evidence": "280 inputs / 840 fits; reject rank_guard removal"
     },
     {
       "id": "LF7",
@@ -110,7 +119,8 @@
       "controls": [
         "permutations",
         "rigid_rotations"
-      ]
+      ],
+      "status": "not_started"
     }
   ],
   "metrics": [

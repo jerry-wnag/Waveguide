@@ -2,7 +2,7 @@
 
 This branch is an experimental copy rooted at the immutable `v1.0.0` commit
 `d9c8900c7872a5870e236983bc48337bdcf7dc74`. It is not the paper implementation.
-Do not merge this branch into `main` or retag `v1.0.0) without a separate review.
+Do not merge this branch into `main` or retag `v1.0.0` without a separate review.
 
 ## Baseline and invariants
 
@@ -70,10 +70,19 @@ Do not replace archived inputs or overwrite reference CSV/NPZ files.
 
 ## Status
 
-Scaffold only. No algorithm changes or new performance claims have been made yet.
-The next implementation step is to add an isolated LF1 candidate-search module and
-a paired runner, then verify the runner reproduces the frozen baseline before
-activating any intervention.
+As of 2026-12-09:
+
+| Package | Status | Decision |
+|---|---|---|
+| LF1 threshold/retry | 120-case CAD pointwise parity passed; independent boundary controls failed the no-new-absorption gate | Keep default 1.18 and fallback disabled; retain retry only as an experimental CAD-domain ablation |
+| LF1 QR search | Frozen code already enumerates candidate 3-cliques | No evidence justifies a QR replacement as the recall fix |
+| LF1 hysteresis | The implemented whole-fit retry is not propagation hysteresis | Not validated |
+| LF6 | 280 paired inputs / 840 fits; existing ownership flags diagnosed | Reject removing rank protection; a new local boundary tangent rule is not yet implemented or validated |
+| LF2–LF5, LF7 | Not implemented in this branch | No new claims |
+
+See [LF1 results](LF1_RESULTS.md) and [LF6 results](LF6_RESULTS.md).
+The earlier 118-point boundary-loss input has not been recovered; the synthetic
+controls are explicitly a separate family.
 
 ## LF1 pilot implementation (2026-12-09)
 
@@ -93,8 +102,32 @@ The runner writes results to a temporary output directory and the branch-only Gi
 
 ## LF1 decision
 
-The 120-case threshold sweep and 3,552 negative-control decisions are documented in
-[`LF1_RESULTS.md`](LF1_RESULTS.md). The global 0.90 threshold improves the 8% jitter
-stratum, but changes some clean cases. The current candidate policy is an opt-in
-high-first retry at 0.90 only after zero volume channels and complete chord rejection.
-The default remains 1.18. Integrated estimator parity is being tested separately.
+The historical sweep comprised **3,552 certification decisions on 888 clouds**:
+456 negative clouds and 432 cube-corner positive clouds, each at four thresholds.
+These are not 3,552 independent negative inputs.
+
+Integrated retry now matches the external fresh-instance procedure pointwise on
+120 archived CAD cases; 117 untriggered cases remain identical. Retry state,
+rejection, exception, and mutable-RNG handling have dedicated regression checks.
+
+However, the local independent thin-slab and concave-contact controls expose new absorption:
+22 adopted retries introduce 700 additional sheet-to-3D assignments while recovering
+8,888 true body-point observations. This fails the predeclared no-new-absorption
+gate. A successful CAD replay does not justify general adoption. The global
+threshold remains 1.18 and fallback remains disabled by default.
+
+## Reproduction
+
+`benchmarks/run_lf1_inball_ablation.py --acceptance-only` saves exact inputs and
+raw/refined predictions for the CAD acceptance check. The full mode also runs the
+threshold sweep and certification controls. The CAD archive is pinned to commit
+`105ca8ed8087a399fdf8ed75ea4eb2d64280b8a1`.
+
+`benchmarks/run_lf6_paired_diagnostic.py --trials 20` saves paired results for seven
+boundary/control scenes. `benchmarks/run_lf1_boundary_controls.py` then evaluates
+LF1 alone on saved cases whose high-threshold baseline formed no volume channel.
+It reports experiment completion separately from the failed safety gate.
+
+Branch-only workflows check out the triggering commit SHA, not a moving branch.
+Raw predictions, inputs, manifests, and hashes are retained in the delivered
+experiment bundle; compact evidence is in [results](results/).

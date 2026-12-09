@@ -528,7 +528,7 @@ Let C_i(U) be the possible-neighbor superset from equation (7), and let S be a c
 \tag{15}
 \]
 
-Points outside C_i(U) cannot be selected: their true distance is greater than the true k-th neighbor distance by the 4U superset argument. Their lower distance bound is therefore above the selected-neighbor upper region and they do not tighten equation (15).
+Points outside C_i(U) cannot be selected: their observed distance exceeds R_hat+4U, so their upper interval endpoint exceeds R_hat+6U. Every selected neighbor's lower endpoint is at most R_hat+2U. Thus an outside point cannot be the minimum nonselected upper endpoint in equation (15), and it does not tighten the feasibility test.
 
 Define F_i(U) as all size-k subsets of C_i(U) satisfying (15). Every realizable perturbed neighbor set is in F_i(U). For each point j, retain the safe second-neighbor interval L_j=max(0,d_hat_{j,2}-2U), H_j=d_hat_{j,2}+2U. Then a tighter safe nested-median envelope is
 

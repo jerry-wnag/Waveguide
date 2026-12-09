@@ -153,3 +153,15 @@ compatibility from certification, and abstain when admissible explanations
 overlap. Prefer low contamination over nominal recall. LF1 fallback remains
 disabled by default; LF6 rank-guard removal remains rejected. Do not begin
 recall-oriented tuning until the conservative negative-control gate passes.
+
+## Error-budget calibration before further algorithm changes
+
+The current `GEOMETRIC_EPS=0.94) is a multiplier on local sampling spacing,
+not a sensor-noise bound. The conservative protocol now separates local spacing
+from a provenance-backed Euclidean uncertainty bound (U), and derives a
+provisional sufficient inball gate
+`r_observed - U > 1.18 * 0.94 * (spacing_observed + 2*U)`.
+This gate only addresses the inradius/scale comparison; it does not certify
+occupancy, chord support, or point ownership. See
+[`CONSERVATIVE_UNCERTAINTY_PROTOCOL.md`](CONSERVATIVE_UNCERTAINTY_PROTOCOL.md),
+Sections 7.1–7.4. No frozen algorithm parameter has been changed.

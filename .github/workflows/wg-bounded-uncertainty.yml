@@ -10,6 +10,7 @@ on:
       - "experiments/six_local_fixes/inball_capture.py"
       - "tests/test_uncertainty_*.py"
       - "tests/test_inball_capture.py"
+      - "tests/test_max_worst_case_budget.py"
       - ".github/workflows/wg-bounded-uncertainty.yml"
   workflow_dispatch:
 

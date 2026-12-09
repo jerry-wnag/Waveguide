@@ -1,7 +1,9 @@
 """Tests for maximum worst-case error budget over accepted WG witnesses."""
 import unittest
 import numpy as np
-from benchmarks.run_bounded_uncertainty import maximize_worst_case_budget
+from benchmarks.run_bounded_uncertainty import (
+    maximize_prop2_error_budget, maximize_worst_case_budget,
+)
 from experiments.six_local_fixes.uncertainty_bounds import tetra_geometry
 
 
@@ -64,6 +66,24 @@ class MaxWorstCaseBudgetTests(unittest.TestCase):
         result=maximize_worst_case_budget(points,candidates)
         self.assertEqual(result["best_witness_U"],0.)
         self.assertEqual(result["best_candidate_index"],-1)
+
+    def test_prop2_budget_requires_same_object_oracle_premise(self):
+        points,candidates=self.fixture()
+        no_owner=maximize_prop2_error_budget(
+            points,candidates,np.zeros(2,dtype=bool),True,0.0)
+        self.assertEqual(no_owner["prop2_best_U"],0.)
+        owned=maximize_prop2_error_budget(
+            points,candidates,np.array([True,False]),True,0.0)
+        self.assertGreater(owned["prop2_theorem_Umax"],0.)
+        self.assertGreater(owned["prop2_best_U"],0.)
+        self.assertGreater(owned["prop2_best_ball_radius_at_budget"],0.)
+
+    def test_prop2_unknown_convexity_abstains(self):
+        points,candidates=self.fixture()
+        result=maximize_prop2_error_budget(
+            points,candidates,np.array([True,False]),False,0.0)
+        self.assertEqual(result["prop2_best_U"],0.)
+        self.assertEqual(result["prop2_eligible_candidates"],0)
 
     def test_candidate_failing_at_zero_uncertainty_is_not_selected(self):
         points,candidates=self.fixture()

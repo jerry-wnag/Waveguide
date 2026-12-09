@@ -30,7 +30,9 @@ from experiments.six_local_fixes.inball_capture import InballCapture
 from experiments.six_local_fixes.prop2_uncertainty import (
     FROZEN_28_COS_DELTA, FROZEN_28_DELTA_DEGREES, proposition2_radius,
 )
-from experiments.six_local_fixes.uncertainty_bounds import spacing_envelope, tetra_geometry
+from experiments.six_local_fixes.uncertainty_bounds import (
+    spacing_envelope, spacing_envelope_feasible, tetra_geometry,
+)
 from waveguide._engine.chords import GEOMETRIC_EPS, auxiliary
 from waveguide._engine.native import Kernel, compile_kernel
 from waveguide._engine.pressure import fixture
@@ -265,7 +267,8 @@ def maximize_worst_case_budget(points, candidates):
     return result
 
 
-def maximize_prop2_error_budget(points, candidates, same_object, convexity_known, budget):
+def maximize_prop2_error_budget(points, candidates, same_object, convexity_known, budget,
+                               spacing_function=spacing_envelope):
     """Maximize U under frozen Proposition 2 and the inball/spacing gates.
 
     same_object is an oracle audit mask: all 28 nearest support identities must
@@ -310,7 +313,7 @@ def maximize_prop2_error_budget(points, candidates, same_object, convexity_known
     cap=np.nextafter(minimum/2.,0.)
 
     def margins_at(U):
-        env=spacing_envelope(points,float(U),seeds)
+        env=spacing_function(points,float(U),seeds)
         if not env["population_stable"]:
             return None
         slo=env["lower"][positions]
@@ -341,7 +344,7 @@ def maximize_prop2_error_budget(points, candidates, same_object, convexity_known
     best_local=int(tied[np.argmin(indices[tied])])
     best_index=int(indices[best_local])
     actual_ball=float(prop2_limit[best_local]-budget)
-    env_actual=spacing_envelope(points,float(budget),seeds)
+    env_actual=spacing_function(points,float(budget),seeds)
     actual_slo=env_actual["lower"][positions]
     actual_shi=env_actual["upper"][positions]
     actual_margins=np.column_stack((radii-budget-alpha*actual_shi,

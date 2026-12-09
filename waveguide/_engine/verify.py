@@ -60,13 +60,20 @@ CURVES=("chart","volume","frame_volume","relative")
 THICK=("prior","frame","frame_boot","wide_boot")
 
 
-def fit(method,x,seed,directory,config=ProbeConfig(),inball_min_ratio=1.18):
+def fit(method,x,seed,directory,config=ProbeConfig(),inball_min_ratio=1.18,
+        inball_fallback_ratio=None):
     estimator,options=METHODS[method]
     options=options.copy()
     if not np.isfinite(inball_min_ratio) or inball_min_ratio<=0:
         raise ValueError("inball_min_ratio must be finite and positive")
     if issubclass(estimator,ChordSurface):
         options["inball_min_ratio"]=float(inball_min_ratio)
+    if inball_fallback_ratio is not None:
+        if (not np.isfinite(inball_fallback_ratio) or inball_fallback_ratio<=0
+                or inball_fallback_ratio>=inball_min_ratio):
+            raise ValueError("inball_fallback_ratio must be positive and below inball_min_ratio")
+        if issubclass(estimator,WaveguideV1):
+            options["inball_fallback_ratio"]=float(inball_fallback_ratio)
     stage=options.pop("refinement",SurfaceStage())
     compiled=options.pop("compiled_frames",True)
     options["kernel"]=Kernel(directory/"trace.so")

@@ -18,6 +18,8 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 from sklearn.metrics import confusion_matrix
 
+from waveguide._engine import verify
+from waveguide._engine.cad_contact_benchmark import build_poses
 from waveguide._engine.chords import ChordProbe, auxiliary, chord_decode
 from waveguide._engine.evaluate import score
 from waveguide._engine.native import compile_kernel
@@ -161,35 +163,78 @@ def run_controls(out, control_trials, intersection_trials):
     return rows
 
 
-def run_original_failure_replays(archive_path, out):
-    """Replay the four exact archived CAD inputs, including both original 8% failures."""
+def archived_records(archive):
+    main_records = json.loads(archive.read("inputs/cases.json"))
+    main_records = [r for r in main_records if r.get("role") == "evaluation"]
+    validation_records = json.loads(archive.read("validation_inputs/cases.json"))
+    return main_records + validation_records
+
+
+def reconstruct_archived_case(record, source, geometry):
+    source_points, source_truth, source_dim = source
+    poses, truth, dimension = build_poses(
+        source_points, source_truth, source_dim, geometry,
+        record["sampling"] != "grid",
+    )
+    canonical = poses[1][1]
+    trial = int(record["trial"])
+    seed = 59111 + trial
+    rng = np.random.default_rng(seed)
+    jitter_rng = rng if trial >= 3 else np.random.default_rng(seed + 10000)
+    sizes = jitter_rng.uniform(0, 1, len(canonical))
+    axis = jitter_rng.normal(size=canonical.shape)
+    axis /= np.linalg.norm(axis, axis=1, keepdims=True)
+    rotation = np.eye(3) if trial == 0 else Rotation.random(random_state=rng).as_matrix()
+    order = rng.permutation(len(canonical))
+    pitch = np.asarray([1.6, 2.1, 4.0])[truth]
+    magnitude = (float(record["jitter_percent"]) / 100.0) * pitch * sizes
+    points = (canonical + axis * magnitude[:, None])[order] @ rotation.T
+    truth, dimension = truth[order], dimension[order]
+    digest = hashlib.sha256(points.astype("<f8").tobytes(order="C")).hexdigest()
+    if digest != record["xyz_sha256"]:
+        raise AssertionError(f"Reconstructed coordinate hash mismatch for {record['name']}")
+    return points, truth, dimension
+
+
+def verify_saved_archived_inputs(archive, records, source, geometry):
+    members = set(archive.namelist())
+    for record in records:
+        for prefix in ("inputs", "validation_inputs"):
+            path = f"{prefix}/{record['name']}.npz"
+            if path not in members:
+                continue
+            points, truth, dimension = reconstruct_archived_case(record, source, geometry)
+            with np.load(io.BytesIO(archive.read(path)), allow_pickle=False) as data:
+                np.testing.assert_array_equal(points, data["points"], err_msg=path)
+                np.testing.assert_array_equal(truth, data["truth"], err_msg=path)
+                np.testing.assert_array_equal(dimension, data["dimensions"], err_msg=path)
+
+
+def run_original_failure_replays(archive_path, out, cad_data, contact_geometry):
+    """Run the full 84-case evaluation and 36-case holdout from the archived CAD audit."""
+    source_matrix = np.loadtxt(cad_data, delimiter=",", skiprows=1)
+    source = (source_matrix[:, :3], source_matrix[:, 3].astype(int),
+              source_matrix[:, 4].astype(int))
+    geometry = json.loads(contact_geometry.read_text(encoding="utf-8"))
+    kernel_dir = out / "archive_kernels"
+    kernel_dir.mkdir(parents=True, exist_ok=True)
+    compile_kernel(kernel_dir / "trace.so")
+    compile_geometry(kernel_dir / "geometry.so")
+    rows = []
     with zipfile.ZipFile(archive_path) as archive:
-        members = set(archive.namelist())
-        records = json.loads(archive.read("inputs/cases.json"))
-        records = [row for row in records if f"inputs/{row['name']}.npz" in members]
-        if not records:
-            raise RuntimeError("No saved point-cloud NPZ files found in the CAD audit archive")
-        trace = compile_kernel(out / "archive_trace.so")
-        geometry = compile_geometry(out / "archive_geometry.so")
-        rows = []
+        records = archived_records(archive)
+        verify_saved_archived_inputs(archive, records, source, geometry)
+        frozen_reference = {
+            row["name"]: row
+            for row in csv.DictReader(io.StringIO(archive.read("results/frozen.csv").decode("utf-8")))
+        }
         for record in records:
-            name = record["name"]
-            with np.load(io.BytesIO(archive.read(f"inputs/{name}.npz")), allow_pickle=False) as data:
-                points = data["points"]
-                truth = data["truth"]
-                dimension = data["dimensions"]
-            digest = hashlib.sha256(points.astype("<f8").tobytes(order="C")).hexdigest()
-            if digest != record["xyz_sha256"]:
-                raise AssertionError(f"Archived point hash mismatch for {name}")
+            points, truth, dimension = reconstruct_archived_case(record, source, geometry)
             for threshold in THRESHOLDS:
-                model = WaveguideV1(
-                    points, kernel=trace, geometry_kernel=geometry, frame_kernel=geometry,
-                    volume_aabb=True, reuse_relay_geometry=True,
+                _, _, result, elapsed, cpu = verify.fit(
+                    "v1_indexed", points, int(record["seed"]), kernel_dir,
                     inball_min_ratio=threshold,
                 )
-                wall, cpu = perf_counter(), process_time()
-                result = model.fit(random_state=int(record["seed"]) + 2718, workers=1)
-                wall, cpu = perf_counter() - wall, process_time() - cpu
                 metrics = score(result.labels, result.dimensions, truth, dimension)
                 cm = confusion_matrix(dimension, result.dimensions, labels=[0, 1, 2, 3])
                 body = dimension == 3
@@ -200,19 +245,37 @@ def run_original_failure_replays(archive_path, out):
                 rod_main = int(rod_labels[rod_counts.argmax()])
                 base_main = int(base_labels[base_counts.argmax()])
                 common = np.intersect1d(rod_labels, base_labels)
-                cross_pairs = 0
-                for label in common:
-                    cross_pairs += int(np.count_nonzero(result.labels[rod] == label)
-                                       * np.count_nonzero(result.labels[base] == label))
-                rows.append({
-                    "case": name,
+                cross_pairs = sum(
+                    int(np.count_nonzero(result.labels[rod] == label)
+                        * np.count_nonzero(result.labels[base] == label))
+                    for label in common
+                )
+                baseline_match = None
+                if threshold == 1.18 and record["name"] in frozen_reference:
+                    ref = frozen_reference[record["name"]]
+                    baseline_match = (
+                        abs(float(ref["ari"]) - float(metrics["ari"])) <= 1e-9
+                        and abs(float(ref["body_dimension_recall"])
+                                - float(np.mean(result.dimensions[body] == 3))) <= 1e-9
+                    )
+                    if not baseline_match:
+                        raise AssertionError(
+                            f"Frozen baseline replay mismatch for {record['name']}: "
+                            f"ARI {metrics['ari']} vs {ref['ari']}; "
+                            f"3D recall {np.mean(result.dimensions[body] == 3)} "
+                            f"vs {ref['body_dimension_recall']}"
+                        )
+                row = {
+                    "case": record["name"],
+                    "role": record.get("role", "validation"),
                     "sampling": record["sampling"],
                     "trial": record["trial"],
                     "seed": record["seed"],
                     "jitter_percent": record["jitter_percent"],
                     "threshold": threshold,
                     "points": len(points),
-                    "xyz_sha256": digest,
+                    "xyz_sha256": record["xyz_sha256"],
+                    "frozen_reference_match": baseline_match,
                     **metrics,
                     "base_3d_recall": float(np.mean(result.dimensions[body] == 3)),
                     "base_3d_precision": float(cm[3, 3] / max(1, cm[:, 3].sum())),
@@ -220,7 +283,7 @@ def run_original_failure_replays(archive_path, out):
                     "nonbase_as3d": int(np.count_nonzero((dimension != 3) & (result.dimensions == 3))),
                     "rod_base_share_main_label": int(rod_main == base_main),
                     "cross_pair_fraction": float(cross_pairs / max(1, int(rod.sum()) * int(base.sum()))),
-                    "seconds": wall,
+                    "seconds": elapsed,
                     "cpu_seconds": cpu,
                     "chord_checks": result.stats.get("chord_checks", 0),
                     "chord_rejected": result.stats.get("chord_rejected", 0),
@@ -230,36 +293,32 @@ def run_original_failure_replays(archive_path, out):
                     "inball_candidates_tested": result.stats.get("inball_candidates_tested", 0),
                     "inball_occupancy_passes": result.stats.get("inball_occupancy_passes", 0),
                     "inball_max_radius_ratio": result.stats.get("inball_max_radius_ratio", 0.),
-                })
-                print(json.dumps(rows[-1]), flush=True)
+                }
+                rows.append(row)
+                print(json.dumps(row), flush=True)
     write_csv(out / "original_failure_replays.csv", rows)
     return rows
 
 
-def run_conditional_fallback(archive_path, out, low_ratio=0.90):
+def run_conditional_fallback(archive_path, out, cad_data, contact_geometry, low_ratio=0.90):
     """High-threshold first pass; retry low only if every volume candidate was rejected."""
+    source_matrix = np.loadtxt(cad_data, delimiter=",", skiprows=1)
+    source = (source_matrix[:, :3], source_matrix[:, 3].astype(int),
+              source_matrix[:, 4].astype(int))
+    geometry = json.loads(contact_geometry.read_text(encoding="utf-8"))
+    kernel_dir = out / "fallback_kernels"
+    kernel_dir.mkdir(parents=True, exist_ok=True)
+    compile_kernel(kernel_dir / "trace.so")
+    compile_geometry(kernel_dir / "geometry.so")
+    rows = []
     with zipfile.ZipFile(archive_path) as archive:
-        members = set(archive.namelist())
-        records = json.loads(archive.read("inputs/cases.json"))
-        records = [row for row in records if f"inputs/{row['name']}.npz" in members]
-        trace = compile_kernel(out / "fallback_trace.so")
-        geometry = compile_geometry(out / "fallback_geometry.so")
-        rows = []
+        records = archived_records(archive)
         for record in records:
-            name = record["name"]
-            with np.load(io.BytesIO(archive.read(f"inputs/{name}.npz")), allow_pickle=False) as data:
-                points, truth, dimension = data["points"], data["truth"], data["dimensions"]
-            digest = hashlib.sha256(points.astype("<f8").tobytes(order="C")).hexdigest()
-            if digest != record["xyz_sha256"]:
-                raise AssertionError(f"Archived point hash mismatch for {name}")
-            seed = int(record["seed"]) + 2718
-            base_model = WaveguideV1(
-                points, kernel=trace, geometry_kernel=geometry, frame_kernel=geometry,
-                volume_aabb=True, reuse_relay_geometry=True, inball_min_ratio=1.18,
+            points, truth, dimension = reconstruct_archived_case(record, source, geometry)
+            _, _, base_result, base_wall, base_cpu = verify.fit(
+                "v1_indexed", points, int(record["seed"]), kernel_dir,
+                inball_min_ratio=1.18,
             )
-            wall, cpu = perf_counter(), process_time()
-            base_result = base_model.fit(random_state=seed, workers=1)
-            base_wall, base_cpu = perf_counter() - wall, process_time() - cpu
             checks = int(base_result.stats.get("chord_checks", 0))
             rejected = int(base_result.stats.get("chord_rejected", 0))
             tried = (int(base_result.stats.get("volume_channels", 0)) == 0
@@ -268,13 +327,10 @@ def run_conditional_fallback(archive_path, out, low_ratio=0.90):
             retry_wall = retry_cpu = 0.
             adopted = False
             if tried:
-                retry_model = WaveguideV1(
-                    points, kernel=trace, geometry_kernel=geometry, frame_kernel=geometry,
-                    volume_aabb=True, reuse_relay_geometry=True, inball_min_ratio=low_ratio,
+                _, _, retry_result, retry_wall, retry_cpu = verify.fit(
+                    "v1_indexed", points, int(record["seed"]), kernel_dir,
+                    inball_min_ratio=low_ratio,
                 )
-                wall, cpu = perf_counter(), process_time()
-                retry_result = retry_model.fit(random_state=seed, workers=1)
-                retry_wall, retry_cpu = perf_counter() - wall, process_time() - cpu
                 adopted = int(retry_result.stats.get("volume_channels", 0)) > 0
                 if adopted:
                     final_result = retry_result
@@ -287,16 +343,18 @@ def run_conditional_fallback(archive_path, out, low_ratio=0.90):
             rod_main = int(labels[counts.argmax()])
             labels, counts = np.unique(final_result.labels[base], return_counts=True)
             base_main = int(labels[counts.argmax()])
-            common = np.intersect1d(np.unique(final_result.labels[rod]), np.unique(final_result.labels[base]))
+            common = np.intersect1d(np.unique(final_result.labels[rod]),
+                                    np.unique(final_result.labels[base]))
             cross_pairs = sum(
                 int(np.count_nonzero(final_result.labels[rod] == label)
                     * np.count_nonzero(final_result.labels[base] == label))
                 for label in common
             )
             row = {
-                "case": name, "sampling": record["sampling"], "trial": record["trial"],
+                "case": record["name"], "role": record.get("role", "validation"),
+                "sampling": record["sampling"], "trial": record["trial"],
                 "seed": record["seed"], "jitter_percent": record["jitter_percent"],
-                "xyz_sha256": digest, "high_ratio": 1.18, "low_ratio": low_ratio,
+                "xyz_sha256": record["xyz_sha256"], "high_ratio": 1.18, "low_ratio": low_ratio,
                 "fallback_tried": int(tried), "fallback_adopted": int(adopted),
                 "base_seconds": base_wall, "retry_seconds": retry_wall,
                 "total_seconds": base_wall + retry_wall,
@@ -401,6 +459,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cad-data", type=Path, default=Path("benchmarks/data/cad/cad_coordinates.csv"))
     parser.add_argument("--cad-archive", type=Path)
+    parser.add_argument("--contact-geometry", type=Path,
+                        default=Path("benchmarks/data/cad/contact_geometry.json"))
     parser.add_argument("--out", type=Path, default=Path("/tmp/wg-lf1-results"))
     parser.add_argument("--cad-trials", type=int, default=6)
     parser.add_argument("--control-trials", type=int, default=8)
@@ -409,10 +469,12 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     cad_rows = run_cad(args.cad_data, args.out, args.cad_trials)
     control_rows = run_controls(args.out, args.control_trials, args.intersection_trials)
-    archive_rows = (run_original_failure_replays(args.cad_archive, args.out)
-                    if args.cad_archive else [])
-    fallback_rows = (run_conditional_fallback(args.cad_archive, args.out)
-                     if args.cad_archive else [])
+    archive_rows = (run_original_failure_replays(
+        args.cad_archive, args.out, args.cad_data, args.contact_geometry)
+        if args.cad_archive else [])
+    fallback_rows = (run_conditional_fallback(
+        args.cad_archive, args.out, args.cad_data, args.contact_geometry)
+        if args.cad_archive else [])
     summary = summarize(cad_rows, control_rows, args.out, archive_rows, fallback_rows)
     print(json.dumps(summary, indent=2), flush=True)
 

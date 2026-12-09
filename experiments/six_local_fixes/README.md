@@ -90,3 +90,11 @@ The isolated runner is `benchmarks/run_lf1_inball_ablation.py`. It pairs all thr
 - orthogonal-sheet, cube-corner, hollow-sphere, flat-sheet, and curved-sheet controls.
 
 The runner writes results to a temporary output directory and the branch-only GitHub Actions workflow uploads them as an artifact. The frozen source and archived reference outputs are read-only.
+
+## LF1 decision
+
+The 120-case threshold sweep and 3,552 negative-control decisions are documented in
+[`LF1_RESULTS.md`](LF1_RESULTS.md). The global 0.90 threshold improves the 8% jitter
+stratum, but changes some clean cases. The current candidate policy is an opt-in
+high-first retry at 0.90 only after zero volume channels and complete chord rejection.
+The default remains 1.18. Integrated estimator parity is being tested separately.

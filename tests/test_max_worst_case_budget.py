@@ -41,6 +41,15 @@ class MaxWorstCaseBudgetTests(unittest.TestCase):
         self.assertGreater(result["best_witness_U"],0.)
         self.assertEqual(result["best_candidate_index"],0)
 
+    def test_global_search_selects_the_most_robust_accepted_candidate(self):
+        points,candidates=self.fixture()
+        candidates["nominal_pass"][:]=True
+        result=maximize_worst_case_budget(points,candidates)
+        self.assertEqual(result["accepted_witnesses"],2)
+        self.assertEqual(result["eligible_witnesses"],2)
+        self.assertEqual(result["best_candidate_index"],0)
+        self.assertGreater(result["best_witness_U"],0.)
+
     def test_larger_error_never_improves_the_fixed_witness_margin(self):
         points,candidates=self.fixture()
         result=maximize_worst_case_budget(points,candidates)

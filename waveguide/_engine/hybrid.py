@@ -41,14 +41,20 @@ def surface_channels(model,seed,bank,normals):
 
 
 class ChordSurface(FullSurface):
-    def __init__(self,points,*,test_inball=False,**kwargs):
+    def __init__(self,points,*,test_inball=False,inball_min_ratio=1.18,**kwargs):
         super().__init__(points,**kwargs)
+        if not np.isfinite(inball_min_ratio) or inball_min_ratio<=0:
+            raise ValueError("inball_min_ratio must be finite and positive")
         self.test_inball=test_inball
+        self.inball_min_ratio=float(inball_min_ratio)
 
     def fit(self,**kwargs):
         self.chord_checks=0
         self.chord_rejected=0
         self.chord_split_channels=0
+        self.inball_diagnostics={"inball_candidate_count":0,"inball_eligible_count":0,
+                                  "inball_candidates_tested":0,"inball_occupancy_passes":0,
+                                  "inball_max_radius_ratio":0.,"graph_triangles":0}
         if self.n<3:
             return super().fit(**kwargs)
         self.chord_probe=ChordProbe.share_geometry(self)
@@ -56,7 +62,9 @@ class ChordSurface(FullSurface):
         with SphericalHash(self.geo,self.points,pitch) as self.chord_grid:
             result=super().fit(**kwargs)
         result.stats.update(chord_checks=self.chord_checks,chord_rejected=self.chord_rejected,
-                            chord_split_channels=self.chord_split_channels)
+                            chord_split_channels=self.chord_split_channels,
+                            **self.inball_diagnostics,
+                            inball_min_ratio=self.inball_min_ratio)
         return result
 
     def seed(self,point):
@@ -73,8 +81,15 @@ class ChordSurface(FullSurface):
         if candidate is None or not hasattr(self,"chord_grid"):
             return candidate
         bank=self.chord_probe.probe(seed,directions(64))
+        diagnostics={}
         solid,planes,_=chord_decode(self.chord_probe,seed,readout=bank,grid=self.chord_grid,
-                                    test_inball=self.test_inball,short_circuit=True)
+                                    test_inball=self.test_inball,short_circuit=True,
+                                    min_radius_ratio=self.inball_min_ratio,diagnostics=diagnostics)
+        for key,value in diagnostics.items():
+            if key=="inball_max_radius_ratio":
+                self.inball_diagnostics[key]=max(self.inball_diagnostics.get(key,0.),value)
+            else:
+                self.inball_diagnostics[key]=self.inball_diagnostics.get(key,0)+value
         surfaces=surface_channels(self,seed,bank,planes) if len(planes)>=2 else []
         self.local_buffers.chord_result=(bank,surfaces)
         with self._volume_lock:

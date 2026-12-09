@@ -240,3 +240,67 @@ The audit observes actual full fits and retains only inballs that the original f
 See [the calibration results](BOUNDED_UNCERTAINTY_RESULTS.md). Finite experiments falsify implementation errors and measure conservatism; the proofs establish the stated local all-perturbation bounds. They do not upgrade a finite set of controls into a universal noise model, and a filter's lack of new inclusions is not an independent safety result.
 
 This phase does not change the production implementation, nominal threshold, fallback default, or forced-label behavior. The diagnostic masks are not an alternative released segmentation algorithm.
+
+## 8. Frozen Proposition 2: the actual maximum-error ball
+
+The frozen theorem is stronger and more specific than the auxiliary inradius-contraction audit. For the 28 fixed unit directions D={u_i}, let
+
+\[
+\delta=\max_{w\in\mathbb S^2}\min_i\angle(w,u_i),
+\qquad \cos\delta=0.869552590401604,
+\qquad \delta\approx29.5933108211^\circ.
+\]
+
+The value is computed from the centered inradius of the convex hull of the 28 directions and is rotation invariant. The frozen query radius is \(\lambda=0.96\rho\). If every query \(y_i=c+\lambda u_i\) has an observed witness \(x_i\) with
+
+\[
+\epsilon_{\mathrm{occ}}=\max_i\|x_i-y_i\|_2,
+\]
+
+and all witnesses lie within \(\eta\) of the same closed convex object K, then
+
+\[
+\boxed{B(c,\lambda\cos\delta-\epsilon_{\mathrm{occ}}-\eta)\subseteq K.}
+\]
+
+For a required certified radius \(r_{\min}\), the largest allowed witness-to-object deviation is
+
+\[
+\boxed{\eta_{\max}=\lambda\cos\delta-\epsilon_{\mathrm{occ}}-r_{\min}.}
+\]
+
+This is the frozen Proposition 2 maximum-error criterion. The finite query tolerance \(0.94s_i\) is an acceptance threshold; the theorem's \(\epsilon_{\mathrm{occ}}\) is the actual maximum query-to-witness distance, not automatically the full threshold.
+
+### 8.1 Coordinate uncertainty and the same-object premise
+
+If the 28 observed witnesses correspond to clean points in one known convex object and every observed point is within displacement U of its clean counterpart, then \(\eta\le U\). The guaranteed radius is at least
+
+\[
+R_{P2}(U)=0.96\rho_{\mathrm{obs}}\cos\delta-\epsilon_{\mathrm{occ}}-U.
+\]
+
+Thus the Proposition 2-only positive-radius limit is
+
+\[
+U_{P2}^{*}=0.96\rho_{\mathrm{obs}}\cos\delta-\epsilon_{\mathrm{occ}}-r_{\min}.
+\]
+
+This conclusion is conditional on all 28 witnesses belonging to the same convex object. If a query is supported by a neighbouring sheet, an outlier, or another instance, the premise \(\eta\le U\) is not established. The algorithm must abstain unless an independent bound on that witness's distance to the same K is available.
+
+Synthetic labels may be used to audit whether this premise held in a generated case. They must not be used to select candidates or as an inference-time ownership oracle. Nonconvex scenes, including the U-shaped cavity, do not receive a global convex-K certificate.
+
+### 8.2 Keep three different budgets separate
+
+The following are distinct and must be reported separately:
+
+1. Proposition 2 ball budget: \(U_{P2}^{*}\), from \(\lambda\cos\delta-\epsilon_{\mathrm{occ}}-\eta\).
+2. Candidate-simplex budget: the largest U for which \(\rho_{\mathrm{obs}}-U>1.18\times0.94s_U\).
+3. Frozen query-shell containment budget: if one additionally insists that the fixed \(0.96\rho\) query shell remain inside every corresponding perturbed tetrahedron, \(U<0.04\rho_{\mathrm{obs}}\).
+
+The third condition is an extra preservation condition for the original query placement; it is not a term in Proposition 2's support-function proof. The earlier best-witness budget audit included this extra containment condition and a more conservative support-distance perturbation. It must therefore be described as an auxiliary fixed-query/tetrahedron audit, not as the frozen Proposition 2 maximum-error result.
+
+### 8.3 Implementation and inference-time restriction
+
+The experimental helper prop2_uncertainty.py computes the exact 28-direction covering cosine and the Proposition 2 radius. The paired runner separately audits whether the 28 nearest support identities share the seed's known convex synthetic object. It reports an oracle-only Proposition 2 budget for those cases and abstains for unknown/nonconvex scenes. This is an evaluation of the theorem's premise, not a deployable unsupervised ownership test.
+
+The production algorithm, default 1.18 threshold, and frozen tag remain unchanged.

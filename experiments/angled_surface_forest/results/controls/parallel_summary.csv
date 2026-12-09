@@ -1,0 +1,9 @@
+case,arm,repeats_per_worker,worker1_wall_median,worker4_wall_median,wall_speedup_1_over_4,worker1_cpu_median,worker4_cpu_median,cpu_ratio_4_over_1,parallel_partition_equal_all_repeats,parallel_labels_equal_all_repeats,parallel_dimensions_equal_all_repeats,parallel_covered_equal_all_repeats,parallel_certified_equal_all_repeats,serial_repeat_partition_stable,parallel_repeat_partition_stable
+parallel_curved_a20_noise0.10_s81002,frozen_native,3,0.6755682889997843,0.7714076140000543,0.8757604627425115,0.6863718309999953,0.810880130000001,1.18140065395546,True,True,True,True,True,True,True
+parallel_curved_a20_noise0.10_s81002,path_history,3,1.034573373000967,1.65525359700041,0.6250240898891765,1.04534231600001,1.7893609670000075,1.711746419916278,True,True,True,True,True,True,True
+parallel_curved_a90_noise0.10_s81002,frozen_native,3,0.17088559799958603,0.19455571800062899,0.878337577305405,0.1722801909999987,0.2024681010000009,1.1752256589964103,True,True,True,True,True,True,True
+parallel_curved_a90_noise0.10_s81002,path_history,3,1.2768907520003268,2.2933654569987993,0.5567759591492771,1.2602937209999965,2.5332403959999965,2.01003968661366,True,True,True,True,True,True,True
+parallel_planes_a20_noise0.10_s81002,frozen_native,3,0.5381207900009031,0.639174361998812,0.8418998351531242,0.550652466999999,0.677252021000001,1.2299082662604366,True,True,True,True,True,True,True
+parallel_planes_a20_noise0.10_s81002,path_history,3,1.4036697110004752,2.215221341999495,0.6336476109125511,1.4087672199999979,2.4124514969999993,1.7124557292013105,True,True,True,True,True,True,True
+parallel_planes_a90_noise0.10_s81002,frozen_native,3,0.2412595429996145,0.31138570999974036,0.7747932395478767,0.24444316900000018,0.3275631329999982,1.340037990589125,True,True,True,True,True,True,True
+parallel_planes_a90_noise0.10_s81002,path_history,3,1.5004005920000054,2.647037671000362,0.5668225308757988,1.51696441,2.912870281,1.9201968495753965,True,True,True,True,True,True,True

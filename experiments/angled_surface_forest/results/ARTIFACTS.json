@@ -1,0 +1,17 @@
+[
+  {
+    "path": "evaluation/evidence.npz",
+    "bytes": 5489817,
+    "sha256": "b365e4fdd01b989b0cccea75df66065e4a0d717fd4c592706766ec7458de297f"
+  },
+  {
+    "path": "diagnostics_and_controls.zip",
+    "bytes": 1397040,
+    "sha256": "63694b50d9bea1ec89bacde68db21044eecaefe99968344440d4bc9ba6097485"
+  },
+  {
+    "path": "evaluation/ari_by_angle.png",
+    "bytes": 234051,
+    "sha256": "d3c3a10252aca4f040451b0c7d678545981d3405ac1cc98efa8a7ff3c8095ef3"
+  }
+]

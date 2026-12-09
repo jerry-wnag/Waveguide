@@ -1,0 +1,311 @@
+{
+  "protocol": "H1 development matched launches, version 1",
+  "status": "complete",
+  "complete": true,
+  "base_sha": "d9c8900c7872a5870e236983bc48337bdcf7dc74",
+  "code_commit": "c058c5d9a317659caf3b49d00b26c0902fe3d207",
+  "source_sha256": {
+    "waveguide/__init__.py": "94dcd40c995ae25d78536650c2b73ee66f8e1bfea5992057e739e9a0f23af8fe",
+    "waveguide/_engine/__init__.py": "4d531e02733bf93cab6013a230ff5a6b3d08f7e368b2fac61148e2de02aa5093",
+    "waveguide/_engine/baseline/__init__.py": "4d531e02733bf93cab6013a230ff5a6b3d08f7e368b2fac61148e2de02aa5093",
+    "waveguide/_engine/baseline/benchmark.py": "60a4ba27117d097eb123cc9595e2a72eaef95675036fe19049c3c7748aeb64da",
+    "waveguide/_engine/baseline/waveguide.py": "ebcfc7f62f86cc34833ad21eab9178118ae990646a010e43d7c9d206c160c01b",
+    "waveguide/_engine/benchmark_index.py": "105af3d904007955a12c2e30e243990d584b984e95821d7a530994f39aa644ba",
+    "waveguide/_engine/cad_benchmark.py": "6cd082b3e28d59ecacc67bc32e7b5c60e46ffdef1aba1cbb60dd28101794b451",
+    "waveguide/_engine/cad_contact_benchmark.py": "51cdd978e286595ba13f44668302d525e6b9b447258f18df7021a1b935d1ce96",
+    "waveguide/_engine/cad_contact_geometry.py": "53fcd9adb33be123efad99f503868b1cca702e2aef1084f0fe16699dba55d3b1",
+    "waveguide/_engine/cad_contact_plot.py": "58b34932c75fabb342b6d1f1496ec33f62a804a820cb0970144a2a60f635cfce",
+    "waveguide/_engine/cad_extract.py": "208433ca9a170152b9082b953d154183cdd79c1845d4c57cfcabde5de47f1ffc",
+    "waveguide/_engine/cap.py": "bb35f5c1f0b14e66056ecbaa3eeb12f7a1771041aac53a7433352a6755987a40",
+    "waveguide/_engine/chords.py": "9c08f3ab7b3b9eeafceeb054f60639fbf6fee8cc0f358deb1f1cee18c38e96ef",
+    "waveguide/_engine/evaluate.py": "fa0ee01186c03e2ee1417b913c98ae09e487be3bf5bf2d0a116456e3b0160e02",
+    "waveguide/_engine/external.py": "83662a42425c4d88f120722da789dfa8f33278051a28e5e75005017e5730340d",
+    "waveguide/_engine/frames.py": "e83c267ba921e5515cc35ff756c36dce32cfedeb6148ca58a4dd52e3a206b93c",
+    "waveguide/_engine/hard_baselines.py": "359d0b8795261526f5fce82b1bea7372f2580d80e900131966f3c20925bacbb2",
+    "waveguide/_engine/hd/__init__.py": "73ed4c39e6115f307c508c5da7e10dfeabcc761d8bdd26712bf87baaf38a7ef8",
+    "waveguide/_engine/hd/baselines.py": "7e7aa54d4b4b594c97db1af75677966d303c1bf6713dacac7b8c74e44d2f2748",
+    "waveguide/_engine/hd/geometry.py": "f87466dc1057f2dba40d20c8934ddf27748986a588205bccd8153795272f7fdd",
+    "waveguide/_engine/hd/lines.py": "6be6407b06b980785cfec638358a3509e211a0940763df63a6bd9a7bc79644a3",
+    "waveguide/_engine/hd/merge.py": "f5af6dfce3780c3fcc59aa2ecf36b05fc97b6f036f2366ca47613075bc1da633",
+    "waveguide/_engine/hd/metrics.py": "ad1b974976f22480558aa08087bf70280ee7f533e7d09a1a1f122e433eeb3614",
+    "waveguide/_engine/hd/model.py": "75f58c00617785188ad87e793b4959c5bb304dda77cbc524144ddfb4e9ed1de4",
+    "waveguide/_engine/hd/oracle.py": "a9ff3cc1f2fb0bbb45c23889aeeb5266a67deb85149a86444a0c464543e9ea7c",
+    "waveguide/_engine/hd/pipeline.py": "92e095ed22a17c16d4a1db762f07aaf3f28755b58ad7a27b7175cfa1b6b11210",
+    "waveguide/_engine/hd/protocols.py": "2404b551914c6f539349e08dccd4fadfc1b5232ce718dca7367fe4ff87abbd37",
+    "waveguide/_engine/hybrid.py": "ef357e5b6666cae85c731a0f4d508df9fcd656660ad5c5ffd1ac824b8bc6ef47",
+    "waveguide/_engine/independent.py": "4ef70eb71b0bb8bceb3d8159264efa5e161ddddb310bed1660acf0eb6c4a790c",
+    "waveguide/_engine/native.py": "cbadb769dcc03cca50f4694223b320e8896f19277bebfc2283ac166e47b9eed6",
+    "waveguide/_engine/phase_space.py": "8213ed51ab1eaab82a61f6bd72455e9ba62e270c6870c9fd1aea632753d9b776",
+    "waveguide/_engine/pressure.py": "23aad624bb955914972ac31f7699535bb29976c648a0743b9a5a031c3c3c772d",
+    "waveguide/_engine/release.py": "b94fa57227e751b0d5194bc50455bf95b0d1a8c3d8ead7281a95a105372ef0be",
+    "waveguide/_engine/scalability.py": "fde04512607e35357989b363f7146ce804bb2229c57b0ea4dc75f13d289d1671",
+    "waveguide/_engine/science.py": "2e7e88dd101826fa352a6a2e7fde1404b10705a7103eb1919fdc70d8c4331925",
+    "waveguide/_engine/solid.py": "603f72f8684b4b4f800848974532936e07abf1a23f0dc8679b5a27a1873f9090",
+    "waveguide/_engine/surface.py": "c3e0f3641cdcf63c377e53f97250acdf2cd7c9bd84cdcf9f7b61521ed4ee8a56",
+    "waveguide/_engine/thick.py": "dec07dd6ae1f918e55cd2f3d36600de4b6419d8cb8589ef2019f1cc5a965a17d",
+    "waveguide/_engine/verify.py": "e4370c85f898a9f647652529409fdb533305799129a43f4f1ef009456301b340",
+    "waveguide/_engine/waveguide_v015.py": "57407c281b8ef06c0feca7cf7fb46db9e7a86203249d9f1c797e78f9fff8b929",
+    "waveguide/_engine/waveguide_v02.py": "7ce3f3912d48efed92916c54377cede438b40c09ab15cc197f8a6c0c1c75295a",
+    "waveguide/_engine/waveguide_v1.py": "d0377da9d467edbd4fa85e4004bfb17fab08b3b8ba320f7d00fd6adc710420cb",
+    "waveguide/channel_merger.py": "ed2dd5fc22d92f91affcd622a836000aea21799b9de70bcf401d1b4d96f863de",
+    "waveguide/core.py": "3b6d4ebce5b6d59ecd52160cc149244d27b0d1419c8f0ee5574165ce09629997",
+    "waveguide/spatial_index.py": "dc3f099385bf36172308e1dadb0d1e12ac08a30ea1412a1c3dc914bf2bb47ac4",
+    "waveguide/support_oracle.py": "4ac78018cd0daf82578b7069cb82adcee13d6dc8f3a3a771432a568d7dba27c8",
+    "waveguide/_engine/native_trace.c": "921876fa8186ca29db632e9bf489c22ca465bbbbc2fb2726f3266be686a3f8be",
+    "waveguide/_engine/spatial.cpp": "a838d74ceac5b47b7e77d4a0244f5ef65541fdf4d778cc870cdf608ff8d42bae",
+    "experiments/angled_surface_forest/prototype.py": "7b05515704a84a484bc5b5070f5036759ebd3af0807760cbe401ae1321437678",
+    "experiments/angled_surface_forest/data_metrics.py": "1ab83f65cdc6012950c02657c5c2805b841faf1c44b62e3a9b5e88f9323eac30",
+    "experiments/angled_surface_forest/run_study.py": "c23bc6d941e0de91aacf06c8f2ae512eb24a5ed4c6051b436a7c90d962076b50",
+    "experiments/angled_surface_forest/path_diagnostic.py": "1c66cff65e6314faa49950e67e75b455c267d3dcbe87df1f914342988e6442f7"
+  },
+  "configs": [
+    {
+      "angle_deg": 90,
+      "geometry": "planes",
+      "noise_ratio": 0.0,
+      "sampling": "uniform",
+      "seed": 81002,
+      "n_per_surface": 600
+    },
+    {
+      "angle_deg": 90,
+      "geometry": "planes",
+      "noise_ratio": 0.1,
+      "sampling": "uniform",
+      "seed": 81002,
+      "n_per_surface": 600
+    },
+    {
+      "angle_deg": 20,
+      "geometry": "planes",
+      "noise_ratio": 0.0,
+      "sampling": "uniform",
+      "seed": 81002,
+      "n_per_surface": 600
+    },
+    {
+      "angle_deg": 20,
+      "geometry": "planes",
+      "noise_ratio": 0.1,
+      "sampling": "uniform",
+      "seed": 81002,
+      "n_per_surface": 600
+    },
+    {
+      "angle_deg": 90,
+      "geometry": "curved",
+      "noise_ratio": 0.0,
+      "sampling": "uniform",
+      "seed": 81002,
+      "n_per_surface": 600
+    },
+    {
+      "angle_deg": 90,
+      "geometry": "curved",
+      "noise_ratio": 0.1,
+      "sampling": "uniform",
+      "seed": 81002,
+      "n_per_surface": 600
+    },
+    {
+      "angle_deg": 20,
+      "geometry": "curved",
+      "noise_ratio": 0.0,
+      "sampling": "uniform",
+      "seed": 81002,
+      "n_per_surface": 600
+    },
+    {
+      "angle_deg": 20,
+      "geometry": "curved",
+      "noise_ratio": 0.1,
+      "sampling": "uniform",
+      "seed": 81002,
+      "n_per_surface": 600
+    }
+  ],
+  "arms": [
+    "frozen_python",
+    "path_history"
+  ],
+  "roots_per_case": 24,
+  "directions_per_root": 8,
+  "step_limit": 40,
+  "length_cap_in_root_spacings": 20.0,
+  "root_selection_seed": [
+    81002,
+    19573
+  ],
+  "execution": "serial, direct _python_darboux calls; no full fit or assembly",
+  "inference_inputs": "observed XYZ and root RNG seed only",
+  "ground_truth_usage": "retrospective scoring after all rays of both arms for a case have finished",
+  "budget_note": "Same launches and upper limits. Actual candidate reads, solves, steps and CPU work differ; this is not equal-total-budget evidence.",
+  "normal_error_note": "Sign-invariant angular error against actual-anchor surface and separately against root-surface analytic continuation at the anchor u.",
+  "crossing_note": "faithful_crossing requires reaching opposite latent v sign and zero wrong-object anchors over the entire recorded ray; root selection is never truth-stratified.",
+  "solves_note": "Per-ray conditional_linear_solves reads the condition_solver_calls counter incremented at each actual solve; condition_updates counts chart updates. Shared initial chart construction is reported separately.",
+  "timing_note": "One observation per ray; development diagnostic, not a stable speed benchmark.",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "blas_threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "command": "/workspace/scratch/4a7fd4fc04e9/Waveguide-forest/experiments/angled_surface_forest/path_diagnostic.py --out experiments/angled_surface_forest/results/path_diagnostic",
+  "case_receipts": {
+    "planes_a90_noise0.00_s81002": {
+      "eligible_planar_roots": 1067,
+      "selected_roots": 24,
+      "launches_per_arm": 192,
+      "launch_schedule_sha256": "721b087e8e9e1a482d529cd08aeb2f22077065ca53301ae4e5913193c9d5ec32",
+      "root_selection_rule": "uniform without replacement among observed chart.planar roots",
+      "initial_charts_identical": true,
+      "construction": {
+        "frozen_python": {
+          "construction_wall_seconds": 0.04477396400034195,
+          "construction_cpu_seconds": 0.04477255999999996
+        },
+        "path_history": {
+          "construction_wall_seconds": 0.035479087999192416,
+          "construction_cpu_seconds": 0.03548023999999994
+        }
+      },
+      "input_sha256": "942db67d75d6d0fdf2e9858aea42bcf4c30a1edc8263b5dde2d208f60b63d943"
+    },
+    "planes_a90_noise0.10_s81002": {
+      "eligible_planar_roots": 1070,
+      "selected_roots": 24,
+      "launches_per_arm": 192,
+      "launch_schedule_sha256": "aab40b1138e31901b88b440cc08ccb1de0d5043b0164ff7ed3aa398145b00eaa",
+      "root_selection_rule": "uniform without replacement among observed chart.planar roots",
+      "initial_charts_identical": true,
+      "construction": {
+        "frozen_python": {
+          "construction_wall_seconds": 0.04204540399950929,
+          "construction_cpu_seconds": 0.04203598800000008
+        },
+        "path_history": {
+          "construction_wall_seconds": 0.03486363499905565,
+          "construction_cpu_seconds": 0.03486431099999998
+        }
+      },
+      "input_sha256": "abb42e284e22664254fd09a09a9cad685a95a078b08eb004aa9e0182869105cd"
+    },
+    "planes_a20_noise0.00_s81002": {
+      "eligible_planar_roots": 812,
+      "selected_roots": 24,
+      "launches_per_arm": 192,
+      "launch_schedule_sha256": "b47b56337ba3e2e2d2708f6a9f4b5d69b6a26461b04465ec9084c2bf9eea484a",
+      "root_selection_rule": "uniform without replacement among observed chart.planar roots",
+      "initial_charts_identical": true,
+      "construction": {
+        "frozen_python": {
+          "construction_wall_seconds": 0.033662735999314464,
+          "construction_cpu_seconds": 0.03366110699999991
+        },
+        "path_history": {
+          "construction_wall_seconds": 0.033770500998798525,
+          "construction_cpu_seconds": 0.03377164099999996
+        }
+      },
+      "input_sha256": "e800b517945817c268c23b42cb303309f5d695d188710c6bdb41486fab30c880"
+    },
+    "planes_a20_noise0.10_s81002": {
+      "eligible_planar_roots": 808,
+      "selected_roots": 24,
+      "launches_per_arm": 192,
+      "launch_schedule_sha256": "c070e7e44b329831041ab06d7e1ac70f84bf235fc8d4ead3a13bff04bc858944",
+      "root_selection_rule": "uniform without replacement among observed chart.planar roots",
+      "initial_charts_identical": true,
+      "construction": {
+        "frozen_python": {
+          "construction_wall_seconds": 0.032892874000026495,
+          "construction_cpu_seconds": 0.032893962999999804
+        },
+        "path_history": {
+          "construction_wall_seconds": 0.03401483300149266,
+          "construction_cpu_seconds": 0.03401737799999971
+        }
+      },
+      "input_sha256": "270344ab7d2005e58ecd20f19fcbb153b198e777a911aa833abb8bf7c0a8e88d"
+    },
+    "curved_a90_noise0.00_s81002": {
+      "eligible_planar_roots": 1067,
+      "selected_roots": 24,
+      "launches_per_arm": 192,
+      "launch_schedule_sha256": "d7ecf8db431b6feb9bb1d2580a15d893010856b152d0db5259028e28b8da025a",
+      "root_selection_rule": "uniform without replacement among observed chart.planar roots",
+      "initial_charts_identical": true,
+      "construction": {
+        "frozen_python": {
+          "construction_wall_seconds": 0.037053648000437533,
+          "construction_cpu_seconds": 0.03705381700000032
+        },
+        "path_history": {
+          "construction_wall_seconds": 0.034029644999463926,
+          "construction_cpu_seconds": 0.03403154900000027
+        }
+      },
+      "input_sha256": "2f747670757749bddc5fcdc4104eb8c72fe1b0612eb501c985467a98c6f4785b"
+    },
+    "curved_a90_noise0.10_s81002": {
+      "eligible_planar_roots": 1067,
+      "selected_roots": 24,
+      "launches_per_arm": 192,
+      "launch_schedule_sha256": "30a12edc92f7b89adef19727375decad748d99b648ed8b9e556fb1548e5e87cb",
+      "root_selection_rule": "uniform without replacement among observed chart.planar roots",
+      "initial_charts_identical": true,
+      "construction": {
+        "frozen_python": {
+          "construction_wall_seconds": 0.03877371099952143,
+          "construction_cpu_seconds": 0.03617221099999979
+        },
+        "path_history": {
+          "construction_wall_seconds": 0.033205427000211785,
+          "construction_cpu_seconds": 0.03320797099999995
+        }
+      },
+      "input_sha256": "f5b24699fee3a0b66a0bed6aab810140409702535b838658a083820e99a3b7b1"
+    },
+    "curved_a20_noise0.00_s81002": {
+      "eligible_planar_roots": 810,
+      "selected_roots": 24,
+      "launches_per_arm": 192,
+      "launch_schedule_sha256": "4762256b4655abd7cbe0614e551a93e5ac28cc196acd9c014ad4f280b6c0109a",
+      "root_selection_rule": "uniform without replacement among observed chart.planar roots",
+      "initial_charts_identical": true,
+      "construction": {
+        "frozen_python": {
+          "construction_wall_seconds": 0.03423832299995411,
+          "construction_cpu_seconds": 0.03423760600000003
+        },
+        "path_history": {
+          "construction_wall_seconds": 0.03596588800064637,
+          "construction_cpu_seconds": 0.03596759699999996
+        }
+      },
+      "input_sha256": "5e1705dabc6207509e45ecd5dbe1e42019c0932275d3fd4d615941bc04eb0405"
+    },
+    "curved_a20_noise0.10_s81002": {
+      "eligible_planar_roots": 809,
+      "selected_roots": 24,
+      "launches_per_arm": 192,
+      "launch_schedule_sha256": "5f7bec019322dc88f783cef4be91b94ea32853dc4c50b6b72d15447da5aaf42e",
+      "root_selection_rule": "uniform without replacement among observed chart.planar roots",
+      "initial_charts_identical": true,
+      "construction": {
+        "frozen_python": {
+          "construction_wall_seconds": 0.035653787999763153,
+          "construction_cpu_seconds": 0.035653868999999894
+        },
+        "path_history": {
+          "construction_wall_seconds": 0.03498266499991587,
+          "construction_cpu_seconds": 0.03498495200000029
+        }
+      },
+      "input_sha256": "8cfe04078daa28f9d349e7b629999279ba7e762e7e2c9817cd9cb2a9abe0e6c8"
+    }
+  },
+  "finished_ray_rows": 3072,
+  "source_unchanged_during_run": true
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "arm": "frozen_native",
+    "n_cases": 6,
+    "ari": 0.9993943646225653,
+    "macro_matched_iou": 0.9961596699021907,
+    "dimension_macro_f1": 0.9980374948921046,
+    "wall_seconds": 0.1283114231670576,
+    "process_cpu_seconds": 0.12867232966666664,
+    "partition_equal_cases": 6,
+    "labels_equal_cases": 6,
+    "dimensions_equal_cases": 6,
+    "covered_equal_cases": 6,
+    "certified_equal_cases": 6
+  },
+  {
+    "arm": "frozen_python",
+    "n_cases": 6,
+    "ari": 0.9993943646225653,
+    "macro_matched_iou": 0.9961596699021907,
+    "dimension_macro_f1": 0.9980374948921046,
+    "wall_seconds": 0.24812616866681006,
+    "process_cpu_seconds": 0.24964216433333333,
+    "partition_equal_cases": 6,
+    "labels_equal_cases": 6,
+    "dimensions_equal_cases": 6,
+    "covered_equal_cases": 6,
+    "certified_equal_cases": 6
+  },
+  {
+    "arm": "path_history",
+    "n_cases": 6,
+    "ari": 0.9992723751602499,
+    "macro_matched_iou": 0.9953598166642528,
+    "dimension_macro_f1": 0.9976352866270636,
+    "wall_seconds": 0.42664421699979965,
+    "process_cpu_seconds": 0.4271569351666668,
+    "partition_equal_cases": 5,
+    "labels_equal_cases": 5,
+    "dimensions_equal_cases": 5,
+    "covered_equal_cases": 6,
+    "certified_equal_cases": 6
+  }
+]

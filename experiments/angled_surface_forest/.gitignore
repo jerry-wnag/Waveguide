@@ -1,0 +1,6 @@
+# Raw duplicate files are preserved in evidence.npz / diagnostics_and_controls.zip.
+results/evaluation/inputs/
+results/evaluation/predictions/
+results/path_diagnostic/rays.jsonl
+results/path_diagnostic/rays.csv
+results/controls/predictions/

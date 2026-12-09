@@ -29,6 +29,14 @@ jobs:
           cache: pip
       - name: Install package
         run: python -m pip install -e .
+      - name: Inspect frozen CAD jitter audit inputs
+        run: |
+          git fetch --no-tags origin audit/cad-jitter-noise
+          git show FETCH_HEAD:benchmarks/cad_jitter_noise/Waveguide_CAD_Jitter_Audit.zip > /tmp/Waveguide_CAD_Jitter_Audit.zip
+          echo "=== archive files ==="
+          unzip -Z1 /tmp/Waveguide_CAD_Jitter_Audit.zip
+          echo "=== archived reproduction guide ==="
+          unzip -Z1 /tmp/Waveguide_CAD_Jitter_Audit.zip | grep 'README_CN.md' | head -1 | xargs -r -I{} sh -c 'unzip -p /tmp/Waveguide_CAD_Jitter_Audit.zip "{}"'
       - name: Run paired LF1 ablation
         run: |
           export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1

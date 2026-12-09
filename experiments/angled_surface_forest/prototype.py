@@ -44,6 +44,8 @@ class PathConditionedWaveguide(FrozenEstimator):
     """
 
     def __init__(self, points, *, history=True, **kwargs):
+        if kwargs.get("bootstrap", False):
+            raise ValueError("This paired prototype requires frozen bootstrap=False")
         self.history = bool(history)
         self._path_count_lock = Lock()
         self._path_counts = Counter()
@@ -127,21 +129,24 @@ class PathConditionedWaveguide(FrozenEstimator):
                      0.045 * pitch / scale)
         weights *= np.minimum(1.0, robust / np.maximum(np.abs(residual), 1e-12))
         params = LocalFrame._fit(features[None], target[None], weights[None])[0]
+        self._count(condition_solver_calls=1)
         residual = target - features @ params
         robust = max(float(np.median(np.abs(residual))) * 2.8,
                      0.045 * pitch / scale)
         weights *= np.minimum(1.0, robust / np.maximum(np.abs(residual), 1e-12))
         params = LocalFrame._fit(features[None], target[None], weights[None])[0]
+        self._count(condition_solver_calls=1)
         residual = target - features @ params
         new_normal = unit(normal - basis @ params[:2])
         if float(new_normal @ normal) < self.cosine:
             self._count(condition_orientation_rejected=1)
             return normal, hessian, width
-        graph_hessian = params[[2, 3, 3, 4]].reshape(2, 2) / scale
+        graph_hessian = (params[[2, 3, 3, 4]].reshape(2, 2)
+                         / (scale * np.sqrt(1.0 + float(params[:2] @ params[:2]))))
         tangent_projector = np.eye(3) - np.outer(new_normal, new_normal)
         new_hessian = tangent_projector @ (basis @ graph_hessian @ basis.T) @ tangent_projector
         new_width = float(np.quantile(np.abs(residual), 0.90)) * scale
-        self._count(condition_fits=1)
+        self._count(condition_fits=1, condition_updates=1)
         return new_normal, new_hessian, new_width
 
     def _python_darboux(self, seed, direction, steps, cap):

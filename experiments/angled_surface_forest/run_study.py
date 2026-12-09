@@ -57,7 +57,8 @@ def source_manifest():
     paths = sorted((ROOT / "waveguide").rglob("*.py"))
     paths += sorted((ROOT / "waveguide").rglob("*.c"))
     paths += sorted((ROOT / "waveguide").rglob("*.cpp"))
-    paths += sorted(Path(__file__).parent.glob("*.py"))
+    paths += [Path(__file__).parent / name for name in
+              ("prototype.py", "data_metrics.py", "run_study.py")]
     return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in paths}
 
@@ -206,18 +207,27 @@ def run(args):
         timing_note="Single observed fit per arm/case, not a stable runtime benchmark; includes equal trace-capture instrumentation. Metrics outside timing.",
         budget_note="Identical input and initial random state; adaptive roots/rays can differ. This is not an equal-total-budget comparison.",
     )
-    write_json(args.out / "manifest.json", manifest)
-    kernels = build_kernels()
     rows = []
     output = args.out / "cases.jsonl"
     if output.exists() and not args.resume:
         raise FileExistsError("Use a new output directory or --resume")
     if output.exists():
+        previous = json.loads((args.out / "manifest.json").read_text())
+        for key in ("phase", "configs", "arms", "base_sha", "source_sha256",
+                    "workers_per_fit", "case_execution", "blas_threads"):
+            if previous[key] != manifest[key]:
+                raise RuntimeError(f"Cannot resume after changing {key}")
+        manifest = previous
         rows = [json.loads(line) for line in output.read_text().splitlines() if line]
+    write_json(args.out / "manifest.json", manifest)
+    kernels = build_kernels()
     completed = {(r["case"], r["arm"]) for r in rows}
     for index, config in enumerate(configs):
         name = case_name(config)
         points, truth, metadata = make_scene(**config)
+        prior_rows = [r for r in rows if r["case"] == name]
+        if any(r["input_sha256"] != digest_array(points) for r in prior_rows):
+            raise RuntimeError(f"Refusing to replace mismatched input {name}")
         arrays = {k: v for k, v in metadata.items() if isinstance(v, np.ndarray)}
         np.savez_compressed(args.out / "inputs" / f"{name}.npz", points=points,
                             truth=truth, **arrays)

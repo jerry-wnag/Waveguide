@@ -1,0 +1,42 @@
+name: WG LF1 inball ablation
+
+on:
+  push:
+    branches:
+      - exp/six-local-fixes-20261209
+    paths:
+      - "waveguide/_engine/chords.py"
+      - "waveguide/_engine/hybrid.py"
+      - "waveguide/_engine/release.py"
+      - "benchmarks/run_lf1_inball_ablation.py"
+      - ".github/workflows/wg-lf1-ablation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lf1-paired-ablation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: exp/six-local-fixes-20261209
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install package
+        run: python -m pip install -e .
+      - name: Run paired LF1 ablation
+        run: |
+          export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+          python -m benchmarks.run_lf1_inball_ablation --cad-trials 6 --control-trials 8 --out /tmp/wg-lf1-results
+      - name: Upload experiment results
+        uses: actions/upload-artifact@v4
+        with:
+          name: wg-lf1-inball-ablation
+          path: /tmp/wg-lf1-results/
+          if-no-files-found: error
+          retention-days: 30

@@ -570,7 +570,9 @@ def summarize(rows):
               "geometry_witnesses", "supported_witnesses", "baseline_3d", "baseline_true_body_3d",
               "baseline_false_3d", "baseline_outlier_3d", "geometry_abstained_nominal",
               "support_abstained_geometry", "query_outside_common_ball", "query_support_margin_failed",
-              "body_abstained_by_overlay", "physical_ownership_certified", "physical_ownership_unresolved")
+              "body_abstained_by_overlay", "physical_ownership_certified", "physical_ownership_unresolved",
+              "prop2_oracle_same_object_candidates", "prop2_eligible_candidates",
+              "prop2_supported_candidates_at_budget")
     counts += tuple(key for key in rows[0] if key.startswith(("nominal_ball_", "geometry_ball_",
                                                             "supported_ball_")))
     strata = []
@@ -581,7 +583,13 @@ def summarize(rows):
                 continue
             best_u=np.asarray([r["best_witness_U"] for r in group],dtype=float)
             best_u_ratio=np.asarray([r["best_witness_U"]/r["reference_scale"] for r in group],dtype=float)
+            prop2_u=np.asarray([r["prop2_best_U"] for r in group],dtype=float)
+            prop2_theorem=np.asarray([r["prop2_theorem_Umax"] for r in group],dtype=float)
+            prop2_ball=np.asarray([
+                0. if r["prop2_best_ball_radius_at_budget"] is None
+                else r["prop2_best_ball_radius_at_budget"] for r in group],dtype=float)
             positive=best_u>0.
+            prop2_positive=prop2_u>0.
             item = {"scene": scene, "ratio": ratio, "n_clouds": len(group),
                     **{key: sum(r[key] for r in group) for key in counts},
                     "population_unstable_clouds": sum(not r["population_stable"] for r in group),
@@ -595,6 +603,13 @@ def summarize(rows):
                     "max_witness_U_max": float(np.max(best_u)),
                     "max_witness_U_over_reference_scale_median": float(np.median(best_u_ratio)),
                     "max_witness_U_over_reference_scale_q10": float(np.quantile(best_u_ratio,.10)),
+                    "clouds_with_positive_prop2_U": int(prop2_positive.sum()),
+                    "prop2_best_U_median": float(np.median(prop2_u)),
+                    "prop2_best_U_q10": float(np.quantile(prop2_u,.10)),
+                    "prop2_best_U_q90": float(np.quantile(prop2_u,.90)),
+                    "prop2_theorem_Umax_median": float(np.median(prop2_theorem)),
+                    "prop2_best_ball_radius_at_budget_median": float(np.median(prop2_ball)),
+                    "prop2_convexity_known_clouds": sum(bool(r["prop2_convexity_known"]) for r in group),
                     "mean_seconds": float(np.mean([r["seconds"] for r in group]))}
             for name in ("nominal_ball_overlay", "geometry_ball_overlay", "supported_ball_overlay"):
                 retained = item[name + "_points"]

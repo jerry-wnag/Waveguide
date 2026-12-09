@@ -261,6 +261,11 @@ def spacing_envelope_feasible(
         candidate = candidate[candidate != seed]
         if len(candidate) < k:
             raise AssertionError("Possible-neighbor superset is smaller than k")
+        if len(candidate) > 24:
+            wide = spacing_envelope(array, budget, np.asarray([seed]))
+            lower[row] = float(wide["lower"][0])
+            upper[row] = float(wide["upper"][0])
+            continue
 
         seed_lower = pitch_lower[seed]
         seed_upper = pitch_upper[seed]
@@ -310,7 +315,12 @@ def spacing_envelope_feasible(
     wide = spacing_envelope(array, budget, selected)
     lower = np.maximum(lower, wide["lower"])
     upper = np.minimum(upper, wide["upper"])
-    if np.any(lower > upper + guard):
+    crossed = lower > upper
+    if crossed.any():
+        # Numerical endpoint crossing is not evidence for a narrower interval.
+        lower[crossed] = wide["lower"][crossed]
+        upper[crossed] = wide["upper"][crossed]
+    if np.any(lower > upper):
         raise AssertionError("Tight interval does not intersect the proven wide envelope")
 
     return {

@@ -141,3 +141,78 @@ Required reporting:
 ## Interpretation limit
 
 “Only use the point cloud” does not make arbitrary noise identifiable. A hard error bound can rule out points outside a candidate tube, but it cannot prove that every point inside the tube belongs to the candidate. Estimating a noise bound from the point cloud itself requires assumptions (e.g. contamination fraction, smoothness, or a noise distribution). Those assumptions must be exposed as model conditions and stress-tested. Without them, the conservative output is an ambiguity set, not a fabricated certainty.
+
+## 7. Mapping the protocol to the current frozen implementation
+
+A read-only source audit of `v1.0.0` establishes the following:
+
+- `waveguide/_engine/chords.py` defines `GEOMETRIC_EPS = 0.94`.
+- `ChordProbe._calibrate` may recalibrate local `spacing` from the outer ring of a near-coincident packet; otherwise the inherited local spacing estimate is used.
+- `chord_decode` sets the local query tolerance to `eps = GEOMETRIC_EPS * model.spacing[seed]`.
+- `inball_test` currently applies the nominal gate `r_in >= 1.18 * eps`, then tests a 28-direction stencil at `0.96 * r_in`.
+- The source does not currently carry a separately calibrated per-point measurement/noise bound (U_i). Therefore `eps` must not be described as a measured noise bound.
+
+This distinction matters: local point spacing is a geometric sampling scale; it is not, by itself, an estimate or upper bound on sensor noise.
+
+### 7.1 A first conservative perturbation bound
+
+Assume each observed vertex (p_j) differs from its unknown true position by at most (U) in Euclidean norm:
+
+\[
+\|p_j-p_j^*\|_2\le U.
+\]
+
+The convex hulls of the observed and true vertices are then within Hausdorff distance at most (U). Since the inradius is 1-Lipschitz under Hausdorff perturbation of compact convex bodies, a conservative lower bound is
+
+\[
+r_{\mathrm{LB}}\ge\max(0,r_{\mathrm{obs}}-U).
+\]
+
+This bound is deliberately conservative and may be loose; it is preferable to using the nominal inradius as if the vertices were exact.
+
+The local spacing estimate is also uncertain. If each point has coordinate error at most (U), each pairwise distance changes by at most (2U). Consequently, a fixed order statistic such as a nearest-neighbor distance or its median has a worst-case perturbation of at most (2U), provided point identities/order in the statistic are held fixed. Under that limited model, an upper bound for the scale-based threshold is
+
+\[
+\epsilon_{\mathrm{UB}}=0.94(\hat s_i+2U).
+\]
+
+A provisional sufficient inball gate is therefore
+
+\[
+\boxed{r_{\mathrm{obs}}-U >
+1.18\times0.94(\hat s_i+2U).}
+\]
+
+This is a derived worst-case sufficient condition for the inradius-vs-scale part only. It does **not** certify the 28-direction occupancy stencil, the seed identity, the chord graph, or the ownership of nearby points. Those steps require their own uncertainty propagation. The condition may reject many valid but weakly sampled structures; that is consistent with the conservative objective.
+
+If the error is anisotropic or point-specific, replace the single (U) by per-point sets (mathcal U_j). The scalar bound above is not valid unless a common Euclidean upper bound really holds.
+
+### 7.2 The uncertainty bound must have provenance
+
+The algorithm must not infer a hard maximum error from the observed point cloud alone without assumptions. For every experiment record one of:
+
+- `externally_bounded`: a sensor/quantization/calibration specification gives a defensible upper bound;
+- `synthetic_bounded`: the generator explicitly samples perturbations from a bounded set and records the true bound;
+- `estimated_under_assumptions`: a statistical estimate is used, with its distribution/contamination assumptions and confidence level stated; it is not called a hard guarantee;
+- `unknown`: no defensible bound is available; robust certification is withheld or the result is explicitly exploratory.
+
+Do not silently convert RMS error, standard deviation, median absolute deviation, or a percentile into a worst-case bound.
+
+### 7.3 Occupancy query uncertainty remains open
+
+The current stencil query asks whether all 28 nominal query locations have nearby observed support within `eps`. Under vertex/query uncertainty, a nominal pass is not a robust pass. Each stencil location must be propagated to an admissible region, and support must remain present under the declared perturbation and nuisance model. If only nominal nearest-neighbor support is available, the occupancy result is `compatible`, not `certified`.
+
+No permissive multi-scale expansion is authorized by this protocol. Increasing the query radius can make an unrelated sheet or noise point become a witness.
+
+### 7.4 Required next experiment
+
+Before changing the inball gate, run a bounded synthetic perturbation study on the existing paired CAD and geometric controls:
+
+- fix the clean base cloud and its point ordering;
+- generate bounded perturbations at known (U/s_i) ratios, including zero and values that approach the available inball margin;
+- compare nominal (r_{in}), the conservative lower bound (r_{in}-U), and the provisional sufficient gate above;
+- separately record candidate-simplex rejection, occupancy rejection, 3D false acceptance, low-dimensional absorption, and abstention;
+- include sheet/body contacts, orthogonal sheets, hollow surfaces, thin slabs, and isolated outliers;
+- do not tune (U) from the test labels or choose it retrospectively to rescue recall.
+
+The experiment is a calibration of a conservative sufficient condition, not an attempt to maximize recovered points. No source implementation or frozen parameter is changed by this protocol addition.

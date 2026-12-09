@@ -429,6 +429,26 @@ def run_case(task):
     clean_sorted = clean[sorted_to_input]
     candidates = concatenate_records(capture.records, model.points)
     nominal = candidates["nominal_pass"]
+    tested_indices = np.flatnonzero(candidates["nominal_tested"])
+    tested_query_support_ids = np.empty((0, 28), dtype=np.int64)
+    same_object = np.zeros(len(nominal), dtype=bool)
+    prop2_convexity_known = scene in PROP2_CONVEX_SCENES
+    if len(tested_indices):
+        tested_query_support_ids = model.tree.query(
+            candidates["query_points"][tested_indices].reshape(-1, 3))[1].reshape(-1, 28)
+        if prop2_convexity_known:
+            support_input = sorted_to_input[tested_query_support_ids]
+            support_truth = truth[support_input]
+            support_dims = dims[support_input]
+            seed_input = sorted_to_input[candidates["seed_ids"][tested_indices]]
+            seed_truth = truth[seed_input]
+            seed_dims = dims[seed_input]
+            same_object[tested_indices] = (
+                (support_truth == seed_truth[:, None]).all(axis=1)
+                & (support_dims == 3).all(axis=1) & (seed_dims == 3)
+            )
+    prop2_audit = maximize_prop2_error_budget(
+        model.points, candidates, same_object, prop2_convexity_known, budget)
     audited = audit_candidates(model.points, candidates, budget)
     clean_radii, clean_scales, vertex_move = verify_corresponding_clean(
         model.points, clean_sorted, candidates, audited, budget)
@@ -474,6 +494,10 @@ def run_case(task):
         "invalid_provenance_candidates": int((~candidates["provenance_valid"]).sum()),
         "nominal_witnesses": int(nominal.sum()),
         **maximize_worst_case_budget(model.points, candidates),
+        "prop2_convexity_known": bool(prop2_convexity_known),
+        "prop2_oracle_same_object_candidates": int(np.count_nonzero(
+            nominal & same_object)),
+        **prop2_audit,
         "geometry_witnesses": int(audited["geometry_pass"].sum()),
         "supported_witnesses": int(audited["support_pass"].sum()),
         "geometry_abstained_nominal": int((nominal & ~audited["geometry_pass"]).sum()),
@@ -518,8 +542,7 @@ def run_case(task):
         "tested_candidate_vertices": candidates["vertices"][candidates["nominal_tested"]],
         "tested_query_points": candidates["query_points"][candidates["nominal_tested"]],
         "tested_query_distances": candidates["query_distances"][candidates["nominal_tested"]],
-        "tested_query_support_ids": model.tree.query(candidates["query_points"][
-            candidates["nominal_tested"]].reshape(-1, 3))[1].reshape(-1, 28),
+        "tested_query_support_ids": tested_query_support_ids,
         "candidate_eps": candidates["eps"], "candidate_call_ids": candidates["call_ids"],
         "candidate_nominal_tested": candidates["nominal_tested"],
         "candidate_nominal_pass": nominal,

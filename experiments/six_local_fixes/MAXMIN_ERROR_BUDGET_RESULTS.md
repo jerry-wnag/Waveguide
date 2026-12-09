@@ -90,3 +90,16 @@ The global vectorized max-min search and the earlier per-seed search returned ex
 - [Experiment branch](https://github.com/jerry-wnag/Waveguide/tree/exp/six-local-fixes-20261209)
 - Artifact SHA-256: `cf0734cf64473000a575fc46b9653a68f5431875456133095f78ae95c307591d`
 - Artifact: `wg-bounded-uncertainty`, run `48287988276` (raw 1,400-case NPZ/CSV/JSON evidence).
+
+## Important scope correction: this is not the frozen Proposition 2 maximum-error result
+
+The reported U* above includes the extra fixed-query common-ball containment condition and a conservative support-distance perturbation. It is an auxiliary tetrahedron/query audit. The frozen Proposition 2 criterion is instead
+
+\[
+R_{P2}(U)=\lambda\cos\delta-\epsilon_{\mathrm{occ}}-\eta,
+\qquad \lambda=0.96\rho,\quad \cos\delta=0.869552590401604.
+\]
+
+Here epsilon_occ is the measured maximum distance from the 28 query locations to their observed witnesses, and eta must bound the distance of every witness to the same closed convex object. The exact Proposition 2 audit is being implemented separately. Synthetic object labels may audit this same-object premise but cannot be used as an inference-time certificate.
+
+Do not cite the U* values in this report as Proposition 2 error tolerances. See CONSERVATIVE_UNCERTAINTY_PROTOCOL.md, Section 8.

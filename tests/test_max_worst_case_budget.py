@@ -4,7 +4,9 @@ import numpy as np
 from benchmarks.run_bounded_uncertainty import (
     maximize_prop2_error_budget, maximize_worst_case_budget,
 )
-from experiments.six_local_fixes.uncertainty_bounds import tetra_geometry
+from experiments.six_local_fixes.uncertainty_bounds import (
+    spacing_envelope_feasible, tetra_geometry,
+)
 
 
 class MaxWorstCaseBudgetTests(unittest.TestCase):
@@ -66,6 +68,18 @@ class MaxWorstCaseBudgetTests(unittest.TestCase):
         result=maximize_worst_case_budget(points,candidates)
         self.assertEqual(result["best_witness_U"],0.)
         self.assertEqual(result["best_candidate_index"],-1)
+
+    def test_tight_spacing_envelope_never_reduces_prop2_budget(self):
+        points,candidates=self.fixture()
+        same=np.array([True,False])
+        wide=maximize_prop2_error_budget(points,candidates,same,True,0.0)
+        tight=maximize_prop2_error_budget(
+            points,candidates,same,True,0.0,
+            spacing_function=spacing_envelope_feasible)
+        self.assertGreaterEqual(tight["prop2_best_U"]+1e-10,wide["prop2_best_U"])
+        self.assertGreaterEqual(
+            tight["prop2_supported_candidates_at_budget"],
+            wide["prop2_supported_candidates_at_budget"])
 
     def test_prop2_budget_requires_same_object_oracle_premise(self):
         points,candidates=self.fixture()

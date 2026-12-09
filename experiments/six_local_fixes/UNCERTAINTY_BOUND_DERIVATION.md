@@ -509,3 +509,38 @@ fit includes other adaptive decisions and eventual nearest-label completion;
 neither is covered by the frozen-witness argument. A future physical ownership
 certificate needs additional assumptions and evidence that distinguish the
 candidate object from lower-dimensional structures and contamination.
+
+## 10. A tighter but still conservative nested-spacing envelope
+
+The original envelope includes every identity in C_i(U) and allows any size-k subset of that set to be the outer-neighbor set. This is safe but can be loose because some subsets cannot be the k nearest neighbors even under the allowed distance intervals.
+
+For each other point j, the seed-to-point distance obeys
+
+\[
+L_{ij}=\max(0,\widehat d_{ij}-2U)\le d_{ij}^{*}
+\le H_{ij}=\widehat d_{ij}+2U.
+\]
+
+Let C_i(U) be the possible-neighbor superset from equation (7), and let S be a candidate subset of size k=min(3,n-1). If S is the actual k-nearest-neighbor set, then every selected distance is no larger than every nonselected distance. Necessarily
+
+\[
+\boxed{\max_{j\in S}L_{ij}\le\min_{\ell\in C_i(U)\setminus S}H_{i\ell}.}
+\tag{15}
+\]
+
+Points outside C_i(U) cannot be selected: their true distance is greater than the true k-th neighbor distance by the 4U superset argument. Their lower distance bound is therefore above the selected-neighbor upper region and they do not tighten equation (15).
+
+Define F_i(U) as all size-k subsets of C_i(U) satisfying (15). Every realizable perturbed neighbor set is in F_i(U). For each point j, retain the safe second-neighbor interval L_j=max(0,d_hat_{j,2}-2U), H_j=d_hat_{j,2}+2U. Then a tighter safe nested-median envelope is
+
+\[
+s_{i,L}^{tight}=\min_{S\in F_i(U)}\operatorname{median}\bigl(L_i,\{L_j:j\in S\}\bigr),
+\]
+\[
+s_{i,H}^{tight}=\max_{S\in F_i(U)}\operatorname{median}\bigl(H_i,\{H_j:j\in S\}\bigr).
+\]
+
+The proof is direct: the actual neighbor set belongs to F_i(U), and the median is coordinatewise monotone. The intervals L_j,H_j independently relax correlations between a point's seed distance and its own second-neighbor distance, so this remains an outer bound rather than an exact joint optimizer. Since F_i(U) is a subset of all size-k subsets of C_i(U), the tightened lower bound cannot be smaller than the original lower bound, and the tightened upper bound cannot be larger than the original upper bound.
+
+ChordProbe's near-coincident-packet calibration is handled as before: the lower bound remains the base-spacing lower bound; when calibration cannot be excluded, the upper bound is max(base upper, d_hat_{i,8}+2U). If the possible-neighbor superset contains more than 24 candidates, the implementation falls back to the original wider bound to cap combinatorial cost. Numerical interval crossing also falls back to the wider bound.
+
+This tightening is accepted only if tests confirm: (i) containment within the original proven envelope, (ii) random bounded-perturbation coverage, (iii) the explicit neighbor-switch counterexample, and (iv) monotonicity as U increases. It does not change production spacing or classification.

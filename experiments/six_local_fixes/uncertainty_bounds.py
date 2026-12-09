@@ -9,6 +9,8 @@ ordinary float64 arithmetic, not verified interval arithmetic.
 
 from __future__ import annotations
 
+from itertools import combinations
+
 import numpy as np
 from scipy.spatial import cKDTree
 
@@ -159,6 +161,157 @@ def spacing_envelope(
         eighth_upper = distances[selected, 8] + 2.0 * budget
         excluded = second_lower > .23 * eighth_upper
         upper = np.where(excluded, upper, np.maximum(upper, eighth_upper))
+
+    return {
+        "indices": selected.copy(),
+        "observed_base": observed_base[selected],
+        "observed_calibrated": observed_calibrated[selected],
+        "lower": lower,
+        "upper": upper,
+        "population_stable": stable,
+        "min_pair_distance": minimum,
+        "calibration_excluded": excluded,
+    }
+
+
+def spacing_envelope_feasible(
+    points: np.ndarray,
+    U: float | None,
+    indices: np.ndarray | None = None,
+) -> dict:
+    """Tighten the nested-spacing envelope using interval-feasible neighbor sets.
+
+    For a seed i, each true seed-to-point distance lies in
+    [max(0,d_hat-2U), d_hat+2U]. A size-k subset S can be the k nearest
+    neighbors only if max(lower[S]) <= min(upper[not-S]). Every realizable
+    neighbor set satisfies this necessary condition. Enumerating all subsets
+    that satisfy it therefore gives a safe outer family, but excludes subsets
+    that are impossible even under independent distance intervals.
+
+    For each feasible subset, the median of the corresponding q_j intervals
+    bounds the nested local-spacing statistic. ChordProbe's optional calibration
+    is then handled with the same conservative upper fallback as spacing_envelope.
+    The result is a mathematically tighter-or-equal envelope under the same
+    fixed-identity Euclidean displacement model; it is not interval arithmetic.
+    """
+    array = _points(points)
+    budget = _budget(U)
+    count = len(array)
+    if indices is None:
+        selected = np.arange(count, dtype=np.int64)
+    else:
+        selected = np.asarray(indices)
+        if selected.ndim != 1 or selected.dtype.kind not in "iu":
+            raise ValueError("indices must be a one-dimensional integer array")
+        if np.any(selected < 0) or np.any(selected >= count):
+            raise ValueError("indices must refer to existing point identities")
+        selected = selected.astype(np.int64, copy=False)
+
+    tree = cKDTree(array)
+    distances, neighbors = tree.query(array, k=min(9, count))
+    minimum = float(distances[:, 1].min())
+    if minimum <= 0:
+        raise ValueError("points must already be distinct")
+    if not np.isfinite(distances).all():
+        raise ValueError("Point distances exceed the supported float64 range")
+    stable = bool(minimum > 2.0 * budget)
+    pitch = distances[:, 2]
+    outer_count = min(4, count)
+    k = outer_count - 1
+    observed_base = np.median(pitch[neighbors[:, :outer_count]], axis=1)
+    observed_calibrated = observed_base.copy()
+    clustered = np.zeros(count, dtype=bool)
+    if count >= 9:
+        small = distances <= .23 * distances[:, [-1]]
+        first = np.where(~small, distances, np.inf).min(axis=1)
+        last = np.where(small, distances, 0.0).max(axis=1)
+        clustered = (
+            (small.sum(axis=1) >= 3)
+            & (first >= 4.0 * last)
+            & (observed_base < .40 * first)
+        )
+        observed_calibrated[clustered] = first[clustered]
+
+    if budget == 0:
+        exact = observed_calibrated[selected].copy()
+        return {
+            "indices": selected.copy(),
+            "observed_base": observed_base[selected],
+            "observed_calibrated": exact.copy(),
+            "lower": exact.copy(),
+            "upper": exact.copy(),
+            "population_stable": stable,
+            "min_pair_distance": minimum,
+            "calibration_excluded": ~clustered[selected],
+        }
+
+    pitch_lower = np.maximum(0.0, pitch - 2.0 * budget)
+    pitch_upper = pitch + 2.0 * budget
+    lower = np.empty(len(selected), dtype=np.float64)
+    upper = np.empty(len(selected), dtype=np.float64)
+    guard = 64.0 * np.finfo(float).eps * max(1.0, float(np.max(np.abs(array))))
+
+    for row, seed in enumerate(selected):
+        radius = distances[seed, k] + 4.0 * budget
+        candidate = np.asarray(
+            tree.query_ball_point(array[seed], np.nextafter(radius, np.inf)),
+            dtype=np.int64,
+        )
+        candidate = np.union1d(candidate, neighbors[seed, :outer_count])
+        candidate = candidate[candidate != seed]
+        if len(candidate) < k:
+            raise AssertionError("Possible-neighbor superset is smaller than k")
+
+        seed_lower = pitch_lower[seed]
+        seed_upper = pitch_upper[seed]
+        local_dist = np.linalg.norm(array[candidate] - array[seed], axis=1)
+        local_lower = np.maximum(0.0, local_dist - 2.0 * budget)
+        local_upper = local_dist + 2.0 * budget
+        q_lower = pitch_lower[candidate]
+        q_upper = pitch_upper[candidate]
+
+        lower_values = []
+        upper_values = []
+        for subset_tuple in combinations(range(len(candidate)), k):
+            subset = np.asarray(subset_tuple, dtype=np.int64)
+            if len(candidate) == k:
+                feasible = True
+            else:
+                keep = np.ones(len(candidate), dtype=bool)
+                keep[subset] = False
+                feasible = (
+                    float(np.max(local_lower[subset]))
+                    <= float(np.min(local_upper[keep])) + guard
+                )
+            if not feasible:
+                continue
+            lower_values.append(float(np.median(np.r_[seed_lower, q_lower[subset]])))
+            upper_values.append(float(np.median(np.r_[seed_upper, q_upper[subset]])))
+
+        if not lower_values:
+            # The actual perturbed neighbor set must be feasible. If floating
+            # point interval endpoints obscure it, fall back to the wider safe
+            # superset bound rather than inventing a positive certificate.
+            wide = spacing_envelope(array, budget, np.asarray([seed]))
+            lower[row] = float(wide["lower"][0])
+            upper[row] = float(wide["upper"][0])
+        else:
+            lower[row] = min(lower_values)
+            upper[row] = max(upper_values)
+
+    excluded = np.ones(len(selected), dtype=bool)
+    if count >= 9:
+        second_lower = np.maximum(0.0, distances[selected, 2] - 2.0 * budget)
+        eighth_upper = distances[selected, 8] + 2.0 * budget
+        excluded = second_lower > .23 * eighth_upper
+        upper = np.where(excluded, upper, np.maximum(upper, eighth_upper))
+
+    # The new interval must be contained in the original safe envelope.
+    wide = spacing_envelope(array, budget, selected)
+    lower = np.maximum(lower, wide["lower"])
+    upper = np.minimum(upper, wide["upper"])
+    if np.any(lower > upper + guard):
+        raise AssertionError("Tight interval does not intersect the proven wide envelope")
 
     return {
         "indices": selected.copy(),

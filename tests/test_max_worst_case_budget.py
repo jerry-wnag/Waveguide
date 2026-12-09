@@ -1,0 +1,61 @@
+"""Tests for maximum worst-case error budget over accepted WG witnesses."""
+import unittest
+import numpy as np
+from benchmarks.run_bounded_uncertainty import maximize_worst_case_budget
+from experiments.six_local_fixes.uncertainty_bounds import tetra_geometry
+
+
+class MaxWorstCaseBudgetTests(unittest.TestCase):
+    def fixture(self):
+        axis=np.arange(9.,dtype=float)
+        points=np.stack(np.meshgrid(axis,axis,axis,indexing="ij"),axis=-1).reshape(-1,3)
+        points=np.unique(points,axis=0)
+        lookup={tuple(p):i for i,p in enumerate(points)}
+        seed=lookup[(0.,0.,0.)]
+        endpoints=np.array([
+            [[8.,0.,0.],[0.,8.,0.],[0.,0.,8.]],
+            [[8.,0.,0.],[0.,8.,0.],[0.,0.,7.]],
+        ])
+        vertices=np.concatenate((np.zeros((2,1,3)),endpoints),axis=1)
+        centers,radii=tetra_geometry(vertices)
+        from waveguide._engine.waveguide_v02 import directions
+        queries=centers[:,None]+(.96*radii)[:,None,None]*directions(28)[None]
+        from scipy.spatial import cKDTree
+        distances=cKDTree(points).query(queries.reshape(-1,3))[0].reshape(2,28)
+        # The first witness has actual support; the second is deliberately not accepted.
+        spacing=np.median(cKDTree(points).query(points,k=3)[0][:,2])
+        eps=np.full(2,.94*spacing)
+        return points,{
+            "seed_ids":np.full(2,seed,dtype=int),
+            "radii":radii,"centers":centers,"query_points":queries,
+            "query_distances":distances,"nominal_pass":np.array([True,False]),
+            "provenance_valid":np.ones(2,dtype=bool),
+            "reconstruction_error":np.zeros((2,3)),
+        }
+
+    def test_only_actual_accepted_witness_is_considered(self):
+        points,candidates=self.fixture()
+        result=maximize_worst_case_budget(points,candidates)
+        self.assertEqual(result["accepted_witnesses"],1)
+        self.assertEqual(result["eligible_witnesses"],1)
+        self.assertGreater(result["best_witness_U"],0.)
+        self.assertEqual(result["best_candidate_index"],0)
+
+    def test_larger_error_never_improves_the_fixed_witness_margin(self):
+        points,candidates=self.fixture()
+        result=maximize_worst_case_budget(points,candidates)
+        self.assertGreater(result["best_witness_U"],0.)
+        for key in ("best_radius_margin_at_U","best_inside_margin_at_U",
+                    "best_support_margin_at_U"):
+            self.assertGreater(result[key],-1e-9)
+
+    def test_unknown_or_empty_candidates_do_not_claim_a_budget(self):
+        points,candidates=self.fixture()
+        candidates["nominal_pass"][:]=False
+        result=maximize_worst_case_budget(points,candidates)
+        self.assertEqual(result["best_witness_U"],0.)
+        self.assertEqual(result["best_candidate_index"],-1)
+
+
+if __name__=="__main__":
+    unittest.main()

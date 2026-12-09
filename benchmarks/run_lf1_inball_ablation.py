@@ -109,7 +109,7 @@ def control_cloud(geometry, sampling, seed):
     return xyz @ rotation.T
 
 
-def run_controls(out, control_trials):
+def run_controls(out, control_trials, intersection_trials):
     kernel = compile_geometry(out / "control_geometry.so")
     specs = (
         ("sheets", "uniform", False),
@@ -122,7 +122,8 @@ def run_controls(out, control_trials):
     )
     rows = []
     for geometry, sampling, expected_solid in specs:
-        for trial in range(control_trials):
+        trial_count = intersection_trials if geometry in ("sheets", "cube_corner") else control_trials
+        for trial in range(trial_count):
             seed = 72031 + 1000 * len(rows) + trial
             points = control_cloud(geometry, sampling, seed)
             model = ChordProbe(points)
@@ -215,6 +216,7 @@ def run_original_failure_replays(archive_path, out):
                     **metrics,
                     "base_3d_recall": float(np.mean(result.dimensions[body] == 3)),
                     "base_3d_precision": float(cm[3, 3] / max(1, cm[:, 3].sum())),
+                    "dimension_confusion": json.dumps(cm.tolist()),
                     "nonbase_as3d": int(np.count_nonzero((dimension != 3) & (result.dimensions == 3))),
                     "rod_base_share_main_label": int(rod_main == base_main),
                     "cross_pair_fraction": float(cross_pairs / max(1, int(rod.sum()) * int(base.sum()))),
@@ -234,7 +236,91 @@ def run_original_failure_replays(archive_path, out):
     return rows
 
 
-def summarize(cad_rows, control_rows, out, archive_rows=None):
+def run_conditional_fallback(archive_path, out, low_ratio=0.90):
+    """High-threshold first pass; retry low only if every volume candidate was rejected."""
+    with zipfile.ZipFile(archive_path) as archive:
+        members = set(archive.namelist())
+        records = json.loads(archive.read("inputs/cases.json"))
+        records = [row for row in records if f"inputs/{row['name']}.npz" in members]
+        trace = compile_kernel(out / "fallback_trace.so")
+        geometry = compile_geometry(out / "fallback_geometry.so")
+        rows = []
+        for record in records:
+            name = record["name"]
+            with np.load(io.BytesIO(archive.read(f"inputs/{name}.npz")), allow_pickle=False) as data:
+                points, truth, dimension = data["points"], data["truth"], data["dimensions"]
+            digest = hashlib.sha256(points.astype("<f8").tobytes(order="C")).hexdigest()
+            if digest != record["xyz_sha256"]:
+                raise AssertionError(f"Archived point hash mismatch for {name}")
+            seed = int(record["seed"]) + 2718
+            base_model = WaveguideV1(
+                points, kernel=trace, geometry_kernel=geometry, frame_kernel=geometry,
+                volume_aabb=True, reuse_relay_geometry=True, inball_min_ratio=1.18,
+            )
+            wall, cpu = perf_counter(), process_time()
+            base_result = base_model.fit(random_state=seed, workers=1)
+            base_wall, base_cpu = perf_counter() - wall, process_time() - cpu
+            checks = int(base_result.stats.get("chord_checks", 0))
+            rejected = int(base_result.stats.get("chord_rejected", 0))
+            tried = (int(base_result.stats.get("volume_channels", 0)) == 0
+                     and checks > 0 and rejected == checks)
+            final_result = base_result
+            retry_wall = retry_cpu = 0.
+            adopted = False
+            if tried:
+                retry_model = WaveguideV1(
+                    points, kernel=trace, geometry_kernel=geometry, frame_kernel=geometry,
+                    volume_aabb=True, reuse_relay_geometry=True, inball_min_ratio=low_ratio,
+                )
+                wall, cpu = perf_counter(), process_time()
+                retry_result = retry_model.fit(random_state=seed, workers=1)
+                retry_wall, retry_cpu = perf_counter() - wall, process_time() - cpu
+                adopted = int(retry_result.stats.get("volume_channels", 0)) > 0
+                if adopted:
+                    final_result = retry_result
+            base_metrics = score(base_result.labels, base_result.dimensions, truth, dimension)
+            final_metrics = score(final_result.labels, final_result.dimensions, truth, dimension)
+            body = dimension == 3
+            rod = truth == 0
+            base = truth == 2
+            labels, counts = np.unique(final_result.labels[rod], return_counts=True)
+            rod_main = int(labels[counts.argmax()])
+            labels, counts = np.unique(final_result.labels[base], return_counts=True)
+            base_main = int(labels[counts.argmax()])
+            common = np.intersect1d(np.unique(final_result.labels[rod]), np.unique(final_result.labels[base]))
+            cross_pairs = sum(
+                int(np.count_nonzero(final_result.labels[rod] == label)
+                    * np.count_nonzero(final_result.labels[base] == label))
+                for label in common
+            )
+            row = {
+                "case": name, "sampling": record["sampling"], "trial": record["trial"],
+                "seed": record["seed"], "jitter_percent": record["jitter_percent"],
+                "xyz_sha256": digest, "high_ratio": 1.18, "low_ratio": low_ratio,
+                "fallback_tried": int(tried), "fallback_adopted": int(adopted),
+                "base_seconds": base_wall, "retry_seconds": retry_wall,
+                "total_seconds": base_wall + retry_wall,
+                "base_cpu_seconds": base_cpu, "retry_cpu_seconds": retry_cpu,
+                "base_ari": base_metrics["ari"], "final_ari": final_metrics["ari"],
+                "base_macro_f1": base_metrics["macro_f1"], "final_macro_f1": final_metrics["macro_f1"],
+                "base_3d_recall": float(np.mean(base_result.dimensions[body] == 3)),
+                "final_3d_recall": float(np.mean(final_result.dimensions[body] == 3)),
+                "final_body_iou": final_metrics["body_iou"],
+                "final_nonbase_as3d": int(np.count_nonzero(
+                    (dimension != 3) & (final_result.dimensions == 3))),
+                "rod_base_share_main_label": int(rod_main == base_main),
+                "cross_pair_fraction": float(cross_pairs / max(1, int(rod.sum()) * int(base.sum()))),
+                "base_volume_channels": int(base_result.stats.get("volume_channels", 0)),
+                "final_volume_channels": int(final_result.stats.get("volume_channels", 0)),
+                "base_chord_checks": checks, "base_chord_rejected": rejected,
+            }
+            rows.append(row)
+            print(json.dumps(row), flush=True)
+    write_csv(out / "conditional_fallback.csv", rows)
+    return rows
+
+
+def summarize(cad_rows, control_rows, out, archive_rows=None, fallback_rows=None):
     summary = {}
     for sampling in ("clean", "bounded_8pct_jitter"):
         subset = [r for r in cad_rows if r["sampling"] == sampling]
@@ -251,6 +337,28 @@ def summarize(cad_rows, control_rows, out, archive_rows=None):
                 "mean_chord_rejected": mean(r["chord_rejected"] for r in group),
             }
     summary["controls"] = {}
+    if fallback_rows:
+        summary["conditional_fallback"] = {
+            "n": len(fallback_rows),
+            "fallback_tried": sum(r["fallback_tried"] for r in fallback_rows),
+            "fallback_adopted": sum(r["fallback_adopted"] for r in fallback_rows),
+            "mean_base_3d_recall": mean(r["base_3d_recall"] for r in fallback_rows),
+            "mean_final_3d_recall": mean(r["final_3d_recall"] for r in fallback_rows),
+            "mean_base_ari": mean(r["base_ari"] for r in fallback_rows),
+            "mean_final_ari": mean(r["final_ari"] for r in fallback_rows),
+            "false_3d_assignments": sum(r["final_nonbase_as3d"] for r in fallback_rows),
+            "rod_base_main_merges": sum(r["rod_base_share_main_label"] for r in fallback_rows),
+            "cases": {r["case"]: {
+                "fallback_tried": r["fallback_tried"],
+                "fallback_adopted": r["fallback_adopted"],
+                "base_3d_recall": r["base_3d_recall"],
+                "final_3d_recall": r["final_3d_recall"],
+                "base_ari": r["base_ari"],
+                "final_ari": r["final_ari"],
+                "final_macro_f1": r["final_macro_f1"],
+                "final_nonbase_as3d": r["final_nonbase_as3d"],
+            } for r in fallback_rows},
+        }
     if archive_rows:
         summary["original_failure_replays"] = {}
         for threshold in THRESHOLDS:
@@ -296,13 +404,16 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("/tmp/wg-lf1-results"))
     parser.add_argument("--cad-trials", type=int, default=6)
     parser.add_argument("--control-trials", type=int, default=8)
+    parser.add_argument("--intersection-trials", type=int, default=216)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     cad_rows = run_cad(args.cad_data, args.out, args.cad_trials)
-    control_rows = run_controls(args.out, args.control_trials)
+    control_rows = run_controls(args.out, args.control_trials, args.intersection_trials)
     archive_rows = (run_original_failure_replays(args.cad_archive, args.out)
                     if args.cad_archive else [])
-    summary = summarize(cad_rows, control_rows, args.out, archive_rows)
+    fallback_rows = (run_conditional_fallback(args.cad_archive, args.out)
+                     if args.cad_archive else [])
+    summary = summarize(cad_rows, control_rows, args.out, archive_rows, fallback_rows)
     print(json.dumps(summary, indent=2), flush=True)
 
 

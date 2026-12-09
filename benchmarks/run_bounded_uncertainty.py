@@ -452,6 +452,14 @@ def run_case(task):
             )
     prop2_audit = maximize_prop2_error_budget(
         model.points, candidates, same_object, prop2_convexity_known, budget)
+    prop2_tight_audit = maximize_prop2_error_budget(
+        model.points, candidates, same_object, prop2_convexity_known, budget,
+        spacing_function=spacing_envelope_feasible)
+    if prop2_tight_audit["prop2_best_U"] + 1e-10 < prop2_audit["prop2_best_U"]:
+        raise AssertionError("Tighter spacing envelope reduced the certified Proposition 2 budget")
+    if (prop2_tight_audit["prop2_supported_candidates_at_budget"]
+            < prop2_audit["prop2_supported_candidates_at_budget"]):
+        raise AssertionError("Tighter spacing envelope removed a previously certified candidate")
     audited = audit_candidates(model.points, candidates, budget)
     clean_radii, clean_scales, vertex_move = verify_corresponding_clean(
         model.points, clean_sorted, candidates, audited, budget)
@@ -501,6 +509,8 @@ def run_case(task):
         "prop2_oracle_same_object_candidates": int(np.count_nonzero(
             nominal & same_object)),
         **prop2_audit,
+        **{key.replace("prop2_", "prop2_tight_", 1): value
+           for key, value in prop2_tight_audit.items()},
         "geometry_witnesses": int(audited["geometry_pass"].sum()),
         "supported_witnesses": int(audited["support_pass"].sum()),
         "geometry_abstained_nominal": int((nominal & ~audited["geometry_pass"]).sum()),

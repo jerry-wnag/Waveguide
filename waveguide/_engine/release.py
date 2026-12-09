@@ -8,8 +8,8 @@ from waveguide._engine.hybrid import ChordSurface
 
 class WaveguideV1(ChordSurface):
     def __init__(self,points,*,soft_shell=False,intersection_fragments=False,rank_guard=True,
-                 exterior_witness=True,**kwargs):
-        super().__init__(points,test_inball=True,**kwargs)
+                 exterior_witness=True,inball_min_ratio=1.18,**kwargs):
+        super().__init__(points,test_inball=True,inball_min_ratio=inball_min_ratio,**kwargs)
         self.soft_shell=soft_shell
         self.intersection_fragments=intersection_fragments
         self.rank_guard=rank_guard

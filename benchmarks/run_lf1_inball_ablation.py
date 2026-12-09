@@ -1,7 +1,7 @@
 """Paired LF1 inball-threshold ablation on FreeCAD and geometric controls.
 
 This is deliberately a threshold-sensitivity pilot, not a claim that QR search or
-hysteresis has been validated. The frozen implementation already enumerates all
+hysteresis has been validated. It runs only from the isolated LF experiment branch. The frozen implementation already enumerates all
 3-cliques in the observed chord graph and sorts candidate tetrahedra by inradius.
 """
 import argparse

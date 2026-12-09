@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "input": {
+    "filename": "concave_u45_s73105_u000.npz",
+    "sha256": "bf668a5a6589717336edd46c6cd55539a610440ed97b2b2f727428b50ed58415",
+    "scene": "concave_u45",
+    "seed": 73105,
+    "U": 0.0,
+    "reference_scale": 1.0
+  },
+  "source_sha256": {
+    "benchmarks/inspect_uncertainty_counterexample.py": "a97d0ff77eee54f885c69bdef6af1b3e291955c8909b6130bc3629da85e9efe9",
+    "benchmarks/run_lf6_paired_diagnostic.py": "22ea8a2f1997ec8bbc148ec7903b2cce6e8bbd2c9fe6343845e0e86f3ba207f9"
+  },
+  "selection": {
+    "rule": "accepted finite-support witnesses covering the saved nuisance mask",
+    "contributing_candidates": [
+      {
+        "candidate_id": 317,
+        "covered_nuisance_points": 2
+      }
+    ],
+    "selected_candidate_id": 317,
+    "saved_supported_ball_nuisance_points": 2,
+    "selected_covered_nuisance_points": 2,
+    "overlay_nuisance_points": 2
+  },
+  "geometric_witness": {
+    "nominal_pass": true,
+    "geometry_pass": true,
+    "finite_support_pass": true,
+    "center_canonical_xyz": [
+      4.782509559731272,
+      1.7094642343043909,
+      1.9112460691831687
+    ],
+    "vertices_canonical_xyz": [
+      [
+        5.000000000000001,
+        3.0000000000000004,
+        -1.0000000000000009
+      ],
+      [
+        2.850239242665605,
+        7.149760757334394,
+        3.1497607573343944
+      ],
+      [
+        7.910847988944278,
+        -0.9108479889442794,
+        2.9108479889442798
+      ],
+      [
+        2.8502392426656056,
+        -1.1497607573343944,
+        3.149760757334395
+      ]
+    ],
+    "inradius": 1.1460152459349604,
+    "epsilon": 0.94,
+    "radius_over_epsilon": 1.219165155249958,
+    "radius_margin": 0.03681524593496044,
+    "fixed_query_inside_margin": 0.04584060983739824,
+    "fixed_query_support_margin": 0.12770259131264095,
+    "four_face_distances_to_incenter": [
+      1.1460152459349597,
+      1.14601524593496,
+      1.1460152459349606,
+      1.1460152459349597
+    ],
+    "min_face_distance": 1.1460152459349597,
+    "max_face_distance_inradius_error": 6.661338147750939e-16,
+    "min_query_tetrahedron_face_margin": 0.08472354645717674
+  },
+  "frozen_provenance": {
+    "valid": true,
+    "max_reconstruction_error": 1.7817696036042146e-15,
+    "seed_input_id": 496,
+    "seed_true_dimension": 3,
+    "endpoint_parent_input_ids": [
+      [
+        197,
+        442
+      ],
+      [
+        430,
+        1110
+      ],
+      [
+        853,
+        801
+      ]
+    ],
+    "endpoint_parent_true_dimensions": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "endpoint_t": [
+      0.14976075733439478,
+      0.9108479889442792,
+      0.1497607573343942
+    ],
+    "interpretation": "two sheet-sheet endpoint segments, one body-body segment; seed on body"
+  },
+  "finite_queries": {
+    "count": 28,
+    "in_continuous_solid": 13,
+    "outside_continuous_solid": 15,
+    "nearest_support_body": 20,
+    "nearest_support_sheet": 8,
+    "outside_queries_supported_by_body": 7,
+    "outside_queries_supported_by_sheet": 8,
+    "distinct_body_support_points": 9,
+    "distinct_sheet_support_points": 3,
+    "max_support_distance": 0.812297408687359,
+    "min_support_distance": 0.15146733752684524,
+    "all_support_distances_below_epsilon": true
+  },
+  "physical_geometry": {
+    "solid_definition": "|x|<=8, |y|<=5, |z|<=5 and (|x|>=5 or z<=-3)",
+    "sheet_definition": "(x,y,z)=(5-u,y,1+u), 0<=u<=8, -8<=y<=8; contact samples owned by body",
+    "incenter_in_continuous_solid": false,
+    "only_right_inner_wall_intersects_ball": true,
+    "clearance_to_other_body_faces": {
+      "left_inner_wall_x_minus5": 8.636494313796312,
+      "right_outer_wall_x8": 2.0714751943337673,
+      "lower_y_minus5": 5.56344898836943,
+      "upper_y5": 2.1445205197606487,
+      "floor_top_z_minus3": 3.765230823248208,
+      "top_z5": 1.9427386848818708
+    },
+    "right_inner_wall_x": 5.0,
+    "wall_offset_from_center": 0.21749044026872788,
+    "normalized_wall_offset_t": 0.18977970933649435,
+    "void_cap_height": 1.3635056862036883,
+    "ball_volume": 6.304632771688542,
+    "void_cap_volume": 4.038911607541896,
+    "void_volume_fraction_formula": "1/2 + 3*t/4 - t^3/4, t=(5-c_x)/r",
+    "void_volume_fraction": 0.6406259894595212,
+    "solid_volume_fraction": 0.3593740105404788,
+    "volume_interpretation": "3D ball volume; the zero-thickness sheet has zero volume"
+  },
+  "conclusion": {
+    "geometric_bound_contradicted": false,
+    "physical_membership_certified": false,
+    "physical_ownership_state": "unresolved",
+    "mechanism": "a tetrahedron spanning sheet and body has a valid inball across the concave cavity; samples from both objects satisfy all finite proximity queries",
+    "implication": "finite nearby support and convex-hull containment do not establish a filled physical solid or common object membership",
+    "numerics": "float64 cross-checks with engineering tolerance, not an interval-arithmetic proof"
+  },
+  "plot": {
+    "solid_and_sheet": "cross-section at y equal to the observed incenter y",
+    "circle": "equatorial section of the 3D inball at that same y",
+    "tetrahedron_queries_and_support_links": "orthogonal x-z projections, not points asserted to lie in the section plane",
+    "percentage": "3D spherical-cap volume fraction, not 2D plotted area"
+  },
+  "artifacts": {
+    "svg_filename": "bounded_uncertainty_counterexample.svg",
+    "svg_sha256": "2d534dbb3a5ca22d8be0e523b0d41351bb1ff5e8ae8b35fa7f789e886018f496",
+    "png_filename": "Waveguide_Uncertainty_Counterexample_20261209.png",
+    "png_sha256": "eeebdd1c7c06c539623b65bdd36cb6dd4af00a2321ea1ffa8dfce34836177a22"
+  }
+}

@@ -2,7 +2,7 @@
   "branch": "exp/six-local-fixes-20261209",
   "base_tag": "v1.0.0",
   "base_commit": "d9c8900c7872a5870e236983bc48337bdcf7dc74",
-  "status": "lf1_cad_accepted_boundary_gate_failed_lf6_diagnosed",
+  "status": "bounded_witness_calibration_complete_physical_ownership_unresolved",
   "invariants": {
     "frozen_main_untouched": true,
     "frozen_tag_untouched": true,
@@ -146,5 +146,28 @@
     "LF2 scale ceiling requires independently supported reach/separation bound.",
     "LF5 flags witness eligibility; it does not delete points.",
     "LF6 local normals must be tested against concave boundaries."
-  ]
+  ],
+  "bounded_uncertainty": {
+    "status": "local_bounds_and_finite_support_calibrated_not_physical_ownership",
+    "implementation_commit": "9c37832d12b6004fc37422ace4a36772a3fffdaa",
+    "fixed_scenes": 14,
+    "paired_seeds": 20,
+    "ratios": [
+      0,
+      0.025,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "input_runs": 1400,
+    "new_tests": 22,
+    "total_tests_passed": 26,
+    "production_algorithm_changed": false,
+    "nominal_threshold": 1.18,
+    "fallback_ratio": null,
+    "retained_witnesses_are_actual_nominal_pass_subset": true,
+    "physical_ownership": "unresolved",
+    "counterexample": "mixed solid/sheet witness spans concave cavity even at U=0",
+    "report": "BOUNDED_UNCERTAINTY_RESULTS.md"
+  }
 }

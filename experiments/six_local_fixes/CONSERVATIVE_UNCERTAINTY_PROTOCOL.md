@@ -11,7 +11,7 @@ An abstained point is not deleted from the input. It remains in the residual/una
 
 ## 1. Bounded-error model
 
-For a one-dimensional line (L=\{(t,2):t\in\mathbb R\}), let the observed vertical coordinate be
+For a one-dimensional line \(L=\{(t,2):t\in\mathbb R\}\), let the observed vertical coordinate be
 
 \[
 z_i=2+e_{s,i}+e_{n,i}+e_{num,i},
@@ -154,38 +154,51 @@ A read-only source audit of `v1.0.0` establishes the following:
 
 This distinction matters: local point spacing is a geometric sampling scale; it is not, by itself, an estimate or upper bound on sensor noise.
 
-### 7.1 A first conservative perturbation bound
+### 7.1 Corrected bound for the actual adaptive spacing implementation
 
-Assume each observed vertex (p_j) differs from its unknown true position by at most (U) in Euclidean norm:
+Assume each observed vertex \(p_j\) differs from its unknown true position by at most \(U\) in Euclidean norm:
 
 \[
 \|p_j-p_j^*\|_2\le U.
 \]
 
-The convex hulls of the observed and true vertices are then within Hausdorff distance at most (U). Since the inradius is 1-Lipschitz under Hausdorff perturbation of compact convex bodies, a conservative lower bound is
+The observed convex hull eroded by a radius-\(U\) ball lies inside every feasible corresponding true convex hull. Thus a conservative inradius bound is
 
 \[
-r_{\mathrm{LB}}\ge\max(0,r_{\mathrm{obs}}-U).
+r_{\mathrm{true}}\ge r_{\mathrm{LB}}=\max(0,r_{\mathrm{obs}}-U).
 \]
 
-This bound is deliberately conservative and may be loose; it is preferable to using the nominal inradius as if the vertices were exact.
+For \(r_{\mathrm{obs}}\ge U\), the ball with the **observed fixed center** and radius \(r_{\mathrm{obs}}-U\) lies in every corresponding true hull. If \(r_{\mathrm{obs}}<U\), clipping the radius to zero does not certify the center.
 
-The local spacing estimate is also uncertain. If each point has coordinate error at most (U), each pairwise distance changes by at most (2U). Consequently, a fixed order statistic such as a nearest-neighbor distance or its median has a worst-case perturbation of at most (2U), provided point identities/order in the statistic are held fixed. Under that limited model, an upper bound for the scale-based threshold is
+The earlier provisional expression `spacing_observed + 2*U` is **not a valid general bound for the actual WG spacing**. Each fixed point's ranked neighbor distance has a \(2U\) bound, but the outer median chooses an adaptive set of neighboring points. A tested six-point example changes spacing from 0.555 to approximately 1.05208 under a maximum displacement of only \(2\times10^{-6}\). The old formula is retained only as a special case when the outer support is proved fixed; it is not used by the implemented audit.
+
+Let \(a_j\) denote each point's observed second-other-neighbor distance, and \(R_i\) the seed's third-other-neighbor distance. Every feasible outer neighbor belongs to
 
 \[
-\epsilon_{\mathrm{UB}}=0.94(\hat s_i+2U).
+C_i(U)=\{i\}\cup\{j:\|p_j-p_i\|\le R_i+4U\}.
 \]
 
-A provisional sufficient inball gate is therefore
+Take the three largest \(a_j+2U\) from \(C_i(U)\setminus\{i\}\), include the mandatory seed value \(a_i+2U\), and take their median to obtain \(s^{\rm UB}_{i,\rm base}\). The analogous three smallest \(\max(0,a_j-2U)\) give a lower bound. For fewer than four points, use the actual outer-neighbor count.
+
+If ChordProbe calibration cannot be excluded, use
 
 \[
-\boxed{r_{\mathrm{obs}}-U >
-1.18\times0.94(\hat s_i+2U).}
+s_i^{\rm UB}=\max(s^{\rm UB}_{i,\rm base},d_{i,(8)}+2U).
 \]
 
-This is a derived worst-case sufficient condition for the inradius-vs-scale part only. It does **not** certify the 28-direction occupancy stencil, the seed identity, the chord graph, or the ownership of nearby points. Those steps require their own uncertainty propagation. The condition may reject many valid but weakly sampled structures; that is consistent with the conservative objective.
+The base lower bound remains valid because calibration can only increase spacing. At \(U=0\), return the actual observed calibrated scale. The implementation covers possible neighbor changes and only uses the tighter base upper bound when a necessary calibration condition is proved impossible.
 
-If the error is anisotropic or point-specific, replace the single (U) by per-point sets (mathcal U_j). The scalar bound above is not valid unless a common Euclidean upper bound really holds.
+The sufficient radius-versus-scale gate is therefore
+
+\[
+\boxed{r_{\mathrm{obs}}-U >1.18\times0.94\,s_i^{\rm UB}.}
+\]
+
+The actual endpoints are adaptive ray/sphere interpolations, not original sample points. The audit records their two raw point identities and observed coefficient \(t\), then freezes this construction. Since \((1-t)p_a+tp_b\) with \(0\le t\le1\) has displacement at most \(U\), the bound applies to these corresponding vertices. It does **not** assert that rerunning the trace finds the same endpoint or candidate.
+
+The input has fixed, distinct identities. If the observed minimum separation is not strictly greater than \(2U\), possible coalescence under `np.unique` makes this pipeline claim uncertain and the audit abstains. Unknown error budgets and invalid endpoint provenance also abstain.
+
+Full proofs, the counterexample and scope conditions are in [the bound derivation](UNCERTAINTY_BOUND_DERIVATION.md). These statements concern geometry in exact real arithmetic. The executable uses float64 with an explicit engineering margin; it is not a verified interval-arithmetic implementation.
 
 ### 7.2 The uncertainty bound must have provenance
 
@@ -198,21 +211,32 @@ The algorithm must not infer a hard maximum error from the observed point cloud 
 
 Do not silently convert RMS error, standard deviation, median absolute deviation, or a percentile into a worst-case bound.
 
-### 7.3 Occupancy query uncertainty remains open
+### 7.3 Fixed finite-query support is weaker than physical occupancy
 
-The current stencil query asks whether all 28 nominal query locations have nearby observed support within `eps`. Under vertex/query uncertainty, a nominal pass is not a robust pass. Each stencil location must be propagated to an admissible region, and support must remain present under the declared perturbation and nuisance model. If only nominal nearest-neighbor support is available, the occupancy result is `compatible`, not `certified`.
+The implemented diagnostic freezes the original 28 world-coordinate query locations; it does not silently move a query to find a more convenient witness. A query at distance \(d\) from an observed support point stays within \(d+U\) of its true corresponding point. Require
+
+\[
+d+U<0.94\,s_i^{\rm LB}.
+\]
+
+The query must also lie inside the common shrunken inball. For the original stencil at \(0.96r_{\rm obs}\), this requires
+
+\[
+0.96r_{\rm obs}+U<r_{\rm obs}.
+\]
+
+The support comparison uses the scale **lower** bound, whereas the radius gate uses the scale **upper** bound. Both gates have explicit numerical margins. Passing them proves only these finite geometric proximity statements. It does not establish continuous filling of the ball, absence of an unrelated sheet, or common physical object membership.
+
+For the corresponding position of an uncertain target sample to lie in the common ball, the coverage diagnostic requires \(\|p_{\rm obs}-c_{\rm obs}\|+2U<r_{\rm obs}\). Merely testing the observed target against \(r-U\) would omit its own uncertainty.
 
 No permissive multi-scale expansion is authorized by this protocol. Increasing the query radius can make an unrelated sheet or noise point become a witness.
 
-### 7.4 Required next experiment
+### 7.4 Completed calibration and adoption boundary
 
-Before changing the inball gate, run a bounded synthetic perturbation study on the existing paired CAD and geometric controls:
+`benchmarks/run_bounded_uncertainty.py` implements the bounded perturbation study on 14 fixed base scenes, 20 paired seed/pose realizations and five budgets \(U/s_{\rm ref}\in\{0,.025,.05,.10,.20\}\). The reference unit is the median second-other-neighbor distance of the fixed unique clean scene; the generator declares \(U\) before fitting. Truth is used only for evaluation.
 
-- fix the clean base cloud and its point ordering;
-- generate bounded perturbations at known (U/s_i) ratios, including zero and values that approach the available inball margin;
-- compare nominal (r_{in}), the conservative lower bound (r_{in}-U), and the provisional sufficient gate above;
-- separately record candidate-simplex rejection, occupancy rejection, 3D false acceptance, low-dimensional absorption, and abstention;
-- include sheet/body contacts, orthogonal sheets, hollow surfaces, thin slabs, and isolated outliers;
-- do not tune (U) from the test labels or choose it retrospectively to rescue recall.
+The audit observes actual full fits and retains only inballs that the original fit actually tested and passed. It separates the radius/scale gate, fixed query containment, finite support margin and conditional point coverage. Nominal predictions remain available unchanged. All physical ownership states stay `unresolved`.
 
-The experiment is a calibration of a conservative sufficient condition, not an attempt to maximize recovered points. No source implementation or frozen parameter is changed by this protocol addition.
+See [the calibration results](BOUNDED_UNCERTAINTY_RESULTS.md). Finite experiments falsify implementation errors and measure conservatism; the proofs establish the stated local all-perturbation bounds. They do not upgrade a finite set of controls into a universal noise model, and a filter's lack of new inclusions is not an independent safety result.
+
+This phase does not change the production implementation, nominal threshold, fallback default, or forced-label behavior. The diagnostic masks are not an alternative released segmentation algorithm.

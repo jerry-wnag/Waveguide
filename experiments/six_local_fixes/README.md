@@ -78,6 +78,7 @@ As of 2026-12-09:
 | LF1 QR search | Frozen code already enumerates candidate 3-cliques | No evidence justifies a QR replacement as the recall fix |
 | LF1 hysteresis | The implemented whole-fit retry is not propagation hysteresis | Not validated |
 | LF6 | 280 paired inputs / 840 fits; existing ownership flags diagnosed | Reject removing rank protection; a new local boundary tangent rule is not yet implemented or validated |
+| Bounded uncertainty | 1,400 inputs; actual frozen witnesses audited with proven local radius/scale bounds | Retain as a geometry/support diagnostic; physical ownership remains unresolved |
 | LF2–LF5, LF7 | Not implemented in this branch | No new claims |
 
 See [LF1 results](LF1_RESULTS.md) and [LF6 results](LF6_RESULTS.md).
@@ -156,12 +157,23 @@ recall-oriented tuning until the conservative negative-control gate passes.
 
 ## Error-budget calibration before further algorithm changes
 
-The current `GEOMETRIC_EPS=0.94) is a multiplier on local sampling spacing,
-not a sensor-noise bound. The conservative protocol now separates local spacing
-from a provenance-backed Euclidean uncertainty bound (U), and derives a
-provisional sufficient inball gate
-`r_observed - U > 1.18 * 0.94 * (spacing_observed + 2*U)`.
-This gate only addresses the inradius/scale comparison; it does not certify
-occupancy, chord support, or point ownership. See
-[`CONSERVATIVE_UNCERTAINTY_PROTOCOL.md`](CONSERVATIVE_UNCERTAINTY_PROTOCOL.md),
-Sections 7.1–7.4. No frozen algorithm parameter has been changed.
+The current `GEOMETRIC_EPS=0.94` is a multiplier on local sampling spacing,
+not a sensor-noise bound. The implemented diagnostic separates local spacing
+from a declared Euclidean error bound `U`. The earlier provisional
+`spacing_observed + 2*U` formula does not cover the actual adaptive outer
+neighbor median; a tested counterexample and a valid replacement envelope are
+now documented in [the derivation](UNCERTAINTY_BOUND_DERIVATION.md).
+
+`benchmarks/run_bounded_uncertainty.py` captures the witnesses that an unchanged
+full fit actually tested and passed. It audits their frozen endpoint
+provenance, inradius versus the scale upper bound, and fixed finite queries
+against the scale lower bound. A point containment diagnostic uses `r - 2*U`.
+Unknown budgets and possible identity coalescence abstain. Physical ownership
+is explicitly unresolved: a convex hull and nearby finite samples do not prove
+that a real object fills the hull.
+
+The completed local study comprises 14 fixed base scenes, 20 paired seed/pose
+realizations and five error budgets, for 1,400 fits. These are not 1,400
+independent physical geometries. See [the full results](BOUNDED_UNCERTAINTY_RESULTS.md)
+and [the conservative protocol](CONSERVATIVE_UNCERTAINTY_PROTOCOL.md), Sections
+7.1–7.4. No production source or frozen parameter is changed.

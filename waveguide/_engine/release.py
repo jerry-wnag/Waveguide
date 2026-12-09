@@ -1,5 +1,6 @@
 """Point-ownership and intersection decisions over the existing Waveguide probes."""
 from dataclasses import replace
+from time import perf_counter
 
 import numpy as np
 
@@ -8,14 +9,20 @@ from waveguide._engine.hybrid import ChordSurface
 
 class WaveguideV1(ChordSurface):
     def __init__(self,points,*,soft_shell=False,intersection_fragments=False,rank_guard=True,
-                 exterior_witness=True,inball_min_ratio=1.18,**kwargs):
+                 exterior_witness=True,inball_min_ratio=1.18,inball_fallback_ratio=None,**kwargs):
         super().__init__(points,test_inball=True,inball_min_ratio=inball_min_ratio,**kwargs)
+        if inball_fallback_ratio is not None:
+            if (not np.isfinite(inball_fallback_ratio) or inball_fallback_ratio<=0
+                    or inball_fallback_ratio>=inball_min_ratio):
+                raise ValueError("inball_fallback_ratio must be positive and below inball_min_ratio")
+            inball_fallback_ratio=float(inball_fallback_ratio)
+        self.inball_fallback_ratio=inball_fallback_ratio
         self.soft_shell=soft_shell
         self.intersection_fragments=intersection_fragments
         self.rank_guard=rank_guard
         self.exterior_witness=exterior_witness
 
-    def fit(self,**kwargs):
+    def _fit_once(self,kwargs):
         self._volume_masks=(np.zeros(self.n,dtype=bool),np.zeros(self.n,dtype=bool))
         result=super().fit(**kwargs)
         hard,volume=self._volume_masks
@@ -23,6 +30,37 @@ class WaveguideV1(ChordSurface):
         result.stats["shell_overrides"]=int(np.count_nonzero(
             (volume&~hard)&(result.dimensions[self._original]<3)))
         assert np.all(result.dimensions[hard[self.inverse]]==3)
+        return result
+
+    def fit(self,**kwargs):
+        high_ratio=self.inball_min_ratio
+        result=self._fit_once(kwargs)
+        tried=adopted=False
+        retry_seconds=0.
+        if self.inball_fallback_ratio is not None:
+            checks=int(result.stats.get("chord_checks",0))
+            rejected=int(result.stats.get("chord_rejected",0))
+            should_retry=(int(result.stats.get("volume_channels",0))==0
+                          and checks>0 and rejected==checks)
+            if should_retry:
+                tried=True
+                base_masks=tuple(mask.copy() for mask in self._volume_masks)
+                try:
+                    self.inball_min_ratio=self.inball_fallback_ratio
+                    started=perf_counter()
+                    retry=self._fit_once(kwargs)
+                    retry_seconds=perf_counter()-started
+                    adopted=int(retry.stats.get("volume_channels",0))>0
+                    if adopted:
+                        result=retry
+                    else:
+                        self._volume_masks=base_masks
+                finally:
+                    self.inball_min_ratio=high_ratio
+        result.stats["inball_fallback_tried"]=int(tried)
+        result.stats["inball_fallback_adopted"]=int(adopted)
+        result.stats["inball_fallback_seconds"]=retry_seconds
+        result.stats["inball_fallback_ratio"]=self.inball_fallback_ratio
         return result
 
     def _merge(self,channels):

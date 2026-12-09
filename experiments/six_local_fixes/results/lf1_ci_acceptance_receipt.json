@@ -1,0 +1,52 @@
+{
+  "run_id": 48270722741,
+  "source_commit": "0b9f1955d7ca84a09506fa107698ecbd1f870f7c",
+  "conclusion": "success",
+  "artifact_id": 16266744068,
+  "artifact_sha256": "7f2cdab54c09884185e914b7071730761aa11b6ed0d478da985a64774c29bea4",
+  "state_regression_tests_passed": 4,
+  "integrated_fallback": {
+    "n": 120,
+    "fallback_tried": 3,
+    "fallback_adopted": 3,
+    "matches_external_retry": 120,
+    "pointwise_matches_external_retry": 120,
+    "untriggered_cases": 117,
+    "untriggered_pointwise_matches_baseline": 117,
+    "mean_base_3d_recall": 0.9663627244006313,
+    "mean_final_3d_recall": 0.9911080673176126,
+    "mean_base_ari": 0.9787952691540802,
+    "mean_final_ari": 0.9853097760498369,
+    "mean_base_macro_f1": 0.9659481398216637,
+    "mean_final_macro_f1": 0.9808460915638065,
+    "false_3d_assignments": 1,
+    "rod_base_main_merges": 0,
+    "mean_total_seconds": 0.8480355175083379,
+    "mean_base_seconds": 0.8371482972499995
+  },
+  "baseline_replay_check": {
+    "reference_rows": 84,
+    "within_tolerance": 83,
+    "max_abs_ari_delta": 0.000933244230023611,
+    "max_abs_3d_recall_delta": 0.0005765350245027223
+  },
+  "common_input_arrays_equal": 120,
+  "cross_environment_all_four_arrays_equal_per_arm": 112,
+  "cross_environment_dimensions_equal_per_arm": 117,
+  "compared_arms": [
+    "threshold_1p18",
+    "external_final",
+    "integrated"
+  ],
+  "cross_environment_dimension_difference_points_per_arm": 15,
+  "frozen_reference_exceeding_tolerance_case": "contact_witnesses_3_j00",
+  "same_environment_pointwise_acceptance_passed": true,
+  "cross_environment_pointwise_acceptance_passed": false,
+  "frozen_reference_tolerance_gate_passed": false,
+  "ci_versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1"
+  }
+}

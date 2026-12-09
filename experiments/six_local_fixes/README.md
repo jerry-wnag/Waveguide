@@ -131,3 +131,15 @@ It reports experiment completion separately from the failed safety gate.
 Branch-only workflows check out the triggering commit SHA, not a moving branch.
 Raw predictions, inputs, manifests, and hashes are retained in the delivered
 experiment bundle; compact evidence is in [results](results/).
+
+
+## Numerical reproducibility limit
+
+Same-environment LF1 pointwise acceptance passes both locally and in fixed-commit
+CI. Across environments, only 112/120 CAD cases per compared arm have all four
+raw/refined arrays identical; 730/840 LF6 fits have identical final labels and dimensions. CI
+matches the archived CAD frozen-reference tolerances in 83/84 cases; the local run
+matches 84/84 exactly. Inputs and source hashes agree, but runtime/dependency builds
+differ. This remains an unresolved reproducibility issue, not evidence that the
+frozen default can be changed. Experiment completion and a green workflow do not
+by themselves constitute adoption or frozen-reference acceptance.

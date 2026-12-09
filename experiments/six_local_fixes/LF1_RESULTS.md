@@ -190,11 +190,44 @@ external sheets, with these exact cases retained as controls.
   complete selected-control results and the failed adoption gate.
 - `tests/test_lf1_fallback.py`: observable-state and RNG regression tests.
 - `benchmarks/run_lf1_boundary_controls.py`: the independent selected-control runner.
-- GitHub Actions run `48270722741` is the fixed-commit full sweep / pointwise CI run.
-  Its outcome is recorded in the completion report; a running job alone is not evidence of success.
+- GitHub Actions run `48270722741` completed successfully at the fixed commit.
+  It passed four state/RNG tests, 120/120 same-environment pointwise comparisons,
+  117/117 untriggered checks, and all 3,552 geometric certification decisions.
+  This execution success is distinct from the frozen-reference and adoption gates below.
 
 The delivered raw bundle contains inputs, all prediction arms, configuration,
 source/input hashes and dependency versions. Local working-tree manifests retain
 their original Git identifier and dirty status; per-source SHA-256 identifies the
 exact tested files and matches the published implementation. Timings come from
 sequential fixed-order runs and are descriptive only.
+
+
+## Fixed-commit CI and numerical reproducibility
+
+The fixed-commit CI uses Python 3.11.18 / NumPy 2.4.6 / SciPy 1.17.1 /
+scikit-learn 1.9.1, with a different Python/compiler build from the local run.
+Its same-environment integrated-vs-external comparison passes in all 120 cases.
+The three trigger cases and their four prediction arrays agree across environments.
+CI mean body recall is 0.9663627244 → 0.9911080673, ARI
+0.9787952692 → 0.9853097760, and macro-F1 0.9659481398 → 0.9808460916.
+
+However, CI reproduces the archived frozen reference within its declared tolerances
+in **83/84 cases**, not 84/84. `contact_witnesses_3_j00` exceeds tolerance: ARI
+absolute difference 0.000933244230023611 and body-recall absolute difference
+0.0005765350245027223. The local 84/84 exact result above must not be substituted
+for this CI outcome.
+
+Across local and CI, all 120 ordered input arrays, recorded source hashes and
+prediction configurations agree. For each of the high-threshold, external-final
+and integrated arms, only 112/120 cases have all four raw/refined arrays identical;
+117/120 have identical dimensions. Fifteen dimension differences occur in three
+cases, and eight cases have actual partition differences as well as some label
+renumbering. No isolated cause has been established among runtime, dependencies,
+compiler, or numerical libraries.
+
+Therefore, the current claims are **same-environment implementation parity** and
+**CAD-domain benefit on three reproduced failures**. Cross-environment exact
+reproduction and general no-absorption acceptance have not passed. No tolerance
+was loosened in this turn. See `results/lf1_ci_acceptance_receipt.json` and the full
+comparison records in the raw bundle. CI artifact ZIP SHA-256:
+`7f2cdab54c09884185e914b7071730761aa11b6ed0d478da985a64774c29bea4`.

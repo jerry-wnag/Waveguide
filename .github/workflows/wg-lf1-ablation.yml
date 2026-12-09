@@ -8,6 +8,7 @@ on:
       - "waveguide/_engine/chords.py"
       - "waveguide/_engine/hybrid.py"
       - "waveguide/_engine/release.py"
+      - "waveguide/_engine/verify.py"
       - "benchmarks/run_lf1_inball_ablation.py"
       - ".github/workflows/wg-lf1-ablation.yml"
   workflow_dispatch:
@@ -42,6 +43,10 @@ jobs:
           unzip -p /tmp/Waveguide_CAD_Jitter_Audit.zip inputs/cases.json
           echo "=== audit runner ==="
           unzip -p /tmp/Waveguide_CAD_Jitter_Audit.zip audit.py | sed -n '1,280p'
+          echo "=== frozen baseline CSV reference ==="
+          unzip -p /tmp/Waveguide_CAD_Jitter_Audit.zip results/frozen.csv | head -5
+          echo "=== validation manifest ==="
+          unzip -p /tmp/Waveguide_CAD_Jitter_Audit.zip validation_inputs/cases.json | head -25
           echo "=== metrics helpers ==="
           unzip -p /tmp/Waveguide_CAD_Jitter_Audit.zip metrics.py | sed -n '1,220p'
       - name: Run paired LF1 ablation

@@ -265,6 +265,101 @@ def maximize_worst_case_budget(points, candidates):
     return result
 
 
+def maximize_prop2_error_budget(points, candidates, same_object, convexity_known, budget):
+    """Maximize U under frozen Proposition 2 and the inball/spacing gates.
+
+    same_object is an oracle audit mask: all 28 nearest support identities must
+    share the seed's known convex synthetic object. It is not an inference-time
+    rule. Without an independently justified eta bound, ownership is unresolved.
+
+    Proposition 2 contributes lambda*cos(delta)-epsilon_occ-U. Here epsilon_occ
+    is the measured maximum query-to-observed-witness distance and eta=U.
+    Query-shell containment in the tetrahedron is reported separately.
+    """
+    count=len(candidates["radii"])
+    result={"prop2_theorem_Umax":0.0,"prop2_best_U":0.0,
+            "prop2_best_candidate_index":-1,"prop2_eligible_candidates":0,
+            "prop2_supported_candidates_at_budget":0,
+            "prop2_best_ball_radius_at_budget":None,
+            "prop2_best_inside_cap":None,
+            "prop2_best_radius_margin_at_U":None,
+            "prop2_best_support_margin_at_U":None,
+            "prop2_best_ball_margin_at_U":None}
+    if not count or not convexity_known:
+        return result
+    guard=128*np.finfo(float).eps*max(1.,float(np.max(np.abs(points))))
+    same=np.asarray(same_object,dtype=bool)
+    if same.shape!=(count,):
+        raise ValueError("same_object must have one entry per captured candidate")
+    valid=(candidates["nominal_pass"]&candidates["provenance_valid"]&same
+           &(candidates["reconstruction_error"].max(axis=1)<=guard))
+    indices=np.flatnonzero(valid)
+    result["prop2_eligible_candidates"]=int(len(indices))
+    if not len(indices):
+        return result
+    radii=candidates["radii"][indices]
+    query_r=np.max(np.linalg.norm(
+        candidates["query_points"][indices]-candidates["centers"][indices,None,:],axis=2),axis=1)
+    epsilon_occ=candidates["query_distances"][indices].max(axis=1)
+    prop2_limit=query_r*FROZEN_28_COS_DELTA-epsilon_occ
+    result["prop2_theorem_Umax"]=float(max(0.,np.max(prop2_limit)))
+    seeds=np.unique(candidates["seed_ids"][indices])
+    positions=np.searchsorted(seeds,candidates["seed_ids"][indices])
+    alpha=MIN_RADIUS_RATIO*GEOMETRIC_EPS
+    minimum=float(cKDTree(points).query(points,k=2)[0][:,1].min())
+    cap=np.nextafter(minimum/2.,0.)
+
+    def margins_at(U):
+        env=spacing_envelope(points,float(U),seeds)
+        if not env["population_stable"]:
+            return None
+        slo=env["lower"][positions]
+        shi=env["upper"][positions]
+        return np.column_stack((radii-U-alpha*shi,
+                                GEOMETRIC_EPS*slo-epsilon_occ,
+                                prop2_limit-U))
+
+    initial=margins_at(0.)
+    if initial is None or not np.any(np.all(initial>guard,axis=1)):
+        return result
+    lo,hi=0.,cap
+    for _ in range(36):
+        mid=(lo+hi)*.5
+        margins=margins_at(mid)
+        if margins is not None and np.any(np.all(margins>guard,axis=1)):
+            lo=mid
+        else:
+            hi=mid
+    final=margins_at(lo)
+    if final is None:
+        return result
+    feasible=np.all(final>guard,axis=1)
+    scores=np.min(final,axis=1)
+    max_score=float(np.max(scores[feasible]))
+    tie_tol=1e-12*max(1.,abs(max_score))
+    tied=np.flatnonzero(feasible&(scores>=max_score-tie_tol))
+    best_local=int(tied[np.argmin(indices[tied])])
+    best_index=int(indices[best_local])
+    actual_ball=float(prop2_limit[best_local]-budget)
+    env_actual=spacing_envelope(points,float(budget),seeds)
+    actual_slo=env_actual["lower"][positions]
+    actual_shi=env_actual["upper"][positions]
+    actual_margins=np.column_stack((radii-budget-alpha*actual_shi,
+                                    GEOMETRIC_EPS*actual_slo-epsilon_occ,
+                                    prop2_limit-budget))
+    result.update(
+        prop2_best_U=float(lo),
+        prop2_best_candidate_index=best_index,
+        prop2_supported_candidates_at_budget=int(np.count_nonzero(
+            np.all(actual_margins>guard,axis=1))),
+        prop2_best_ball_radius_at_budget=actual_ball,
+        prop2_best_inside_cap=float(radii[best_local]-query_r[best_local]),
+        prop2_best_radius_margin_at_U=float(final[best_local,0]),
+        prop2_best_support_margin_at_U=float(final[best_local,1]),
+        prop2_best_ball_margin_at_U=float(final[best_local,2]))
+    return result
+
+
 def covered_by_balls(points, candidates, accepted, budget):
     """Conditional corresponding-point containment: distance + 2U < r_obs.
 

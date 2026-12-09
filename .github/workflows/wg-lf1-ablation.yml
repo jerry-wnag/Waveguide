@@ -36,7 +36,13 @@ jobs:
           echo "=== archive files ==="
           unzip -Z1 /tmp/Waveguide_CAD_Jitter_Audit.zip
           echo "=== archived reproduction guide ==="
-          unzip -Z1 /tmp/Waveguide_CAD_Jitter_Audit.zip | grep 'README_CN.md' | head -1 | xargs -r -I{} sh -c 'unzip -p /tmp/Waveguide_CAD_Jitter_Audit.zip "{}"'
+          unzip -p /tmp/Waveguide_CAD_Jitter_Audit.zip README_CN.md
+          echo "=== input manifest ==="
+          unzip -p /tmp/Waveguide_CAD_Jitter_Audit.zip inputs/cases.json
+          echo "=== audit runner ==="
+          unzip -p /tmp/Waveguide_CAD_Jitter_Audit.zip audit.py | sed -n '1,280p'
+          echo "=== metrics helpers ==="
+          unzip -p /tmp/Waveguide_CAD_Jitter_Audit.zip metrics.py | sed -n '1,220p'
       - name: Run paired LF1 ablation
         run: |
           export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1

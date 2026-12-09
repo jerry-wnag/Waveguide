@@ -1,0 +1,76 @@
+# WG Local Fixes — isolated experiment branch
+
+This branch is an experimental copy rooted at the immutable `v1.0.0` commit
+`d9c8900c7872a5870e236983bc48337bdcf7dc74`. It is not the paper implementation.
+Do not merge this branch into `main` or retag `v1.0.0) without a separate review.
+
+## Baseline and invariants
+
+- Baseline tag: `v1.0.0` (commit above).
+- Frozen source, published tables, and reference predictions remain untouched.
+- Every experiment must run baseline and variant on byte-identical inputs, labels,
+  point order, random seeds, and parameter budgets.
+- Store raw per-point labels/dimensions, per-case metrics, runtime, configuration,
+  and SHA-256 hashes. Report paired differences and failures, not only means.
+- Each fix is first tested alone. Combinations are allowed only after individual
+  effects and interactions are measured.
+- A proposed fix is rejected if it improves recall by increasing false 3D
+  assignments, low-dimensional absorption, or contact merges beyond the baseline.
+
+## Work packages
+
+| ID | Hypothesis / intervention | Primary target | Mandatory negative controls |
+|---|---|---|---|
+| LF1 | Pivoted-QR / max-volume candidate simplex search; separately test high-start / low-continue hysteresis | FreeCAD thickness/jitter near the existing certification threshold | tri-sheet intersection, thin sheet, 45-degree contact, seed/order permutations |
+| LF2 | Reach-bounded multi-scale occupancy escalation after a single-scale miss | ABC uniform-random interior sampling | three orthogonal sheets, hollow/open structures, close separate solids, contact poses |
+| LF3 | Angular-sector / orthogonal-complement neighbor supplementation for scan-line anisotropy | synthetic scan-line surfaces and LiDAR-like anisotropic clouds | isotropic clouds, curves, crossed sheets, strongly curved surfaces |
+| LF4 | Curvature-adaptive probe step from local quadratic/Darboux curvature estimate | smooth arcs, rounded corners, tubes | straight filaments, sharp corners, noisy curves, close parallel curves |
+| LF5 | Robust local outlier score; flagged points cannot seed or witness occupancy unless supported | 1–3% isolated fly-point contamination | legitimate rare filaments, sparse endpoints, nonuniform density, thin sheets |
+| LF6 | Explicit boundary tangent estimate from local shell geometry, oriented by core evidence | 45-degree oblique sheet/body contact | concave boundaries, corners, thin slabs, nearby parallel surfaces |
+
+## Important design constraints
+
+1. **No presumed solvability.** The six cases are testable hypotheses, not established
+   algorithmic defects. Information-theoretic separability must be demonstrated for
+   each generated case and recorded as a data-generation property.
+2. **LF1 is two sub-ablation factors.** Search improvement and hysteresis must not be
+   bundled in the first comparison. Hysteresis can introduce path dependence and
+   leak a weak candidate into a channel; test both false acceptance and recovery.
+3. **LF2 is not unconstrained radius inflation.** The scale ceiling must be tied to
+   an independently measured local geometric separation/reach bound. If no safe
+   bound is available, mark the case unsupported rather than expanding until a
+   positive occupancy result appears.
+4. **LF3 must not assume the unknown tangent direction.** Use a seed-independent
+   multi-directional candidate search or an explicitly measured initial direction;
+   measure failure when the scan-line orientation is unknown.
+5. **LF5 is witness eligibility, not point deletion.** Never remove a legitimate
+   rare structure solely because it has low local density. Preserve all input points
+   and report how many were barred from seeding/witnessing.
+6. **LF6 needs a boundary normal, not merely a global core-centroid vector.** Estimate
+   normals locally and orient them using core/interior evidence. The proposed
+   centroid vector is a fallback whose concave-boundary failure must be tested.
+7. **Order sensitivity is a separate engineering ablation (LF7).** Sort seed
+   candidates using a rigid-motion-invariant score with deterministic tie-breaking;
+   test point permutations and rotations. Do not count this as one of the six fixes.
+
+## Evaluation protocol
+
+For each target and negative control, run at least 20 paired seeds where stochastic
+sampling is involved. Report:
+- dimension macro-F1 and per-dimension precision/recall;
+- instance ARI / IoU where instance truth exists;
+- false-volume rate, low-dimensional-to-volume absorption, and cross-object merge rate;
+- coverage / abstention, number of accepted witnesses, and shell recovery;
+- wall-clock and CPU time, peak memory, and candidate-search counts;
+- paired seed-level deltas and confidence intervals.
+
+Use the exact archived CAD and ABC inputs where available. Generate separate
+synthetic controls for scan-line anisotropy, curvature, and fly-point contamination.
+Do not replace archived inputs or overwrite reference CSV/NPZ files.
+
+## Status
+
+Scaffold only. No algorithm changes or new performance claims have been made yet.
+The next implementation step is to add an isolated LF1 candidate-search module and
+a paired runner, then verify the runner reproduces the frozen baseline before
+activating any intervention.

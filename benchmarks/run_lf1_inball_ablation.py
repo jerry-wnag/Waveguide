@@ -6,10 +6,18 @@ hysteresis has been validated. It runs only from the isolated LF experiment bran
 """
 import argparse
 import csv
+from dataclasses import asdict
+from datetime import datetime, timezone
 import hashlib
+from importlib.metadata import version
 import io
 import json
+import os
 from pathlib import Path
+import platform
+import resource
+import subprocess
+import sys
 import zipfile
 from statistics import mean
 from time import perf_counter, process_time
@@ -29,6 +37,122 @@ from waveguide._engine.waveguide_v02 import directions
 
 
 THRESHOLDS = (1.18, 1.10, 1.00, 0.90)
+
+
+def array_sha256(value, dtype):
+    return hashlib.sha256(np.asarray(value, dtype=dtype).tobytes(order="C")).hexdigest()
+
+
+def save_case_input(out, case, points, truth, dimension, metadata):
+    """Persist each ordered input once, independently of the prediction arms."""
+    path = out / "pointwise" / "inputs" / f"{case}.npz"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists():
+        with np.load(path, allow_pickle=False) as saved:
+            for key, value in (("points", points), ("truth", truth),
+                               ("true_dimensions", dimension)):
+                np.testing.assert_array_equal(saved[key], value, err_msg=f"{case}: {key}")
+        return
+    np.savez_compressed(
+        path, points=points, truth=truth, true_dimensions=dimension,
+        xyz_sha256=array_sha256(points, "<f8"),
+        truth_sha256=array_sha256(truth, "<i8"),
+        dimensions_sha256=array_sha256(dimension, "<i8"),
+        metadata_json=json.dumps(metadata, sort_keys=True),
+    )
+
+
+def save_prediction(out, arm, case, raw, result, config):
+    path = out / "pointwise" / arm / f"{case}.npz"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(
+        path, labels=result.labels, dimensions=result.dimensions,
+        raw_labels=raw.labels, raw_dimensions=raw.dimensions,
+        labels_sha256=array_sha256(result.labels, "<i8"),
+        dimensions_sha256=array_sha256(result.dimensions, "<i8"),
+        config_json=json.dumps(config, sort_keys=True),
+        stats_json=json.dumps(result.stats, sort_keys=True),
+        raw_stats_json=json.dumps(raw.stats, sort_keys=True),
+    )
+    return path
+
+
+def assert_prediction_equal(path, raw, result, context):
+    """Require exact point order and numeric labels, including the pre-refine result."""
+    with np.load(path, allow_pickle=False) as expected:
+        comparisons = (("labels", result.labels), ("dimensions", result.dimensions),
+                       ("raw_labels", raw.labels), ("raw_dimensions", raw.dimensions))
+        for key, actual in comparisons:
+            if not np.array_equal(actual, expected[key]):
+                mismatches = int(np.count_nonzero(actual != expected[key]))
+                raise AssertionError(f"{context}: {key} differs at {mismatches} points")
+
+
+def threshold_arm(threshold):
+    return f"threshold_{threshold:.2f}".replace(".", "p")
+
+
+def prediction_config(record, threshold, fallback=None, **extra):
+    return {
+        "method": "v1_indexed", "inball_min_ratio": threshold,
+        "inball_fallback_ratio": fallback,
+        "fit_random_state": int(record["seed"]) + 2718, "workers": 1,
+        "probe_config": asdict(verify.ProbeConfig()),
+        "fit_surface_stage": asdict(verify.SurfaceStage(False, False)),
+        "refinement_surface_stage": asdict(verify.SurfaceStage()),
+        "volume_aabb": True, "reuse_relay_geometry": True,
+        "xyz_sha256": record["xyz_sha256"], **extra,
+    }
+
+
+def write_provenance(args, *, complete=False):
+    root = Path(__file__).resolve().parents[1]
+
+    def git(*arguments):
+        return subprocess.check_output(["git", *arguments], cwd=root, text=True).strip()
+
+    path = args.out / "provenance.json"
+    if complete:
+        provenance = json.loads(path.read_text(encoding="utf-8"))
+        provenance["completed_at_utc"] = datetime.now(timezone.utc).isoformat()
+        provenance["peak_process_rss_kib_linux"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        provenance["pointwise_files"] = {
+            str(p.relative_to(args.out)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted((args.out / "pointwise").rglob("*.npz"))
+        }
+        provenance["completed"] = True
+    else:
+        source_paths = sorted(set(
+            list((root / "waveguide").rglob("*.py"))
+            + list((root / "waveguide").rglob("*.c"))
+            + list((root / "waveguide").rglob("*.cpp"))
+            + [Path(__file__).resolve(), root / ".github/workflows/wg-lf1-ablation.yml"]
+        ))
+        provenance = {
+            "started_at_utc": datetime.now(timezone.utc).isoformat(), "completed": False,
+            "git_commit": git("rev-parse", "HEAD"),
+            "git_status": git("status", "--porcelain"),
+            "git_diff_sha256": hashlib.sha256(
+                subprocess.check_output(["git", "diff", "--binary", "HEAD"], cwd=root)
+            ).hexdigest(),
+            "source_sha256": {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+                              for p in source_paths},
+            "python": sys.version, "platform": platform.platform(),
+            "packages": {name: version(name) for name in ("numpy", "scipy", "scikit-learn")},
+            "thread_environment": {key: os.environ.get(key) for key in
+                                   ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS")},
+            "arguments": {key: str(value) if isinstance(value, Path) else value
+                          for key, value in vars(args).items()},
+            "input_sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
+                             for p in (args.cad_data, args.contact_geometry, args.cad_archive)
+                             if p is not None},
+            "pointwise_schema": {
+                "inputs": "points/truth/true_dimensions in the exact evaluated order; one NPZ per case",
+                "predictions": "labels/dimensions and raw_labels/raw_dimensions before refinement",
+                "comparison": "np.array_equal; no relabeling, tolerance, or aggregate-metric substitute",
+            },
+        }
+    path.write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
 
 
 def write_csv(path, rows):
@@ -61,6 +185,8 @@ def run_cad(data_path, out, cad_trials):
     for index in range(cad_trials):
         points, truth, dimension = rotate_cad(x, y, d, index)
         seed = 59111 + index
+        case = f"cad_pilot_{index}"
+        save_case_input(out, case, points, truth, dimension, {"trial": index, "seed": seed})
         for threshold in THRESHOLDS:
             model = WaveguideV1(
                 points, kernel=trace, geometry_kernel=geometry, frame_kernel=geometry,
@@ -70,6 +196,13 @@ def run_cad(data_path, out, cad_trials):
             wall, cpu = perf_counter(), process_time()
             result = model.fit(random_state=seed + 2718, workers=1)
             wall, cpu = perf_counter() - wall, process_time() - cpu
+            save_prediction(out, threshold_arm(threshold), case, result, result, {
+                "call": "WaveguideV1.fit", "post_fit_refine": False,
+                "inball_min_ratio": threshold, "inball_fallback_ratio": None,
+                "fit_random_state": seed + 2718, "workers": 1,
+                "volume_aabb": True, "reuse_relay_geometry": True,
+                "xyz_sha256": array_sha256(points, "<f8"),
+            })
             metrics = score(result.labels, result.dimensions, truth, dimension)
             cm = confusion_matrix(dimension, result.dimensions, labels=[0, 1, 2, 3])
             rows.append({
@@ -227,7 +360,8 @@ def verify_saved_archived_inputs(archive, records, source, geometry):
                 np.testing.assert_array_equal(dimension, data["dimensions"], err_msg=path)
 
 
-def run_original_failure_replays(archive_path, out, cad_data, contact_geometry):
+def run_original_failure_replays(archive_path, out, cad_data, contact_geometry,
+                                thresholds=THRESHOLDS):
     """Run the full 84-case evaluation and 36-case holdout from the archived CAD audit."""
     source_matrix = np.loadtxt(cad_data, delimiter=",", skiprows=1)
     source = (source_matrix[:, :3], source_matrix[:, 3].astype(int),
@@ -247,11 +381,14 @@ def run_original_failure_replays(archive_path, out, cad_data, contact_geometry):
         }
         for record in records:
             points, truth, dimension = reconstruct_archived_case(record, source, geometry)
-            for threshold in THRESHOLDS:
-                _, _, result, elapsed, cpu = verify.fit(
+            save_case_input(out, record["name"], points, truth, dimension, record)
+            for threshold in thresholds:
+                _, raw, result, elapsed, cpu = verify.fit(
                     "v1_indexed", points, int(record["seed"]), kernel_dir,
                     inball_min_ratio=threshold,
                 )
+                save_prediction(out, threshold_arm(threshold), record["name"], raw, result,
+                                prediction_config(record, threshold))
                 metrics = score(result.labels, result.dimensions, truth, dimension)
                 cm = confusion_matrix(dimension, result.dimensions, labels=[0, 1, 2, 3])
                 body = dimension == 3
@@ -330,25 +467,40 @@ def run_conditional_fallback(archive_path, out, cad_data, contact_geometry, low_
         records = archived_records(archive)
         for record in records:
             points, truth, dimension = reconstruct_archived_case(record, source, geometry)
-            _, _, base_result, base_wall, base_cpu = verify.fit(
+            save_case_input(out, record["name"], points, truth, dimension, record)
+            _, base_raw, base_result, base_wall, base_cpu = verify.fit(
                 "v1_indexed", points, int(record["seed"]), kernel_dir,
                 inball_min_ratio=1.18,
+            )
+            save_prediction(out, "external_base", record["name"], base_raw, base_result,
+                            prediction_config(record, 1.18))
+            assert_prediction_equal(
+                out / "pointwise" / threshold_arm(1.18) / f"{record['name']}.npz",
+                base_raw, base_result, f"{record['name']}: independently repeated high pass",
             )
             checks = int(base_result.stats.get("chord_checks", 0))
             rejected = int(base_result.stats.get("chord_rejected", 0))
             tried = (int(base_result.stats.get("volume_channels", 0)) == 0
                      and checks > 0 and rejected == checks)
             final_result = base_result
+            final_raw = base_raw
             retry_wall = retry_cpu = 0.
             adopted = False
             if tried:
-                _, _, retry_result, retry_wall, retry_cpu = verify.fit(
+                _, retry_raw, retry_result, retry_wall, retry_cpu = verify.fit(
                     "v1_indexed", points, int(record["seed"]), kernel_dir,
                     inball_min_ratio=low_ratio,
                 )
+                save_prediction(out, "external_retry", record["name"], retry_raw, retry_result,
+                                prediction_config(record, low_ratio))
                 adopted = int(retry_result.stats.get("volume_channels", 0)) > 0
                 if adopted:
                     final_result = retry_result
+                    final_raw = retry_raw
+            save_prediction(out, "external_final", record["name"], final_raw, final_result,
+                            prediction_config(record, low_ratio if adopted else 1.18,
+                                              policy_high_ratio=1.18, policy_low_ratio=low_ratio,
+                                              fallback_tried=tried, fallback_adopted=adopted))
             base_metrics = score(base_result.labels, base_result.dimensions, truth, dimension)
             final_metrics = score(final_result.labels, final_result.dimensions, truth, dimension)
             body = dimension == 3
@@ -371,6 +523,7 @@ def run_conditional_fallback(archive_path, out, cad_data, contact_geometry, low_
                 "seed": record["seed"], "jitter_percent": record["jitter_percent"],
                 "xyz_sha256": record["xyz_sha256"], "high_ratio": 1.18, "low_ratio": low_ratio,
                 "fallback_tried": int(tried), "fallback_adopted": int(adopted),
+                "base_pointwise_matches_threshold": 1,
                 "base_seconds": base_wall, "retry_seconds": retry_wall,
                 "total_seconds": base_wall + retry_wall,
                 "base_cpu_seconds": base_cpu, "retry_cpu_seconds": retry_cpu,
@@ -410,9 +563,16 @@ def run_integrated_fallback(archive_path, out, cad_data, contact_geometry,
     with zipfile.ZipFile(archive_path) as archive:
         for record in archived_records(archive):
             points, truth, dimension = reconstruct_archived_case(record, source, geometry)
-            _, _, result, elapsed, cpu = verify.fit(
+            save_case_input(out, record["name"], points, truth, dimension, record)
+            _, raw, result, elapsed, cpu = verify.fit(
                 "v1_indexed", points, int(record["seed"]), kernel_dir,
                 inball_min_ratio=1.18, inball_fallback_ratio=low_ratio,
+            )
+            save_prediction(out, "integrated", record["name"], raw, result,
+                            prediction_config(record, 1.18, low_ratio))
+            assert_prediction_equal(
+                out / "pointwise" / "external_final" / f"{record['name']}.npz",
+                raw, result, f"{record['name']}: integrated versus fresh external retry",
             )
             metrics = score(result.labels, result.dimensions, truth, dimension)
             body = dimension == 3
@@ -433,6 +593,11 @@ def run_integrated_fallback(archive_path, out, cad_data, contact_geometry,
             external_row = external[record["name"]]
             tried = int(result.stats.get("inball_fallback_tried", 0))
             adopted = int(result.stats.get("inball_fallback_adopted", 0))
+            if not tried:
+                assert_prediction_equal(
+                    out / "pointwise" / threshold_arm(1.18) / f"{record['name']}.npz",
+                    raw, result, f"{record['name']}: untriggered fallback versus high pass",
+                )
             final_recall = float(np.mean(result.dimensions[body] == 3))
             final_nonbase_as3d = int(np.count_nonzero(
                 (dimension != 3) & (result.dimensions == 3)))
@@ -453,6 +618,8 @@ def run_integrated_fallback(archive_path, out, cad_data, contact_geometry,
                 "threshold": 1.18, "fallback_ratio": low_ratio,
                 "fallback_tried": tried, "fallback_adopted": adopted,
                 "matches_external_retry": int(matches_external),
+                "pointwise_matches_external_retry": 1,
+                "untriggered_pointwise_matches_baseline": int(not tried),
                 "base_ari": base_row["ari"], "final_ari": metrics["ari"],
                 "base_macro_f1": base_row["macro_f1"], "final_macro_f1": metrics["macro_f1"],
                 "base_3d_recall": base_row["base_3d_recall"],
@@ -483,6 +650,8 @@ def summarize(cad_rows, control_rows, out, archive_rows=None, fallback_rows=None
         summary[sampling] = {}
         for threshold in THRESHOLDS:
             group = [r for r in subset if r["threshold"] == threshold]
+            if not group:
+                continue
             summary[sampling][str(threshold)] = {
                 "n": len(group),
                 "mean_ari": mean(r["ari"] for r in group),
@@ -521,6 +690,11 @@ def summarize(cad_rows, control_rows, out, archive_rows=None, fallback_rows=None
             "fallback_tried": sum(r["fallback_tried"] for r in integrated_rows),
             "fallback_adopted": sum(r["fallback_adopted"] for r in integrated_rows),
             "matches_external_retry": sum(r["matches_external_retry"] for r in integrated_rows),
+            "pointwise_matches_external_retry": sum(
+                r["pointwise_matches_external_retry"] for r in integrated_rows),
+            "untriggered_cases": sum(not r["fallback_tried"] for r in integrated_rows),
+            "untriggered_pointwise_matches_baseline": sum(
+                r["untriggered_pointwise_matches_baseline"] for r in integrated_rows),
             "mean_base_3d_recall": mean(r["base_3d_recall"] for r in integrated_rows),
             "mean_final_3d_recall": mean(r["final_3d_recall"] for r in integrated_rows),
             "mean_base_ari": mean(r["base_ari"] for r in integrated_rows),
@@ -545,6 +719,8 @@ def summarize(cad_rows, control_rows, out, archive_rows=None, fallback_rows=None
         summary["original_failure_replays"] = {}
         for threshold in THRESHOLDS:
             group = [r for r in archive_rows if r["threshold"] == threshold]
+            if not group:
+                continue
             summary["original_failure_replays"][str(threshold)] = {
                 "n": len(group),
                 "cases": {
@@ -589,12 +765,22 @@ def main():
     parser.add_argument("--cad-trials", type=int, default=6)
     parser.add_argument("--control-trials", type=int, default=8)
     parser.add_argument("--intersection-trials", type=int, default=216)
+    parser.add_argument("--acceptance-only", action="store_true",
+                        help="Run the 120 high-threshold, external, and integrated comparisons; "
+                             "skip the already separate threshold/control sweep")
     args = parser.parse_args()
+    if args.acceptance_only and args.cad_archive is None:
+        parser.error("--acceptance-only requires --cad-archive")
+    if (args.out / "pointwise").exists() or (args.out / "provenance.json").exists():
+        parser.error("Choose a fresh --out directory; pointwise/provenance output already exists")
     args.out.mkdir(parents=True, exist_ok=True)
-    cad_rows = run_cad(args.cad_data, args.out, args.cad_trials)
-    control_rows = run_controls(args.out, args.control_trials, args.intersection_trials)
+    write_provenance(args)
+    cad_rows = [] if args.acceptance_only else run_cad(args.cad_data, args.out, args.cad_trials)
+    control_rows = ([] if args.acceptance_only else
+                    run_controls(args.out, args.control_trials, args.intersection_trials))
     archive_rows = (run_original_failure_replays(
-        args.cad_archive, args.out, args.cad_data, args.contact_geometry)
+        args.cad_archive, args.out, args.cad_data, args.contact_geometry,
+        thresholds=(1.18,) if args.acceptance_only else THRESHOLDS)
         if args.cad_archive else [])
     fallback_rows = (run_conditional_fallback(
         args.cad_archive, args.out, args.cad_data, args.contact_geometry)
@@ -605,6 +791,9 @@ def main():
         if args.cad_archive else [])
     summary = summarize(cad_rows, control_rows, args.out, archive_rows,
                         fallback_rows, integrated_rows)
+    summary["mode"] = "acceptance_only" if args.acceptance_only else "full_ablation"
+    (args.out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    write_provenance(args, complete=True)
     print(json.dumps(summary, indent=2), flush=True)
 
 

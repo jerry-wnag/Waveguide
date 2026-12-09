@@ -1,4 +1,5 @@
 """Point-ownership and intersection decisions over the existing Waveguide probes."""
+from copy import deepcopy
 from dataclasses import replace
 from time import perf_counter
 
@@ -21,6 +22,9 @@ class WaveguideV1(ChordSurface):
         self.intersection_fragments=intersection_fragments
         self.rank_guard=rank_guard
         self.exterior_witness=exterior_witness
+        # A retry must own its fit state; refinement reads more than the masks.
+        # Keep the original constructor options (including native kernels/stage).
+        self._fallback_constructor_kwargs=dict(kwargs)
 
     def _fit_once(self,kwargs):
         self._volume_masks=(np.zeros(self.n,dtype=bool),np.zeros(self.n,dtype=bool))
@@ -34,33 +38,49 @@ class WaveguideV1(ChordSurface):
 
     def fit(self,**kwargs):
         high_ratio=self.inball_min_ratio
+        fallback_ratio=self.inball_fallback_ratio
+        retry_kwargs=None
+        if fallback_ratio is not None:
+            kwargs=dict(kwargs)
+            if kwargs.get("random_state",0) is None:
+                kwargs["random_state"]=np.random.default_rng()
+            retry_kwargs=dict(kwargs)
+            # default_rng(Generator/BitGenerator) shares its mutable state. Replay
+            # the first pass's order without consuming the caller's RNG twice.
+            retry_kwargs["random_state"]=deepcopy(kwargs.get("random_state",0))
         result=self._fit_once(kwargs)
         tried=adopted=False
         retry_seconds=0.
-        if self.inball_fallback_ratio is not None:
+        if fallback_ratio is not None:
             checks=int(result.stats.get("chord_checks",0))
             rejected=int(result.stats.get("chord_rejected",0))
             should_retry=(int(result.stats.get("volume_channels",0))==0
                           and checks>0 and rejected==checks)
             if should_retry:
                 tried=True
-                base_masks=tuple(mask.copy() for mask in self._volume_masks)
-                try:
-                    self.inball_min_ratio=self.inball_fallback_ratio
-                    started=perf_counter()
-                    retry=self._fit_once(kwargs)
-                    retry_seconds=perf_counter()-started
-                    adopted=int(retry.stats.get("volume_channels",0))>0
-                    if adopted:
-                        result=retry
-                    else:
-                        self._volume_masks=base_masks
-                finally:
-                    self.inball_min_ratio=high_ratio
+                started=perf_counter()
+                retry_model=type(self)(
+                    self.points[self.inverse],soft_shell=self.soft_shell,
+                    intersection_fragments=self.intersection_fragments,
+                    rank_guard=self.rank_guard,exterior_witness=self.exterior_witness,
+                    inball_min_ratio=fallback_ratio,inball_fallback_ratio=None,
+                    **self._fallback_constructor_kwargs)
+                retry=retry_model._fit_once(retry_kwargs)
+                retry_seconds=perf_counter()-started
+                adopted=int(retry.stats.get("volume_channels",0))>0
+                if adopted:
+                    # Adopt the channels, relay state, counters, geometry and masks
+                    # together. Rejection or an exception leaves the high pass intact.
+                    state=retry_model.__dict__.copy()
+                    state["inball_min_ratio"]=high_ratio
+                    state["inball_fallback_ratio"]=fallback_ratio
+                    self.__dict__.clear()
+                    self.__dict__.update(state)
+                    result=retry
         result.stats["inball_fallback_tried"]=int(tried)
         result.stats["inball_fallback_adopted"]=int(adopted)
         result.stats["inball_fallback_seconds"]=retry_seconds
-        result.stats["inball_fallback_ratio"]=self.inball_fallback_ratio
+        result.stats["inball_fallback_ratio"]=fallback_ratio
         return result
 
     def _merge(self,channels):

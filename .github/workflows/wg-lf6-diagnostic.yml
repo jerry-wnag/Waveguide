@@ -1,4 +1,4 @@
-name: WG LF6 45-degree boundary diagnostic
+name: WG LF6 paired boundary diagnostics
 
 on:
   push:
@@ -9,6 +9,7 @@ on:
       - "waveguide/_engine/solid.py"
       - "waveguide/_engine/verify.py"
       - "benchmarks/run_lf6_boundary_diagnostic.py"
+      - "benchmarks/run_lf6_paired_diagnostic.py"
       - ".github/workflows/wg-lf6-diagnostic.yml"
   workflow_dispatch:
 
@@ -22,17 +23,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: exp/six-local-fixes-20261209
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
       - name: Install package
         run: python -m pip install -e .
-      - name: Run 45-degree contact diagnostic
+      - name: Run paired contact and boundary controls
         run: |
           export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
-          python -m benchmarks.run_lf6_boundary_diagnostic --trials 6 --out /tmp/wg-lf6-results
+          python -m benchmarks.run_lf6_paired_diagnostic --trials 20 --out /tmp/wg-lf6-results
       - name: Upload diagnostic results
         uses: actions/upload-artifact@v4
         with:

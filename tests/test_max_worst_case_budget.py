@@ -56,6 +56,13 @@ class MaxWorstCaseBudgetTests(unittest.TestCase):
         self.assertEqual(result["best_witness_U"],0.)
         self.assertEqual(result["best_candidate_index"],-1)
 
+    def test_candidate_failing_at_zero_uncertainty_is_not_selected(self):
+        points,candidates=self.fixture()
+        candidates["query_distances"][0,:]=1e6
+        result=maximize_worst_case_budget(points,candidates)
+        self.assertEqual(result["best_witness_U"],0.)
+        self.assertEqual(result["best_candidate_index"],-1)
+
 
 if __name__=="__main__":
     unittest.main()

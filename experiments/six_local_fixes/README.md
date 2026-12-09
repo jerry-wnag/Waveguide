@@ -79,6 +79,7 @@ As of 2026-12-09:
 | LF1 hysteresis | The implemented whole-fit retry is not propagation hysteresis | Not validated |
 | LF6 | 280 paired inputs / 840 fits; existing ownership flags diagnosed | Reject removing rank protection; a new local boundary tangent rule is not yet implemented or validated |
 | Bounded uncertainty | 1,400 inputs; actual frozen witnesses audited with proven local radius/scale bounds | Retain as a geometry/support diagnostic; physical ownership remains unresolved |
+| Fixed-U bounded search | 1,400 paired clouds; cheap audit, safe pruning, existing-bank search and two equal-budget supplementary controls | Existing-bank search adds 254 offline conditional witnesses; additional rays add no witness-positive clouds; retain physical abstention |
 | LF2–LF5, LF7 | Not implemented in this branch | No new claims |
 
 See [LF1 results](LF1_RESULTS.md) and [LF6 results](LF6_RESULTS.md).
@@ -192,3 +193,33 @@ The exact 28-direction covering cosine is 0.869552590401604 (delta 29.5933108211
 Across 706 eligible convex-scene cases, the median Proposition 2-only error limit was 0.48838, while the combined maximum U after the frozen inball/spacing gates was 0.07717. The combined limit was set by the inradius/spacing gate in 698/706 cases and by occupancy scale in 8; Proposition 2's ball margin was not the active bottleneck. At U/reference-spacing 0.10 and 0.20, no candidate passed the robust inball/spacing gate.
 
 See [`PROP2_MAX_ERROR_RESULTS.md`](PROP2_MAX_ERROR_RESULTS.md). The audit is not an inference-time ownership classifier; same-object membership remains unresolved without an independent eta bound.
+
+## Cost-bounded witness search: completed
+
+The new experiment evaluates the supplied U directly, caches its conservative
+spacing envelope, prunes candidates by valid optimistic bounds, and limits both
+candidate generation and additional rays. It does not optimize U online or use
+the expensive interval-feasible neighbor enumeration. No production source or
+frozen threshold is changed.
+
+On 1,400 paired clouds, upper pruning preserves the same selected witnesses and
+reduces fixed-audit support-query points by 91.21%. Continuing through the existing
+ray bank adds 254 witnesses satisfying the offline same-seed/convex-body rule and
+140 witness-positive clouds, all at the .10 error ratio. Equal-budget uniform
+and directed extra-ray controls add five and six more conditional witnesses,
+respectively, with no additional witness-positive cloud. The tested direction
+heuristic is not established as better than the uniform control.
+
+A newly discovered sheet seed supported by a body illustrates why these are
+conditional geometry diagnostics: a valid ball in a body does not establish
+ownership of the seed. All physical labels remain unchanged, and unknown
+ownership remains unresolved. See [the complete results](BOUNDED_PROBE_RESULTS.md),
+[the work-budget protocol](BOUNDED_PROBE_PROTOCOL.md), and the linked raw evidence
+and paired timing tables in the results report.
+
+The incremental conditional gains match case by case between local and CI runs,
+but full output identity is not established: 81 cases differ in at least one
+original baseline array, and 24 zero-error cases differ in witness identities.
+The complete comparison and both raw runs are retained. This diagnostic does
+not resolve the existing cross-environment sensitivity or approve a new
+physical point classifier for production.

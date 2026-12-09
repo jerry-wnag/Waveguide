@@ -19,7 +19,6 @@ from scipy.spatial.transform import Rotation
 from sklearn.metrics import confusion_matrix
 
 from waveguide._engine import verify
-from waveguide._engine.cad_contact_benchmark import build_poses
 from waveguide._engine.chords import ChordProbe, auxiliary, chord_decode
 from waveguide._engine.evaluate import score
 from waveguide._engine.native import compile_kernel
@@ -163,6 +162,24 @@ def run_controls(out, control_trials, intersection_trials):
     return rows
 
 
+def build_cad_poses(points, truth, dimension, geometry, witnesses):
+    """Local copy of the deterministic pose constructor; avoids importing plotting dependencies."""
+    separated = points.copy()
+    if witnesses:
+        separated = np.vstack((separated, geometry["rod_tip_separated_mm"],
+                               geometry["base_contact_witness_mm"]))
+        truth = np.r_[truth, 0, 2]
+        dimension = np.r_[dimension, 1, 3]
+    contact = separated.copy()
+    contact[truth == 0] += np.asarray(geometry["rod_translation_mm"])
+    assert np.array_equal(contact[truth != 0], separated[truth != 0])
+    assert np.allclose(contact[truth == 0] - separated[truth == 0],
+                       geometry["rod_translation_mm"], atol=1e-9, rtol=0)
+    if witnesses:
+        assert np.allclose(contact[-2], geometry["rod_tip_contact_mm"], atol=1e-9, rtol=0)
+    return (("separated", separated), ("contact", contact)), truth, dimension
+
+
 def archived_records(archive):
     main_records = json.loads(archive.read("inputs/cases.json"))
     main_records = [r for r in main_records if r.get("role") == "evaluation"]
@@ -172,7 +189,7 @@ def archived_records(archive):
 
 def reconstruct_archived_case(record, source, geometry):
     source_points, source_truth, source_dim = source
-    poses, truth, dimension = build_poses(
+    poses, truth, dimension = build_cad_poses(
         source_points, source_truth, source_dim, geometry,
         record["sampling"] != "grid",
     )

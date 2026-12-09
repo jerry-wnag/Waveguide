@@ -80,9 +80,14 @@ As of 2026-12-09:
 | LF6 | 280 paired inputs / 840 fits; existing ownership flags diagnosed | Reject removing rank protection; a new local boundary tangent rule is not yet implemented or validated |
 | Bounded uncertainty | 1,400 inputs; actual frozen witnesses audited with proven local radius/scale bounds | Retain as a geometry/support diagnostic; physical ownership remains unresolved |
 | Fixed-U bounded search | 1,400 paired clouds; cheap audit, safe pruning, existing-bank search and two equal-budget supplementary controls | Existing-bank search adds 254 offline conditional witnesses; additional rays add no witness-positive clouds; retain physical abstention |
+| Final clustering quality | Exact frozen replay on all 1,400 controls plus 42 published native/CAD cases | No changed final labels or dimensions; every defined ARI/NMI/F1/IoU delta is zero; previous false absorption and CAD failures remain |
 | LF2–LF5, LF7 | Not implemented in this branch | No new claims |
 
 See [LF1 results](LF1_RESULTS.md) and [LF6 results](LF6_RESULTS.md).
+The complete [frozen-versus-current clustering comparison](BOUNDED_PROBE_CLUSTERING_RESULTS.md)
+reports actual ARI, NMI, AMI, pairwise F1, object IoU, dimension errors, noise
+absorption and coverage. The increased diagnostic witness count has not been
+converted into a new label or abstention rule.
 The earlier 118-point boundary-loss input has not been recovered; the synthetic
 controls are explicitly a separate family.
 

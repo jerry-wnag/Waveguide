@@ -4,6 +4,12 @@ Date: 2026-12-09. Branch: `exp/six-local-fixes-20261209`.
 
 ## Decision
 
+Follow-up: the [complete final-label comparison](BOUNDED_PROBE_CLUSTERING_RESULTS.md)
+replayed the exact frozen tag on all 1,400 controls and added 42 published
+native/CAD cases. Final labels and dimensions are identical on all 1,442
+inputs; every defined paired ARI/NMI/F1/IoU change is zero. The witness gains
+below are not final clustering-quality gains.
+
 Retain the cheap fixed-budget audit and safe upper pruning. The useful search
 change is to examine a bounded number of candidates at the already available
 larger shell before giving up on a conservative witness. Additional rays are

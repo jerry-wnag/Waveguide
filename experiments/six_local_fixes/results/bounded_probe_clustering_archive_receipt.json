@@ -1,0 +1,16 @@
+{
+  "name": "Waveguide_Frozen_Clustering_Evidence_20261209.zip",
+  "file_size_bytes": 6848249,
+  "sha256": "ba2162e5a05f5ff6934b489ed7dea32c8c52ba3602dbbc25ec0e4ca583739756",
+  "members": 1532,
+  "parts": {
+    "frozen_1400": 1401,
+    "release_42": 130
+  },
+  "includes": {
+    "exact_frozen_control_predictions": 1400,
+    "release_inputs": 42,
+    "release_predictions_each_source": 42
+  },
+  "code_and_metric_report_location": "external Git experiment branch; not duplicated in raw archive"
+}

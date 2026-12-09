@@ -47,7 +47,7 @@ jobs:
       - name: Run paired LF1 ablation
         run: |
           export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
-          python -m benchmarks.run_lf1_inball_ablation --cad-trials 6 --control-trials 8 --cad-archive /tmp/Waveguide_CAD_Jitter_Audit.zip --out /tmp/wg-lf1-results
+          python -m benchmarks.run_lf1_inball_ablation --cad-trials 6 --control-trials 8 --intersection-trials 216 --cad-archive /tmp/Waveguide_CAD_Jitter_Audit.zip --out /tmp/wg-lf1-results
       - name: Upload experiment results
         uses: actions/upload-artifact@v4
         with:

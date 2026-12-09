@@ -1,0 +1,208 @@
+"""Paired LF1 inball-threshold ablation on FreeCAD and geometric controls.
+
+This is deliberately a threshold-sensitivity pilot, not a claim that QR search or
+hysteresis has been validated. The frozen implementation already enumerates all
+3-cliques in the observed chord graph and sorts candidate tetrahedra by inradius.
+"""
+import argparse
+import csv
+import json
+from pathlib import Path
+from statistics import mean
+from time import perf_counter, process_time
+
+import numpy as np
+from scipy.spatial.transform import Rotation
+from sklearn.metrics import confusion_matrix
+
+from waveguide._engine.chords import ChordProbe, auxiliary, chord_decode
+from waveguide._engine.evaluate import score
+from waveguide._engine.native import compile_kernel
+from waveguide._engine.pressure import fixture
+from waveguide._engine.solid import SphericalHash, compile_geometry
+from waveguide._engine.release import WaveguideV1
+from waveguide._engine.waveguide_v02 import directions
+
+
+THRESHOLDS = (1.18, 1.10, 1.00, 0.90)
+
+
+def write_csv(path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def rotate_cad(x, y, d, index):
+    """Match the repository's six-trial CAD design, including its 8% jitter arm."""
+    rng = np.random.default_rng(59111 + index)
+    points = x.copy()
+    if index >= 3:
+        magnitude = .08 * np.asarray([1.6, 2.1, 4.])[y] * rng.uniform(0, 1, len(points))
+        axis = rng.normal(size=points.shape)
+        points += axis / np.linalg.norm(axis, axis=1, keepdims=True) * magnitude[:, None]
+    matrix = np.eye(3) if index == 0 else Rotation.random(random_state=rng).as_matrix()
+    order = rng.permutation(len(points))
+    return points[order] @ matrix.T, y[order], d[order]
+
+
+def run_cad(data_path, out, cad_trials):
+    matrix = np.loadtxt(data_path, delimiter=",", skiprows=1)
+    x, y, d = matrix[:, :3], matrix[:, 3].astype(int), matrix[:, 4].astype(int)
+    trace = compile_kernel(out / "trace.so")
+    geometry = compile_geometry(out / "geometry.so")
+    rows = []
+    for index in range(cad_trials):
+        points, truth, dimension = rotate_cad(x, y, d, index)
+        seed = 59111 + index
+        for threshold in THRESHOLDS:
+            model = WaveguideV1(
+                points, kernel=trace, geometry_kernel=geometry, frame_kernel=geometry,
+                volume_aabb=True, reuse_relay_geometry=True,
+                inball_min_ratio=threshold,
+            )
+            wall, cpu = perf_counter(), process_time()
+            result = model.fit(random_state=seed + 2718, workers=1)
+            wall, cpu = perf_counter() - wall, process_time() - cpu
+            metrics = score(result.labels, result.dimensions, truth, dimension)
+            cm = confusion_matrix(dimension, result.dimensions, labels=[0, 1, 2, 3])
+            rows.append({
+                "trial": index,
+                "sampling": "clean" if index < 3 else "bounded_8pct_jitter",
+                "threshold": threshold,
+                "points": len(points),
+                **metrics,
+                "base_3d_recall": float(cm[3, 3] / max(1, cm[3].sum())),
+                "base_3d_precision": float(cm[3, 3] / max(1, cm[:, 3].sum())),
+                "dimension_confusion": json.dumps(cm.tolist()),
+                "seconds": wall,
+                "cpu_seconds": cpu,
+                "chord_checks": result.stats.get("chord_checks", 0),
+                "chord_rejected": result.stats.get("chord_rejected", 0),
+                "chord_split_channels": result.stats.get("chord_split_channels", 0),
+                "inball_candidate_count": result.stats.get("inball_candidate_count", 0),
+                "inball_eligible_count": result.stats.get("inball_eligible_count", 0),
+                "inball_candidates_tested": result.stats.get("inball_candidates_tested", 0),
+                "inball_occupancy_passes": result.stats.get("inball_occupancy_passes", 0),
+                "inball_max_radius_ratio": result.stats.get("inball_max_radius_ratio", 0.),
+                "hard_shell_points": result.stats.get("hard_shell_points", 0),
+                "shell_overrides": result.stats.get("shell_overrides", 0),
+                "shell_added": result.stats.get("shell_added", 0),
+            })
+            print(json.dumps(rows[-1]), flush=True)
+    write_csv(out / "cad_thresholds.csv", rows)
+    return rows
+
+
+def control_cloud(geometry, sampling, seed):
+    rng = np.random.default_rng(seed)
+    if geometry in ("sheets", "cube_corner"):
+        xyz = fixture(geometry, sampling, rng)
+    else:
+        xyz = auxiliary(geometry)
+    rotation = Rotation.random(random_state=np.random.default_rng(seed + 500)).as_matrix()
+    return xyz @ rotation.T
+
+
+def run_controls(out, control_trials):
+    kernel = compile_geometry(out / "control_geometry.so")
+    specs = (
+        ("sheets", "uniform", False),
+        ("sheets", "jitter", False),
+        ("cube_corner", "uniform", True),
+        ("cube_corner", "jitter", True),
+        ("sphere_shell_9", "uniform", False),
+        ("flat_corner", "uniform", False),
+        ("bent_sheet", "uniform", False),
+    )
+    rows = []
+    for geometry, sampling, expected_solid in specs:
+        for trial in range(control_trials):
+            seed = 72031 + 1000 * len(rows) + trial
+            points = control_cloud(geometry, sampling, seed)
+            model = ChordProbe(points)
+            origin = int(np.linalg.norm(model.points, axis=1).argmin())
+            bank = model.probe(origin, directions(64))
+            pitch = float(np.median(model.spacing))
+            with SphericalHash(kernel, model.points, pitch) as grid:
+                for threshold in THRESHOLDS:
+                    diagnostics = {}
+                    wall = perf_counter()
+                    solid, planes, logs = chord_decode(
+                        model, origin, readout=bank, grid=grid, test_inball=True,
+                        short_circuit=True, min_radius_ratio=threshold,
+                        diagnostics=diagnostics,
+                    )
+                    elapsed = perf_counter() - wall
+                    rows.append({
+                        "geometry": geometry,
+                        "sampling": sampling,
+                        "trial": trial,
+                        "threshold": threshold,
+                        "expected_solid": expected_solid,
+                        "predicted_solid": bool(solid),
+                        "correct": bool(solid) == expected_solid,
+                        "plane_modes": len(planes),
+                        "radius_candidates": diagnostics.get("inball_candidate_count", 0),
+                        "eligible_candidates": diagnostics.get("inball_eligible_count", 0),
+                        "tested_candidates": diagnostics.get("inball_candidates_tested", 0),
+                        "occupancy_passes": diagnostics.get("inball_occupancy_passes", 0),
+                        "max_radius_over_eps": diagnostics.get("inball_max_radius_ratio", 0.),
+                        "seconds": elapsed,
+                        "shell_log": json.dumps(logs),
+                    })
+    write_csv(out / "geometric_controls.csv", rows)
+    return rows
+
+
+def summarize(cad_rows, control_rows, out):
+    summary = {}
+    for sampling in ("clean", "bounded_8pct_jitter"):
+        subset = [r for r in cad_rows if r["sampling"] == sampling]
+        summary[sampling] = {}
+        for threshold in THRESHOLDS:
+            group = [r for r in subset if r["threshold"] == threshold]
+            summary[sampling][str(threshold)] = {
+                "n": len(group),
+                "mean_ari": mean(r["ari"] for r in group),
+                "mean_macro_f1": mean(r["macro_f1"] for r in group),
+                "mean_base_3d_recall": mean(r["base_3d_recall"] for r in group),
+                "mean_base_iou": mean(r["body_iou"] for r in group),
+                "mean_seconds": mean(r["seconds"] for r in group),
+                "mean_chord_rejected": mean(r["chord_rejected"] for r in group),
+            }
+    summary["controls"] = {}
+    for threshold in THRESHOLDS:
+        group = [r for r in control_rows if r["threshold"] == threshold]
+        by_geometry = {}
+        for name in sorted({r["geometry"] for r in group}):
+            part = [r for r in group if r["geometry"] == name]
+            by_geometry[name] = {
+                "n": len(part),
+                "accuracy": mean(float(r["correct"]) for r in part),
+                "false_solid": sum(r["predicted_solid"] and not r["expected_solid"] for r in part),
+                "missed_solid": sum(not r["predicted_solid"] and r["expected_solid"] for r in part),
+            }
+        summary["controls"][str(threshold)] = by_geometry
+    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cad-data", type=Path, default=Path("benchmarks/data/cad/cad_coordinates.csv"))
+    parser.add_argument("--out", type=Path, default=Path("/tmp/wg-lf1-results"))
+    parser.add_argument("--cad-trials", type=int, default=6)
+    parser.add_argument("--control-trials", type=int, default=8)
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    cad_rows = run_cad(args.cad_data, args.out, args.cad_trials)
+    control_rows = run_controls(args.out, args.control_trials)
+    summary = summarize(cad_rows, control_rows, args.out)
+    print(json.dumps(summary, indent=2), flush=True)
+
+
+if __name__ == "__main__":
+    main()

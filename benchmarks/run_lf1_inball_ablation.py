@@ -393,7 +393,90 @@ def run_conditional_fallback(archive_path, out, cad_data, contact_geometry, low_
     return rows
 
 
-def summarize(cad_rows, control_rows, out, archive_rows=None, fallback_rows=None):
+def run_integrated_fallback(archive_path, out, cad_data, contact_geometry,
+                            baseline_rows, external_rows, low_ratio=0.90):
+    """Validate the optional WaveguideV1 fallback against the external paired retry."""
+    source_matrix = np.loadtxt(cad_data, delimiter=",", skiprows=1)
+    source = (source_matrix[:, :3], source_matrix[:, 3].astype(int),
+              source_matrix[:, 4].astype(int))
+    geometry = json.loads(contact_geometry.read_text(encoding="utf-8"))
+    kernel_dir = out / "integrated_kernels"
+    kernel_dir.mkdir(parents=True, exist_ok=True)
+    compile_kernel(kernel_dir / "trace.so")
+    compile_geometry(kernel_dir / "geometry.so")
+    baseline = {r["case"]: r for r in baseline_rows if r["threshold"] == 1.18}
+    external = {r["case"]: r for r in external_rows}
+    rows = []
+    with zipfile.ZipFile(archive_path) as archive:
+        for record in archived_records(archive):
+            points, truth, dimension = reconstruct_archived_case(record, source, geometry)
+            _, _, result, elapsed, cpu = verify.fit(
+                "v1_indexed", points, int(record["seed"]), kernel_dir,
+                inball_min_ratio=1.18, inball_fallback_ratio=low_ratio,
+            )
+            metrics = score(result.labels, result.dimensions, truth, dimension)
+            body = dimension == 3
+            rod = truth == 0
+            base = truth == 2
+            labels, counts = np.unique(result.labels[rod], return_counts=True)
+            rod_main = int(labels[counts.argmax()])
+            labels, counts = np.unique(result.labels[base], return_counts=True)
+            base_main = int(labels[counts.argmax()])
+            common = np.intersect1d(np.unique(result.labels[rod]),
+                                    np.unique(result.labels[base]))
+            cross_pairs = sum(
+                int(np.count_nonzero(result.labels[rod] == label)
+                    * np.count_nonzero(result.labels[base] == label))
+                for label in common
+            )
+            base_row = baseline[record["name"]]
+            external_row = external[record["name"]]
+            tried = int(result.stats.get("inball_fallback_tried", 0))
+            adopted = int(result.stats.get("inball_fallback_adopted", 0))
+            final_recall = float(np.mean(result.dimensions[body] == 3))
+            final_nonbase_as3d = int(np.count_nonzero(
+                (dimension != 3) & (result.dimensions == 3)))
+            matches_external = (
+                tried == int(external_row["fallback_tried"])
+                and adopted == int(external_row["fallback_adopted"])
+                and abs(float(metrics["ari"]) - float(external_row["final_ari"])) <= 1e-10
+                and abs(final_recall - float(external_row["final_3d_recall"])) <= 1e-10
+                and abs(float(metrics["macro_f1"]) - float(external_row["final_macro_f1"])) <= 1e-10
+                and final_nonbase_as3d == int(external_row["final_nonbase_as3d"])
+            )
+            if not matches_external:
+                raise AssertionError(f"Integrated fallback differs from paired external retry: {record['name']}")
+            row = {
+                "case": record["name"], "role": record.get("role", "validation"),
+                "sampling": record["sampling"], "trial": record["trial"],
+                "jitter_percent": record["jitter_percent"],
+                "threshold": 1.18, "fallback_ratio": low_ratio,
+                "fallback_tried": tried, "fallback_adopted": adopted,
+                "matches_external_retry": int(matches_external),
+                "base_ari": base_row["ari"], "final_ari": metrics["ari"],
+                "base_macro_f1": base_row["macro_f1"], "final_macro_f1": metrics["macro_f1"],
+                "base_3d_recall": base_row["base_3d_recall"],
+                "final_3d_recall": final_recall,
+                "final_body_iou": metrics["body_iou"],
+                "final_nonbase_as3d": final_nonbase_as3d,
+                "rod_base_share_main_label": int(rod_main == base_main),
+                "cross_pair_fraction": float(cross_pairs / max(1, int(rod.sum()) * int(base.sum()))),
+                "base_seconds": base_row["seconds"], "total_seconds": elapsed,
+                "retry_seconds": result.stats.get("inball_fallback_seconds", 0.),
+                "cpu_seconds": cpu,
+                "base_volume_channels": base_row["volume_channels"],
+                "final_volume_channels": result.stats.get("volume_channels", 0),
+                "base_chord_checks": base_row["chord_checks"],
+                "base_chord_rejected": base_row["chord_rejected"],
+            }
+            rows.append(row)
+            print(json.dumps(row), flush=True)
+    write_csv(out / "integrated_fallback.csv", rows)
+    return rows
+
+
+def summarize(cad_rows, control_rows, out, archive_rows=None, fallback_rows=None,
+              integrated_rows=None):
     summary = {}
     for sampling in ("clean", "bounded_8pct_jitter"):
         subset = [r for r in cad_rows if r["sampling"] == sampling]
@@ -431,6 +514,23 @@ def summarize(cad_rows, control_rows, out, archive_rows=None, fallback_rows=None
                 "final_macro_f1": r["final_macro_f1"],
                 "final_nonbase_as3d": r["final_nonbase_as3d"],
             } for r in fallback_rows},
+        }
+    if integrated_rows:
+        summary["integrated_fallback"] = {
+            "n": len(integrated_rows),
+            "fallback_tried": sum(r["fallback_tried"] for r in integrated_rows),
+            "fallback_adopted": sum(r["fallback_adopted"] for r in integrated_rows),
+            "matches_external_retry": sum(r["matches_external_retry"] for r in integrated_rows),
+            "mean_base_3d_recall": mean(r["base_3d_recall"] for r in integrated_rows),
+            "mean_final_3d_recall": mean(r["final_3d_recall"] for r in integrated_rows),
+            "mean_base_ari": mean(r["base_ari"] for r in integrated_rows),
+            "mean_final_ari": mean(r["final_ari"] for r in integrated_rows),
+            "mean_base_macro_f1": mean(r["base_macro_f1"] for r in integrated_rows),
+            "mean_final_macro_f1": mean(r["final_macro_f1"] for r in integrated_rows),
+            "false_3d_assignments": sum(r["final_nonbase_as3d"] for r in integrated_rows),
+            "rod_base_main_merges": sum(r["rod_base_share_main_label"] for r in integrated_rows),
+            "mean_total_seconds": mean(r["total_seconds"] for r in integrated_rows),
+            "mean_base_seconds": mean(r["base_seconds"] for r in integrated_rows),
         }
     if archive_rows:
         reference_rows = [r for r in archive_rows if r["frozen_reference_match"] is not None]
@@ -499,7 +599,12 @@ def main():
     fallback_rows = (run_conditional_fallback(
         args.cad_archive, args.out, args.cad_data, args.contact_geometry)
         if args.cad_archive else [])
-    summary = summarize(cad_rows, control_rows, args.out, archive_rows, fallback_rows)
+    integrated_rows = (run_integrated_fallback(
+        args.cad_archive, args.out, args.cad_data, args.contact_geometry,
+        archive_rows, fallback_rows)
+        if args.cad_archive else [])
+    summary = summarize(cad_rows, control_rows, args.out, archive_rows,
+                        fallback_rows, integrated_rows)
     print(json.dumps(summary, indent=2), flush=True)
 
 

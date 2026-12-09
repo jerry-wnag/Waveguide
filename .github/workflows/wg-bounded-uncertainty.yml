@@ -8,9 +8,11 @@ on:
       - "benchmarks/run_bounded_uncertainty.py"
       - "experiments/six_local_fixes/uncertainty_bounds.py"
       - "experiments/six_local_fixes/inball_capture.py"
+      - "experiments/six_local_fixes/prop2_uncertainty.py"
       - "tests/test_uncertainty_*.py"
       - "tests/test_inball_capture.py"
       - "tests/test_max_worst_case_budget.py"
+      - "tests/test_prop2_uncertainty.py"
       - ".github/workflows/wg-bounded-uncertainty.yml"
   workflow_dispatch:
 
@@ -43,6 +45,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_uncertainty_*.py' -v
           python -m unittest discover -s tests -p 'test_max_worst_case_budget.py' -v
+          python -m unittest discover -s tests -p 'test_prop2_uncertainty.py' -v
           python -m unittest discover -s tests -p 'test_inball_capture.py' -v
           python -m unittest discover -s tests -p 'test_lf1_fallback.py' -v
       - name: Run all fixed-scene bounded perturbation cases

@@ -192,82 +192,68 @@ def audit_candidates(points, candidates, budget):
 
 
 def maximize_worst_case_budget(points, candidates):
-    """Maximize the admissible U over actually accepted, provenance-valid witnesses.
-
-    For each fixed witness, bisection finds the largest U satisfying all three
-    strict margins: inradius-vs-upper-spacing, fixed-query common-ball inclusion,
-    and fixed-query support against the lower-spacing tolerance. Then select the
-    witness with the largest such U. This is a max-min robustness objective over
-    the captured accepted witnesses, not over every mathematically possible
-    simplex and not a physical ownership certificate.
-    """
-    count = len(candidates["radii"])
-    result = {
-        "best_witness_U": 0.0, "best_candidate_index": -1,
-        "accepted_witnesses": 0, "eligible_witnesses": 0,
-        "best_radius_margin_at_U": None,
-        "best_inside_margin_at_U": None,
-        "best_support_margin_at_U": None,
-        "population_cap_U": None,
-    }
+    """Maximize U over accepted witnesses; one spacing envelope per seed/U evaluation."""
+    count=len(candidates["radii"])
+    result={"best_witness_U":0.0,"best_candidate_index":-1,
+            "accepted_witnesses":0,"eligible_witnesses":0,
+            "best_radius_margin_at_U":None,"best_inside_margin_at_U":None,
+            "best_support_margin_at_U":None,"population_cap_U":None}
     if not count:
         return result
-    valid = (candidates["nominal_pass"] & candidates["provenance_valid"]
-             & (candidates["reconstruction_error"].max(axis=1) <=
-                128*np.finfo(float).eps*max(1.,float(np.max(np.abs(points))))))
-    indices = np.flatnonzero(valid)
-    result["accepted_witnesses"] = int(candidates["nominal_pass"].sum())
-    result["eligible_witnesses"] = int(len(indices))
+    guard=128*np.finfo(float).eps*max(1.,float(np.max(np.abs(points))))
+    valid=(candidates["nominal_pass"]&candidates["provenance_valid"]
+           &(candidates["reconstruction_error"].max(axis=1)<=guard))
+    indices=np.flatnonzero(valid)
+    result["accepted_witnesses"]=int(candidates["nominal_pass"].sum())
+    result["eligible_witnesses"]=int(len(indices))
     if not len(indices):
         return result
-    minimum = float(cKDTree(points).query(points,k=2)[0][:,1].min())
-    population_cap = np.nextafter(minimum/2., 0.)
-    result["population_cap_U"] = population_cap
-    seeds = np.unique(candidates["seed_ids"][indices])
-    best_u = -1.
-    best_i = -1
-    best_margins = None
-    alpha = MIN_RADIUS_RATIO*GEOMETRIC_EPS
-    for seed in seeds:
-        group = indices[candidates["seed_ids"][indices] == seed]
-        radii = candidates["radii"][group]
-        query_r = np.max(np.linalg.norm(
-            candidates["query_points"][group]-candidates["centers"][group,None,:],
-            axis=2),axis=1)
-        query_d = candidates["query_distances"][group].max(axis=1)
-        low = np.zeros(len(group),dtype=float)
-        high = np.full(len(group),population_cap,dtype=float)
-        for _ in range(32):
-            mid=(low+high)*.5
-            for j,u in enumerate(mid):
-                env=spacing_envelope(points,float(u),np.asarray([seed]))
-                s_lo=float(env["lower"][0])
-                s_hi=float(env["upper"][0])
-                good=(bool(env["population_stable"])
-                      and radii[j]-u > alpha*s_hi
-                      and query_r[j]+u < radii[j]
-                      and query_d[j]+u < GEOMETRIC_EPS*s_lo)
-                if good:
-                    low[j]=u
-                else:
-                    high[j]=u
-        local=int(np.argmax(low))
-        if low[local] > best_u:
-            best_u=float(low[local])
-            best_i=int(group[local])
-            u=best_u
-            env=spacing_envelope(points,u,np.asarray([seed]))
-            s_lo=float(env["lower"][0]); s_hi=float(env["upper"][0])
-            best_margins=(
-                float(radii[local]-u-alpha*s_hi),
-                float(radii[local]-u-query_r[local]),
-                float(GEOMETRIC_EPS*s_lo-query_d[local]-u),
-            )
+    minimum=float(cKDTree(points).query(points,k=2)[0][:,1].min())
+    cap=np.nextafter(minimum/2.,0.)
+    result["population_cap_U"]=cap
+    alpha=MIN_RADIUS_RATIO*GEOMETRIC_EPS
+    best_u=-1.
+    best_i=-1
+    best_margins=None
+    for seed in np.unique(candidates["seed_ids"][indices]):
+        group=indices[candidates["seed_ids"][indices]==seed]
+        radii=candidates["radii"][group]
+        query_r=np.max(np.linalg.norm(
+            candidates["query_points"][group]-candidates["centers"][group,None,:],axis=2),axis=1)
+        query_d=candidates["query_distances"][group].max(axis=1)
+        def margins_at(U):
+            env=spacing_envelope(points,float(U),np.asarray([seed]))
+            if not env["population_stable"]:
+                return None
+            slo=float(env["lower"][0]); shi=float(env["upper"][0])
+            return np.column_stack((radii-U-alpha*shi,
+                                    radii-U-query_r,
+                                    GEOMETRIC_EPS*slo-query_d-U))
+        initial=margins_at(0.)
+        if initial is None or not np.any(np.all(initial>guard,axis=1)):
+            continue
+        lo,hi=0.,cap
+        for _ in range(36):
+            mid=(lo+hi)*.5
+            m=margins_at(mid)
+            if m is not None and np.any(np.all(m>guard,axis=1)):
+                lo=mid
+            else:
+                hi=mid
+        final=margins_at(lo)
+        if final is None:
+            continue
+        scores=np.min(final,axis=1)
+        candidate=int(np.argmax(scores))
+        if scores[candidate]>guard and lo>best_u:
+            best_u=lo
+            best_i=int(group[candidate])
+            best_margins=final[candidate].copy()
     if best_i>=0:
-        result.update(best_witness_U=best_u,best_candidate_index=best_i,
-                      best_radius_margin_at_U=best_margins[0],
-                      best_inside_margin_at_U=best_margins[1],
-                      best_support_margin_at_U=best_margins[2])
+        result.update(best_witness_U=float(best_u),best_candidate_index=best_i,
+                      best_radius_margin_at_U=float(best_margins[0]),
+                      best_inside_margin_at_U=float(best_margins[1]),
+                      best_support_margin_at_U=float(best_margins[2]))
     return result
 
 

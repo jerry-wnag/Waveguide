@@ -1,0 +1,52 @@
+name: WG bounded uncertainty calibration
+
+on:
+  push:
+    branches:
+      - exp/six-local-fixes-20261209
+    paths:
+      - "benchmarks/run_bounded_uncertainty.py"
+      - "experiments/six_local_fixes/uncertainty_bounds.py"
+      - "experiments/six_local_fixes/inball_capture.py"
+      - "tests/test_uncertainty_*.py"
+      - "tests/test_inball_capture.py"
+      - ".github/workflows/wg-bounded-uncertainty.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bounded-calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install recorded numerical package versions
+        run: python -m pip install -e . numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0
+      - name: Check analytical bounds and transparent candidate capture
+        run: |
+          python -m unittest discover -s tests -p 'test_uncertainty_*.py' -v
+          python -m unittest discover -s tests -p 'test_inball_capture.py' -v
+          python -m unittest discover -s tests -p 'test_lf1_fallback.py' -v
+      - name: Run all fixed-scene bounded perturbation cases
+        run: python -m benchmarks.run_bounded_uncertainty --trials 20 --jobs 3 --out /tmp/wg-bounded-results
+      - name: Upload raw calibration evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: wg-bounded-uncertainty
+          path: |
+            /tmp/wg-bounded-results/
+            !/tmp/wg-bounded-results/kernels/
+          if-no-files-found: error
+          retention-days: 30

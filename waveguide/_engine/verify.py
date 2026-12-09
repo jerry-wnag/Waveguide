@@ -60,9 +60,13 @@ CURVES=("chart","volume","frame_volume","relative")
 THICK=("prior","frame","frame_boot","wide_boot")
 
 
-def fit(method,x,seed,directory,config=ProbeConfig()):
+def fit(method,x,seed,directory,config=ProbeConfig(),inball_min_ratio=1.18):
     estimator,options=METHODS[method]
     options=options.copy()
+    if not np.isfinite(inball_min_ratio) or inball_min_ratio<=0:
+        raise ValueError("inball_min_ratio must be finite and positive")
+    if issubclass(estimator,ChordSurface):
+        options["inball_min_ratio"]=float(inball_min_ratio)
     stage=options.pop("refinement",SurfaceStage())
     compiled=options.pop("compiled_frames",True)
     options["kernel"]=Kernel(directory/"trace.so")

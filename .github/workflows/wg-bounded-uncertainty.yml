@@ -14,6 +14,10 @@ on:
       - ".github/workflows/wg-bounded-uncertainty.yml"
   workflow_dispatch:
 
+concurrency:
+  group: wg-bounded-uncertainty-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 

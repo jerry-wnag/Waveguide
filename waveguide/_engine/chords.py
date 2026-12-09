@@ -132,7 +132,7 @@ def indexed_triangles(A):
     return np.asarray(triples,dtype=int).reshape(-1,3)
 
 
-def inball_test(near,origin,tetrahedra,eps):
+def inball_test(near,origin,tetrahedra,eps,min_radius_ratio=1.18,diagnostics=None):
     a,b,c=tetrahedra.transpose(1,0,2)
     areas=np.column_stack((np.linalg.norm(np.cross(b,c),axis=1),
                            np.linalg.norm(np.cross(c,a),axis=1),
@@ -140,7 +140,15 @@ def inball_test(near,origin,tetrahedra,eps):
                            np.linalg.norm(np.cross(b-a,c-a),axis=1)))
     total=areas.sum(axis=1)
     radius=np.abs(np.einsum("ij,ij->i",a,np.cross(b,c)))/total
-    use=radius>=1.18*eps
+    if diagnostics is not None:
+        diagnostics["inball_candidate_count"] = diagnostics.get("inball_candidate_count",0)+len(radius)
+        if len(radius):
+            diagnostics["inball_max_radius_ratio"] = max(
+                diagnostics.get("inball_max_radius_ratio",0.),
+                float(np.max(radius)/max(eps,1e-15)))
+    use=radius>=min_radius_ratio*eps
+    if diagnostics is not None:
+        diagnostics["inball_eligible_count"] = diagnostics.get("inball_eligible_count",0)+int(use.sum())
     if not use.any():
         return False
     # A single valid inball is enough, so query the best-resolved balls first.
@@ -157,12 +165,21 @@ def inball_test(near,origin,tetrahedra,eps):
     for start in range(0,len(centers),16):
         group=slice(start,start+16)
         points=centers[group,None]+(.96*radius[group])[:,None,None]*stencil[group]
-        if near(points.reshape(-1,3),eps).reshape(-1,28).all(axis=1).any():
+        passed=near(points.reshape(-1,3),eps).reshape(-1,28).all(axis=1)
+        if diagnostics is not None:
+            diagnostics["inball_candidates_tested"] = (
+                diagnostics.get("inball_candidates_tested",0)+len(centers[group]))
+            diagnostics["inball_occupancy_passes"] = (
+                diagnostics.get("inball_occupancy_passes",0)+int(passed.sum()))
+        if passed.any():
             return True
     return False
 
 
-def fill_test(near,q,origin,triangles,eps,r,test_inball=False):
+def fill_test(near,q,origin,triangles,eps,r,test_inball=False,
+              min_radius_ratio=1.18,diagnostics=None):
+    if diagnostics is not None:
+        diagnostics["graph_triangles"] = diagnostics.get("graph_triangles",0)+len(triangles)
     if not len(triangles):
         return np.zeros(2,dtype=bool)
     v=q[triangles]/r
@@ -185,7 +202,8 @@ def fill_test(near,q,origin,triangles,eps,r,test_inball=False):
     inside=near(bulk.reshape(-1,3),eps).reshape(-1,len(weights)).all(axis=1)
     accepted=bool(inside.any())
     if accepted and test_inball:
-        accepted=inball_test(near,origin,a[inside],eps)
+        accepted=inball_test(near,origin,a[inside],eps,
+                             min_radius_ratio=min_radius_ratio,diagnostics=diagnostics)
     return np.array([True,accepted])
 
 
@@ -364,7 +382,7 @@ def curved_support(model,seed,bank,near,pitch):
 
 
 def chord_decode(model,seed,kernel=None,launch_count=64,readout=None,details=None,grid=None,
-                 test_inball=False,short_circuit=False):
+                 test_inball=False,short_circuit=False,min_radius_ratio=1.18,diagnostics=None):
     bank=model.probe(seed,directions(launch_count)) if readout is None else readout
     p=model.points[seed]
     scale=float(model.spacing[seed])
@@ -385,7 +403,8 @@ def chord_decode(model,seed,kernel=None,launch_count=64,readout=None,details=Non
                 q=q[near(p+q,eps)]
             adjacency=query_graph(near,q,p,eps)
             triangles=indexed_triangles(adjacency)
-            radial,simplex=fill_test(near,q,p,triangles,eps,r,test_inball)
+            radial,simplex=fill_test(near,q,p,triangles,eps,r,test_inball,
+                                     min_radius_ratio=min_radius_ratio,diagnostics=diagnostics)
             bookkeeping.append((len(q),int(np.count_nonzero(adjacency)//2),len(triangles),
                                 bool(radial),bool(simplex)))
             if simplex and short_circuit and details is None:

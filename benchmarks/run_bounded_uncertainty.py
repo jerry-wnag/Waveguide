@@ -454,12 +454,22 @@ def summarize(rows):
             group = [r for r in rows if r["scene"] == scene and r["ratio"] == ratio]
             if not group:
                 continue
+            best_u=np.asarray([r["best_witness_U"] for r in group],dtype=float)
+            best_u_ratio=np.asarray([r["best_witness_U"]/r["reference_scale"] for r in group],dtype=float)
+            positive=best_u>0.
             item = {"scene": scene, "ratio": ratio, "n_clouds": len(group),
                     **{key: sum(r[key] for r in group) for key in counts},
                     "population_unstable_clouds": sum(not r["population_stable"] for r in group),
                     "clouds_with_nominal_witness": sum(r["nominal_witnesses"] > 0 for r in group),
                     "clouds_with_geometry_witness": sum(r["geometry_witnesses"] > 0 for r in group),
                     "clouds_with_supported_witness": sum(r["supported_witnesses"] > 0 for r in group),
+                    "clouds_with_positive_max_witness_U": int(positive.sum()),
+                    "max_witness_U_median": float(np.median(best_u)),
+                    "max_witness_U_q10": float(np.quantile(best_u,.10)),
+                    "max_witness_U_q90": float(np.quantile(best_u,.90)),
+                    "max_witness_U_max": float(np.max(best_u)),
+                    "max_witness_U_over_reference_scale_median": float(np.median(best_u_ratio)),
+                    "max_witness_U_over_reference_scale_q10": float(np.quantile(best_u_ratio,.10)),
                     "mean_seconds": float(np.mean([r["seconds"] for r in group]))}
             for name in ("nominal_ball_overlay", "geometry_ball_overlay", "supported_ball_overlay"):
                 retained = item[name + "_points"]

@@ -192,7 +192,11 @@ def audit_candidates(points, candidates, budget):
 
 
 def maximize_worst_case_budget(points, candidates):
-    """Maximize U over accepted witnesses; one spacing envelope per seed/U evaluation."""
+    """Global max-min U search over all accepted, provenance-valid witnesses.
+
+    The spacing envelope is evaluated once per bisection level for all candidate
+    seeds, rather than rebuilding the full point-cloud index once per seed.
+    """
     count=len(candidates["radii"])
     result={"best_witness_U":0.0,"best_candidate_index":-1,
             "accepted_witnesses":0,"eligible_witnesses":0,
@@ -211,49 +215,46 @@ def maximize_worst_case_budget(points, candidates):
     minimum=float(cKDTree(points).query(points,k=2)[0][:,1].min())
     cap=np.nextafter(minimum/2.,0.)
     result["population_cap_U"]=cap
+    seeds=np.unique(candidates["seed_ids"][indices])
+    positions=np.searchsorted(seeds,candidates["seed_ids"][indices])
+    radii=candidates["radii"][indices]
+    query_r=np.max(np.linalg.norm(
+        candidates["query_points"][indices]-candidates["centers"][indices,None,:],axis=2),axis=1)
+    query_d=candidates["query_distances"][indices].max(axis=1)
     alpha=MIN_RADIUS_RATIO*GEOMETRIC_EPS
-    best_u=-1.
-    best_i=-1
-    best_margins=None
-    for seed in np.unique(candidates["seed_ids"][indices]):
-        group=indices[candidates["seed_ids"][indices]==seed]
-        radii=candidates["radii"][group]
-        query_r=np.max(np.linalg.norm(
-            candidates["query_points"][group]-candidates["centers"][group,None,:],axis=2),axis=1)
-        query_d=candidates["query_distances"][group].max(axis=1)
-        def margins_at(U):
-            env=spacing_envelope(points,float(U),np.asarray([seed]))
-            if not env["population_stable"]:
-                return None
-            slo=float(env["lower"][0]); shi=float(env["upper"][0])
-            return np.column_stack((radii-U-alpha*shi,
-                                    radii-U-query_r,
-                                    GEOMETRIC_EPS*slo-query_d-U))
-        initial=margins_at(0.)
-        if initial is None or not np.any(np.all(initial>guard,axis=1)):
-            continue
-        lo,hi=0.,cap
-        for _ in range(36):
-            mid=(lo+hi)*.5
-            m=margins_at(mid)
-            if m is not None and np.any(np.all(m>guard,axis=1)):
-                lo=mid
-            else:
-                hi=mid
-        final=margins_at(lo)
-        if final is None:
-            continue
-        scores=np.min(final,axis=1)
-        candidate=int(np.argmax(scores))
-        if scores[candidate]>guard and lo>best_u:
-            best_u=lo
-            best_i=int(group[candidate])
-            best_margins=final[candidate].copy()
-    if best_i>=0:
-        result.update(best_witness_U=float(best_u),best_candidate_index=best_i,
-                      best_radius_margin_at_U=float(best_margins[0]),
-                      best_inside_margin_at_U=float(best_margins[1]),
-                      best_support_margin_at_U=float(best_margins[2]))
+
+    def margins_at(U):
+        env=spacing_envelope(points,float(U),seeds)
+        if not env["population_stable"]:
+            return None
+        slo=env["lower"][positions]
+        shi=env["upper"][positions]
+        return np.column_stack((radii-U-alpha*shi,
+                                radii-U-query_r,
+                                GEOMETRIC_EPS*slo-query_d-U))
+
+    initial=margins_at(0.)
+    if initial is None or not np.any(np.all(initial>guard,axis=1)):
+        return result
+    lo,hi=0.,cap
+    for _ in range(36):
+        mid=(lo+hi)*.5
+        margins=margins_at(mid)
+        if margins is not None and np.any(np.all(margins>guard,axis=1)):
+            lo=mid
+        else:
+            hi=mid
+    final=margins_at(lo)
+    if final is None:
+        return result
+    scores=np.min(final,axis=1)
+    best_local=int(np.argmax(scores))
+    if scores[best_local]>guard:
+        result.update(best_witness_U=float(lo),
+                      best_candidate_index=int(indices[best_local]),
+                      best_radius_margin_at_U=float(final[best_local,0]),
+                      best_inside_margin_at_U=float(final[best_local,1]),
+                      best_support_margin_at_U=float(final[best_local,2]))
     return result
 
 

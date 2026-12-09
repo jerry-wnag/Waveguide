@@ -184,3 +184,11 @@ The global max-min search completed 1,400 paired cloud runs and 31/31 unit tests
 Most positive cases (730/900) are limited by the frozen 96%-radius query shell's remaining 4% radial slack; 163 are limited by the inradius/spacing gate and 7 by finite support. The concave-cavity overlay still contains two nuisance points at zero coordinate noise. Physical ownership therefore remains unresolved and the search remains audit-only.
 
 See [`MAXMIN_ERROR_BUDGET_RESULTS.md`](MAXMIN_ERROR_BUDGET_RESULTS.md) for the full result, per-noise-ratio coverage, limits, and next experiment.
+
+## Frozen Proposition 2 maximum-error audit: completed
+
+The exact 28-direction covering cosine is 0.869552590401604 (delta 29.5933108211 degrees). The runner now uses the frozen support-function radius `lambda*cos(delta) - epsilon_occ - eta`, with epsilon_occ measured from the 28 actual query-to-witness distances. It only sets eta=U in an offline oracle audit when all 28 support identities belong to the same predeclared convex synthetic object; unknown/nonconvex scenes abstain.
+
+Across 706 eligible convex-scene cases, the median Proposition 2-only error limit was 0.48838, while the combined maximum U after the frozen inball/spacing gates was 0.07717. The combined limit was set by the inradius/spacing gate in 698/706 cases and by occupancy scale in 8; Proposition 2's ball margin was not the active bottleneck. At U/reference-spacing 0.10 and 0.20, no candidate passed the robust inball/spacing gate.
+
+See [`PROP2_MAX_ERROR_RESULTS.md`](PROP2_MAX_ERROR_RESULTS.md). The audit is not an inference-time ownership classifier; same-object membership remains unresolved without an independent eta bound.

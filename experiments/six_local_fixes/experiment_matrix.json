@@ -1,0 +1,140 @@
+{
+  "branch": "exp/six-local-fixes-20261209",
+  "base_tag": "v1.0.0",
+  "base_commit": "d9c8900c7872a5870e236983bc48337bdcf7dc74",
+  "status": "scaffold_only",
+  "invariants": {
+    "frozen_main_untouched": true,
+    "frozen_tag_untouched": true,
+    "same_input_paired_runs": true,
+    "one_factor_at_a_time": true
+  },
+  "work_packages": [
+    {
+      "id": "LF1a",
+      "name": "pivoted_qr_max_volume_simplex_search",
+      "target": [
+        "FreeCAD_threshold_jitter"
+      ],
+      "controls": [
+        "tri_sheet",
+        "thin_sheet",
+        "45deg_contact",
+        "permutation"
+      ]
+    },
+    {
+      "id": "LF1b",
+      "name": "hysteresis_certification",
+      "target": [
+        "FreeCAD_threshold_jitter"
+      ],
+      "controls": [
+        "tri_sheet",
+        "thin_sheet",
+        "45deg_contact",
+        "permutation"
+      ]
+    },
+    {
+      "id": "LF2",
+      "name": "reach_bounded_multiscale_occupancy",
+      "target": [
+        "ABC_uniform_random"
+      ],
+      "controls": [
+        "orthogonal_sheets",
+        "hollow_structures",
+        "close_solids",
+        "contact_poses"
+      ]
+    },
+    {
+      "id": "LF3",
+      "name": "angular_stratified_neighbors",
+      "target": [
+        "scanline_anisotropy"
+      ],
+      "controls": [
+        "isotropic",
+        "curves",
+        "crossed_sheets",
+        "curved_surfaces"
+      ]
+    },
+    {
+      "id": "LF4",
+      "name": "curvature_adaptive_probe_step",
+      "target": [
+        "smooth_arcs_tubes_rounded_corners"
+      ],
+      "controls": [
+        "straight_filaments",
+        "sharp_corners",
+        "noisy_curves",
+        "parallel_curves"
+      ]
+    },
+    {
+      "id": "LF5",
+      "name": "robust_outlier_witness_eligibility",
+      "target": [
+        "1-3pct_flypoints"
+      ],
+      "controls": [
+        "rare_filaments",
+        "sparse_endpoints",
+        "density_gradients",
+        "thin_sheets"
+      ]
+    },
+    {
+      "id": "LF6",
+      "name": "explicit_boundary_tangent_competition",
+      "target": [
+        "45deg_oblique_contact"
+      ],
+      "controls": [
+        "concave_boundaries",
+        "corners",
+        "thin_slabs",
+        "parallel_surfaces"
+      ]
+    },
+    {
+      "id": "LF7",
+      "name": "deterministic_seed_ordering",
+      "target": [
+        "input_order_sensitivity"
+      ],
+      "controls": [
+        "permutations",
+        "rigid_rotations"
+      ]
+    }
+  ],
+  "metrics": [
+    "dimension_macro_f1",
+    "per_dimension_precision_recall",
+    "instance_ari",
+    "instance_iou",
+    "false_volume_rate",
+    "low_dim_absorption",
+    "cross_object_merge_rate",
+    "coverage",
+    "witness_count",
+    "shell_recovery",
+    "wall_seconds",
+    "cpu_seconds",
+    "peak_memory",
+    "candidate_search_count"
+  ],
+  "minimum_paired_seeds": 20,
+  "notes": [
+    "No claim of guaranteed solvability.",
+    "LF1 search and hysteresis are separate ablations.",
+    "LF2 scale ceiling requires independently supported reach/separation bound.",
+    "LF5 flags witness eligibility; it does not delete points.",
+    "LF6 local normals must be tested against concave boundaries."
+  ]
+}

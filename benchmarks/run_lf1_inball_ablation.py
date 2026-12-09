@@ -6,8 +6,11 @@ hysteresis has been validated. It runs only from the isolated LF experiment bran
 """
 import argparse
 import csv
+import hashlib
+import io
 import json
 from pathlib import Path
+import zipfile
 from statistics import mean
 from time import perf_counter, process_time
 
@@ -157,7 +160,81 @@ def run_controls(out, control_trials):
     return rows
 
 
-def summarize(cad_rows, control_rows, out):
+def run_original_failure_replays(archive_path, out):
+    """Replay the four exact archived CAD inputs, including both original 8% failures."""
+    with zipfile.ZipFile(archive_path) as archive:
+        members = set(archive.namelist())
+        records = json.loads(archive.read("inputs/cases.json"))
+        records = [row for row in records if f"inputs/{row['name']}.npz" in members]
+        if not records:
+            raise RuntimeError("No saved point-cloud NPZ files found in the CAD audit archive")
+        trace = compile_kernel(out / "archive_trace.so")
+        geometry = compile_geometry(out / "archive_geometry.so")
+        rows = []
+        for record in records:
+            name = record["name"]
+            with np.load(io.BytesIO(archive.read(f"inputs/{name}.npz")), allow_pickle=False) as data:
+                points = data["points"]
+                truth = data["truth"]
+                dimension = data["dimensions"]
+            digest = hashlib.sha256(points.astype("<f8").tobytes(order="C")).hexdigest()
+            if digest != record["xyz_sha256"]:
+                raise AssertionError(f"Archived point hash mismatch for {name}")
+            for threshold in THRESHOLDS:
+                model = WaveguideV1(
+                    points, kernel=trace, geometry_kernel=geometry, frame_kernel=geometry,
+                    volume_aabb=True, reuse_relay_geometry=True,
+                    inball_min_ratio=threshold,
+                )
+                wall, cpu = perf_counter(), process_time()
+                result = model.fit(random_state=int(record["seed"]) + 2718, workers=1)
+                wall, cpu = perf_counter() - wall, process_time() - cpu
+                metrics = score(result.labels, result.dimensions, truth, dimension)
+                cm = confusion_matrix(dimension, result.dimensions, labels=[0, 1, 2, 3])
+                body = dimension == 3
+                rod = truth == 0
+                base = truth == 2
+                rod_labels, rod_counts = np.unique(result.labels[rod], return_counts=True)
+                base_labels, base_counts = np.unique(result.labels[base], return_counts=True)
+                rod_main = int(rod_labels[rod_counts.argmax()])
+                base_main = int(base_labels[base_counts.argmax()])
+                common = np.intersect1d(rod_labels, base_labels)
+                cross_pairs = 0
+                for label in common:
+                    cross_pairs += int(np.count_nonzero(result.labels[rod] == label)
+                                       * np.count_nonzero(result.labels[base] == label))
+                rows.append({
+                    "case": name,
+                    "sampling": record["sampling"],
+                    "trial": record["trial"],
+                    "seed": record["seed"],
+                    "jitter_percent": record["jitter_percent"],
+                    "threshold": threshold,
+                    "points": len(points),
+                    "xyz_sha256": digest,
+                    **metrics,
+                    "base_3d_recall": float(np.mean(result.dimensions[body] == 3)),
+                    "base_3d_precision": float(cm[3, 3] / max(1, cm[:, 3].sum())),
+                    "nonbase_as3d": int(np.count_nonzero((dimension != 3) & (result.dimensions == 3))),
+                    "rod_base_share_main_label": int(rod_main == base_main),
+                    "cross_pair_fraction": float(cross_pairs / max(1, int(rod.sum()) * int(base.sum()))),
+                    "seconds": wall,
+                    "cpu_seconds": cpu,
+                    "chord_checks": result.stats.get("chord_checks", 0),
+                    "chord_rejected": result.stats.get("chord_rejected", 0),
+                    "volume_channels": result.stats.get("volume_channels", 0),
+                    "inball_candidate_count": result.stats.get("inball_candidate_count", 0),
+                    "inball_eligible_count": result.stats.get("inball_eligible_count", 0),
+                    "inball_candidates_tested": result.stats.get("inball_candidates_tested", 0),
+                    "inball_occupancy_passes": result.stats.get("inball_occupancy_passes", 0),
+                    "inball_max_radius_ratio": result.stats.get("inball_max_radius_ratio", 0.),
+                })
+                print(json.dumps(rows[-1]), flush=True)
+    write_csv(out / "original_failure_replays.csv", rows)
+    return rows
+
+
+def summarize(cad_rows, control_rows, out, archive_rows=None):
     summary = {}
     for sampling in ("clean", "bounded_8pct_jitter"):
         subset = [r for r in cad_rows if r["sampling"] == sampling]
@@ -174,6 +251,28 @@ def summarize(cad_rows, control_rows, out):
                 "mean_chord_rejected": mean(r["chord_rejected"] for r in group),
             }
     summary["controls"] = {}
+    if archive_rows:
+        summary["original_failure_replays"] = {}
+        for threshold in THRESHOLDS:
+            group = [r for r in archive_rows if r["threshold"] == threshold]
+            summary["original_failure_replays"][str(threshold)] = {
+                "n": len(group),
+                "cases": {
+                    r["case"]: {
+                        "base_3d_recall": r["base_3d_recall"],
+                        "body_iou": r["body_iou"],
+                        "ari": r["ari"],
+                        "nonbase_as3d": r["nonbase_as3d"],
+                        "rod_base_share_main_label": r["rod_base_share_main_label"],
+                        "cross_pair_fraction": r["cross_pair_fraction"],
+                        "inball_max_radius_ratio": r["inball_max_radius_ratio"],
+                        "inball_eligible_count": r["inball_eligible_count"],
+                    } for r in group
+                },
+                "mean_base_3d_recall": mean(r["base_3d_recall"] for r in group),
+                "false_3d_assignments": sum(r["nonbase_as3d"] for r in group),
+                "rod_base_main_merges": sum(r["rod_base_share_main_label"] for r in group),
+            }
     for threshold in THRESHOLDS:
         group = [r for r in control_rows if r["threshold"] == threshold]
         by_geometry = {}
@@ -193,6 +292,7 @@ def summarize(cad_rows, control_rows, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cad-data", type=Path, default=Path("benchmarks/data/cad/cad_coordinates.csv"))
+    parser.add_argument("--cad-archive", type=Path)
     parser.add_argument("--out", type=Path, default=Path("/tmp/wg-lf1-results"))
     parser.add_argument("--cad-trials", type=int, default=6)
     parser.add_argument("--control-trials", type=int, default=8)
@@ -200,7 +300,9 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     cad_rows = run_cad(args.cad_data, args.out, args.cad_trials)
     control_rows = run_controls(args.out, args.control_trials)
-    summary = summarize(cad_rows, control_rows, args.out)
+    archive_rows = (run_original_failure_replays(args.cad_archive, args.out)
+                    if args.cad_archive else [])
+    summary = summarize(cad_rows, control_rows, args.out, archive_rows)
     print(json.dumps(summary, indent=2), flush=True)
 
 

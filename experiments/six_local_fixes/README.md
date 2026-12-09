@@ -74,3 +74,19 @@ Scaffold only. No algorithm changes or new performance claims have been made yet
 The next implementation step is to add an isolated LF1 candidate-search module and
 a paired runner, then verify the runner reproduces the frozen baseline before
 activating any intervention.
+
+## LF1 pilot implementation (2026-12-09)
+
+Code inspection found that the frozen chord path already:
+- enumerates every 3-clique in the observed chord-support graph (not a single greedy triple);
+- computes each tetrahedron's true inradius and visits candidates in descending inradius;
+- rejects candidates below the hard `1.18 * eps` threshold;
+- tests a 28-direction stencil at 96% of the candidate inradius.
+
+Therefore, a pivoted-QR selector is not yet justified as a recall fix: it would re-order or prune a candidate set that is already exhaustively enumerated under the observed graph. The first LF1 pilot instead exposes the inradius threshold as an experimental parameter and measures its effect at 1.18, 1.10, 1.00, and 0.90 times `eps`. This is a threshold-sensitivity test, not the full hysteresis proposal.
+
+The isolated runner is `benchmarks/run_lf1_inball_ablation.py`. It pairs all thresholds on:
+- the repository's FreeCAD point sample, with the existing six-trial design (three clean, three with the repository's bounded 8% jitter);
+- orthogonal-sheet, cube-corner, hollow-sphere, flat-sheet, and curved-sheet controls.
+
+The runner writes results to a temporary output directory and the branch-only GitHub Actions workflow uploads them as an artifact. The frozen source and archived reference outputs are read-only.

@@ -1,0 +1,13 @@
+group,band,n,nondominated,beat_both_maxima
+50D,0,1,1,1
+50D,5,40,40,40
+50D,10,40,40,40
+50D,20,40,40,40
+FreeCAD,0,1,1,0
+FreeCAD,5,40,40,0
+FreeCAD,10,40,40,0
+FreeCAD,20,40,40,0
+Synthetic,0,1,1,1
+Synthetic,5,40,40,40
+Synthetic,10,40,40,37
+Synthetic,20,40,40,38

@@ -1,0 +1,43 @@
+group,band,baseline,both_wins
+50D,5,HDBSCAN,40
+50D,5,SMCE-local,40
+50D,10,HDBSCAN,40
+50D,10,SMCE-local,40
+50D,20,HDBSCAN,40
+50D,20,SMCE-local,40
+FreeCAD,5,HDBSCAN,32
+FreeCAD,5,PCA K=3,40
+FreeCAD,5,PCA auto,40
+FreeCAD,5,SMCE,0
+FreeCAD,5,TWO-NN auto,40
+FreeCAD,5,TensorVoting,40
+FreeCAD,10,HDBSCAN,31
+FreeCAD,10,PCA K=3,40
+FreeCAD,10,PCA auto,40
+FreeCAD,10,SMCE,0
+FreeCAD,10,TWO-NN auto,40
+FreeCAD,10,TensorVoting,40
+FreeCAD,20,HDBSCAN,25
+FreeCAD,20,PCA K=3,40
+FreeCAD,20,PCA auto,40
+FreeCAD,20,SMCE,0
+FreeCAD,20,TWO-NN auto,40
+FreeCAD,20,TensorVoting,40
+Synthetic,5,HDBSCAN,40
+Synthetic,5,PCA K=3,40
+Synthetic,5,PCA auto,40
+Synthetic,5,SMCE,40
+Synthetic,5,TWO-NN auto,40
+Synthetic,5,TensorVoting,40
+Synthetic,10,HDBSCAN,40
+Synthetic,10,PCA K=3,38
+Synthetic,10,PCA auto,40
+Synthetic,10,SMCE,40
+Synthetic,10,TWO-NN auto,37
+Synthetic,10,TensorVoting,40
+Synthetic,20,HDBSCAN,40
+Synthetic,20,PCA K=3,38
+Synthetic,20,PCA auto,38
+Synthetic,20,SMCE,40
+Synthetic,20,TWO-NN auto,38
+Synthetic,20,TensorVoting,38

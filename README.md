@@ -74,6 +74,12 @@ This synthetic example observes a limit cycle, an invariant torus, and a solid a
 
 The archive contains the scripts, prediction labels, and scores for the expanded ABC baseline comparison, paired contact cases, same-dimensional intersections, COIL-20, and nonlinear dynamics. [Download and reproduction guide](benchmarks/geometry_hd/README.md)
 
+## Sampling, identifiability and plugin experiments
+
+[Experiment summaries, paired results and replay](benchmarks/identifiability/README.md) · [When can two underlying structures produce the same observations? (中文)](docs/identifiability_cn.md)
+
+The archive covers sampling resolution on ABC, wire retention on DALES, 50D certificate ownership, motion data and two camera heights in MPI3D-Real. A 16-component PCA input improved Waveguide-HD Smooth over its pixel baseline in both camera settings. Its ARI lead over HDBSCAN did not carry over to the second camera. These experiments leave the frozen estimators unchanged.
+
 ## Reproduce the archive
 
 | Scope | Command |

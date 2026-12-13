@@ -1,0 +1,67 @@
+{
+  "WG_HD_purity.zip": {
+    "sha256": "c555bf16270984fdd7cd6f75eec1e10d011f05ba4a2ee889b4a708e33560593b",
+    "size": 3647690,
+    "parts": [
+      "WG_HD_purity.zip"
+    ]
+  },
+  "WG_active.zip": {
+    "sha256": "a1c6a04042cae4ac3fda688d810adf98366f67ead817ed7e320b2468c1a7cfec",
+    "size": 60305795,
+    "parts": [
+      "WG_active.zip.part01",
+      "WG_active.zip.part02",
+      "WG_active.zip.part03",
+      "WG_active.zip.part04",
+      "WG_active.zip.part05",
+      "WG_active.zip.part06",
+      "WG_active.zip.part07",
+      "WG_active.zip.part08",
+      "WG_active.zip.part09",
+      "WG_active.zip.part10"
+    ]
+  },
+  "WG_budget.zip": {
+    "sha256": "d56b47a8d4aadf44c89df47ec21c14c77d86bbe58b9e4d1bbe62bddc5d9f1717",
+    "size": 24542849,
+    "parts": [
+      "WG_budget.zip.part01",
+      "WG_budget.zip.part02",
+      "WG_budget.zip.part03",
+      "WG_budget.zip.part04"
+    ]
+  },
+  "WG_correction.zip": {
+    "sha256": "8dcfb41c500d9e4fb32359ca90e880a914bba0d4f1c5b892abd412acb974c5a5",
+    "size": 4611077,
+    "parts": [
+      "WG_correction.zip"
+    ]
+  },
+  "WG_feedback.zip": {
+    "sha256": "9acbac17e65767f2bb989998a5d9c9a3f017cc1e672ae42f9d1778fdac229fbf",
+    "size": 28957399,
+    "parts": [
+      "WG_feedback.zip.part01",
+      "WG_feedback.zip.part02",
+      "WG_feedback.zip.part03",
+      "WG_feedback.zip.part04",
+      "WG_feedback.zip.part05"
+    ]
+  },
+  "WG_history.zip": {
+    "sha256": "295a6270e012db553e10a0c3c9da07cafd5eb7ffb5b4a80db4402fa004bd561f",
+    "size": 48670074,
+    "parts": [
+      "WG_history.zip.part01",
+      "WG_history.zip.part02",
+      "WG_history.zip.part03",
+      "WG_history.zip.part04",
+      "WG_history.zip.part05",
+      "WG_history.zip.part06",
+      "WG_history.zip.part07",
+      "WG_history.zip.part08"
+    ]
+  }
+}

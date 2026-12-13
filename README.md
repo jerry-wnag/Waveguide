@@ -80,6 +80,12 @@ The archive contains the scripts, prediction labels, and scores for the expanded
 
 The archive covers sampling resolution on ABC, wire retention on DALES, 50D certificate ownership, motion data and two camera heights in MPI3D-Real. A 16-component PCA input improved Waveguide-HD Smooth over its pixel baseline in both camera settings. Its ARI lead over HDBSCAN did not carry over to the second camera. These experiments leave the frozen estimators unchanged.
 
+## WG-HD probe purity and adaptive sampling
+
+[Six experiments, from Gini impurity and Shannon entropy to the scale8 holdout](benchmarks/hd_experiments/README.md) · [Results](benchmarks/hd_experiments/wg_active/holdout_summary.csv) · [Complete data](benchmarks/hd_experiments/evidence/)
+
+These synthetic experiments compare static neighborhoods, probe trajectories, geometric certification and adaptive refitting. The experimental variants do not change the frozen estimators.
+
 ## Reproduce the archive
 
 | Scope | Command |
